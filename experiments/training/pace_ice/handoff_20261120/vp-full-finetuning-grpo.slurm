@@ -11,12 +11,13 @@
 #SBATCH --mem-per-cpu=8G
 #SBATCH --time=08:00:00
 #
-# Full fine-tuning control for RhoMath GSM8K GRPO, on node-local disk.
+# Full actor fine-tuning for RhoMath GSM8K, on node-local disk.
 #
 #   sbatch vp-full-finetuning-grpo.slurm NAME SEED ITERATIONS CHECKPOINT_EVERY WANDB_MODE ARCHIVE
 #
 # Environment: PYTHON, VLLM_PYTHON, TRAINING_CACHE, TMPDIR (node-local), and
 # RUNS (.../training/pace_ice on scratch), MODEL, DATASET.
+# FULL_ALGORITHM defaults to grpo. Set it to ppo for a fixed rank-16 critic.
 #
 # A full-weights checkpoint holds the actor, the reference and the AdamW state,
 # and several do not fit under the scratch quota. So the run lives under TMPDIR:
@@ -41,7 +42,13 @@ local=$(mktemp -d "${TMPDIR:?}/vp-full-XXXXXX")
 runs=$local/training/pace_ice
 mkdir -p "$runs"
 df -h "$local"
-common=(--algorithm grpo --task gsm8k --model-protocol rhomath --dataset-path "$DATASET"
+critic=()
+case ${FULL_ALGORITHM:-grpo} in
+    grpo) algorithm=grpo; kl=0.003 ;;
+    ppo) algorithm=ppo; kl=0.0001; critic=(--critic-lora-rank 16) ;;
+    *) printf 'Unsupported full actor algorithm: %s\n' "$FULL_ALGORITHM" >&2; exit 2 ;;
+esac
+common=(--algorithm "$algorithm" --task gsm8k --model-protocol rhomath --dataset-path "$DATASET"
     --eval-seed 42 --wandb-mode "$wandb" --wandb-entity tsawada --wandb-group handoff-20261120)
 
 bash experiments/training/launch.sh pace_ice train "${common[@]}" --model-path "$MODEL" \
@@ -50,7 +57,7 @@ bash experiments/training/launch.sh pace_ice train "${common[@]}" --model-path "
     --minibatch-size 32 --microbatch-size 4 --update-epochs 2 \
     --checkpoint-every "$every" --keep-checkpoints 1 --checkpoint-format full \
     --evaluation validation --validation-rounds 4 --eval-batch-size 64 \
-    --lr-schedule constant --kl-coef 0.003 \
+    --lr-schedule constant --kl-coef "$kl" "${critic[@]}" \
     --wandb-name "$name" --output "$runs/$name"
 du -ab "$runs/$name" | sort -n | tail -8
 
