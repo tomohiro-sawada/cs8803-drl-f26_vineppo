@@ -159,10 +159,15 @@ start_step() {
     ) &
     pids+=("$!")
 }
+# vLLM accepts rank-4 adapters in a worker with capacity 8.
+worker_rank=$rank
+if [[ $rank == 4 ]]; then
+    worker_rank=8
+fi
 for ((worker = 0; worker < workers; worker++)); do
     start_step worker "${step[@]}" --output="$worker_dir/worker-$worker.log" "$VLLM_PYTHON" experiments/training/vllm_worker.py \
         --rank "$worker" --model-path "$model" --worker-dir "$worker_dir" \
-        --max-sequence-length "$context" --max-lora-rank "$rank" \
+        --max-sequence-length "$context" --max-lora-rank "$worker_rank" \
         --gpu-memory-utilization "$worker_memory"
 done
 start_step learner "${step[@]}" "${run[@]}"
