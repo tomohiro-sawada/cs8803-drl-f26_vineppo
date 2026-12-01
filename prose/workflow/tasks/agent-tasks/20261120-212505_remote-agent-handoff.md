@@ -878,3 +878,10 @@ Written by the follow-up session (job names `vp36`). Its goal: close the two gap
 - **Known differences from LoRA GRPO 200, besides the fine-tuning method:** the HF sampler in place of vLLM during training; checkpoint selection by HF validation (FP32) in place of vLLM validation; the test serves the FP32 weights in BF16.
 - **Collector** (`a549688`): reads the control's layout through `vp-training-analysis.py`, which checks the export record against the test and the selection; lists the new arms and the two 650 replays. It was checked on the second smoke (job 7398975) and cannot run in full until those runs exist.
 - **Scratch** is at 280.8 of 300 GB by `pace-quota`.
+
+### 20261130-220944 · `927ae3d`
+
+- The [PPO actor-sweep update](../../../agent-reports/20261130-215933_ppo-actor-sweep-progress.md) carries the six production job IDs and latest report results. OLMo MATH archive `7446241` verified 190 files (4,546,547,625 bytes), and its base link freed about 27 GiB.
+- The sweep runs on node-local storage at pin `c075665`. Shared scratch gets hash-checked test records and an `ARCHIVE_VERIFIED` marker after byte verification. The bucket gets the original run and weights. A dry integration test exercised both publication steps. Launcher and evaluation tests passed, including rank 4 with worker capacity 8.
+- Full-critic checkpoint restore `7446496` follows both smoke gates and links their duplicate bases before downloading the two 650 checkpoints. Replay and archive job `7446497` follows the restore and six production archives. RhoMath full-actor PPO smoke `7446498` depends on the six sweep jobs. The 200-update production control `7446499` depends on the smoke and uses pin `927ae3d`. All optional jobs were queued on November 30.
+- A full FP32 OLMo actor with the current HF runner needs about 146 GB for actor parameters, reference, gradients and AdamW moments, before adding the critic and activations. The H200 observed in the OLMo baseline has 150.2 GB total. Full-actor OLMo PPO is outside that single-GPU memory budget.

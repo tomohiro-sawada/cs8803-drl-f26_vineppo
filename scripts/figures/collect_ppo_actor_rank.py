@@ -92,6 +92,42 @@ def collect(runs_dir, *, partial, full):
     return data
 
 
+def plot_ranks(data, output):
+    import matplotlib.pyplot as plt
+
+    figure, panels = plt.subplots(1, 2, figsize=(8, 3.5), layout="constrained")
+    names = {"rho": "RhoMath 1.1B", "olmo": "OLMo-3-7B-SFT"}
+    for axis, (model, setting) in zip(panels, data.items(), strict=True):
+        rows = setting["ranks"]
+        ranks = [rank for rank in RANKS if "strict" in rows[str(rank)]]
+        center, low, high = zip(*(rows[str(rank)]["strict"] for rank in ranks))
+        axis.set_xscale("log", base=4)
+        axis.set_xticks(RANKS, RANKS)
+        axis.errorbar(
+            ranks,
+            center,
+            yerr=[
+                [a - b for a, b in zip(center, low)],
+                [b - a for a, b in zip(center, high)],
+            ],
+            marker="o",
+            capsize=3,
+            linestyle="none",
+            label="LoRA actor",
+        )
+        if "full" in rows:
+            score, lower, upper = rows["full"]["strict"]
+            axis.axhspan(lower, upper, color="0.8")
+            axis.axhline(score, color="0.35", linestyle="--", label="Full actor")
+            axis.legend(frameon=False, loc="best")
+        axis.set_title(f"{names[model]} · {setting['iterations']} × 128")
+        axis.set_xlabel("Actor LoRA rank")
+        axis.set_ylabel("Held-out Pass@1 (%)")
+        axis.grid(axis="y", alpha=0.25)
+    figure.savefig(output, dpi=180)
+    plt.close(figure)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs_dir", type=Path)
@@ -100,11 +136,14 @@ def main():
         "--partial", action="store_true", help="Include pending sweep cells."
     )
     parser.add_argument("--full", choices=MODELS, nargs="*", default=())
+    parser.add_argument("--figure", type=Path)
     args = parser.parse_args()
     data = collect(
         args.runs_dir.resolve(strict=True), partial=args.partial, full=args.full
     )
     args.out.write_text(json.dumps(data, indent=2) + "\n")
+    if args.figure is not None:
+        plot_ranks(data, args.figure)
 
 
 if __name__ == "__main__":
