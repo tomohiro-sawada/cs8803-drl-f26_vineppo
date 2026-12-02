@@ -1,0 +1,1603 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 14:36:28
+Job ID:    7227733
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-result-audit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{
+  "runs": {
+    "handoff-rho-rloo-200-s42-03": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.46455648218347234,
+        0.441910436202429,
+        0.4872025281645157
+      ],
+      "selection_iteration": 175,
+      "slurm": [
+        "7226473"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5361930294906166
+        ],
+        [
+          25,
+          0.5435656836461127
+        ],
+        [
+          50,
+          0.5650134048257374
+        ],
+        [
+          75,
+          0.5529490616621984
+        ],
+        [
+          100,
+          0.5737265415549598
+        ],
+        [
+          125,
+          0.5871313672922253
+        ],
+        [
+          150,
+          0.5958445040214477
+        ],
+        [
+          175,
+          0.6072386058981233
+        ],
+        [
+          200,
+          0.6058981233243967
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.490625,
+        "reference_kl": 2.0774967597783327,
+        "clip_frac": 0.3498046875,
+        "grad_norm": 14.7562585901469,
+        "truncation_fraction": 0.00125,
+        "response_length_mean": 101.762421875,
+        "raw_advantage_token_zero_fraction": 0.33108902655585054,
+        "group_zero_reward_variance_fraction": 0.3315625
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.515625,
+        "reference_kl": 3.7682672043144705,
+        "clip_frac": 0.3503125,
+        "grad_norm": 15.461721659898759,
+        "truncation_fraction": 0.0015625,
+        "response_length_mean": 104.6875,
+        "raw_advantage_token_zero_fraction": 0.3122378099096363,
+        "group_zero_reward_variance_fraction": 0.3275
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/031c6a4410204436ab23d5ddca785050"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2605118,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 226.28991510812193,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 313.1266560461372,
+        "actor_refresh_seconds": 44.065670178039,
+        "actor_update_seconds": 1297.3710507713258,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 96.01762840524316,
+        "validation_seconds": 334.96291171968915,
+        "iteration_seconds": 2315.998136730632,
+        "other_seconds": 4.164304502075538,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.003,
+      "seed": 42
+    },
+    "handoff-rho-rloo-200-s43-03": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.46768385140257773,
+        0.44497508406409636,
+        0.4903926187410591
+      ],
+      "selection_iteration": 200,
+      "slurm": [
+        "7226474"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5388739946380697
+        ],
+        [
+          25,
+          0.5462466487935658
+        ],
+        [
+          50,
+          0.5475871313672922
+        ],
+        [
+          75,
+          0.5630026809651475
+        ],
+        [
+          100,
+          0.5697050938337802
+        ],
+        [
+          125,
+          0.5871313672922251
+        ],
+        [
+          150,
+          0.5924932975871313
+        ],
+        [
+          175,
+          0.6085790884718498
+        ],
+        [
+          200,
+          0.6126005361930295
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.48703125,
+        "reference_kl": 2.0584585725889157,
+        "clip_frac": 0.3564453125,
+        "grad_norm": 14.843739401474595,
+        "truncation_fraction": 0.001171875,
+        "response_length_mean": 100.19703125,
+        "raw_advantage_token_zero_fraction": 0.30521050108364445,
+        "group_zero_reward_variance_fraction": 0.3103125
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.5590625,
+        "reference_kl": 3.291372623629868,
+        "clip_frac": 0.3553125,
+        "grad_norm": 13.583797833919526,
+        "truncation_fraction": 0.0003125,
+        "response_length_mean": 96.8590625,
+        "raw_advantage_token_zero_fraction": 0.34623203266878366,
+        "group_zero_reward_variance_fraction": 0.3625
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a47fa97417624902ba00cf5f6ec21f13"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2565044,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 219.01104826829396,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 320.5297848979826,
+        "actor_refresh_seconds": 53.161143479228485,
+        "actor_update_seconds": 1348.8697142699966,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 88.26242601213744,
+        "validation_seconds": 353.7538871569559,
+        "iteration_seconds": 2391.7376585823367,
+        "other_seconds": 8.149654497741722,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.003,
+      "seed": 43
+    },
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.4709059893858984,
+        0.44719077096492604,
+        0.49462120780687074
+      ],
+      "selection_iteration": 150,
+      "slurm": [
+        "7186783"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5361930294906166
+        ],
+        [
+          25,
+          0.5442359249329759
+        ],
+        [
+          50,
+          0.5737265415549598
+        ],
+        [
+          75,
+          0.5931635388739946
+        ],
+        [
+          100,
+          0.5844504021447721
+        ],
+        [
+          125,
+          0.6052278820375334
+        ],
+        [
+          150,
+          0.6193029490616622
+        ],
+        [
+          175,
+          0.6112600536193029
+        ],
+        [
+          200,
+          0.5978552278820375
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.5274609375,
+        "reference_kl": 0.14910977169835804,
+        "clip_frac": 0.004867215334686534,
+        "grad_norm": 0.48531250381842256,
+        "truncation_fraction": 0.0016015625,
+        "response_length_mean": 105.0936328125,
+        "raw_advantage_token_zero_fraction": 0.37487042877766436,
+        "group_zero_reward_variance_fraction": 0.388125
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.5628125,
+        "reference_kl": 0.6526097154233139,
+        "clip_frac": 0.006645591829692421,
+        "grad_norm": 0.5281683302670718,
+        "truncation_fraction": 0.0015625,
+        "response_length_mean": 109.958125,
+        "raw_advantage_token_zero_fraction": 0.4078959968330336,
+        "group_zero_reward_variance_fraction": 0.435
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/36a30617c8464529800a0ea847efd6b5"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2690397,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 230.34144917642698,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 252.3476138736587,
+        "actor_refresh_seconds": 43.52928025461733,
+        "actor_update_seconds": 1225.9035181021318,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 37.53003765339963,
+        "validation_seconds": 374.95779708144255,
+        "iteration_seconds": 2170.225523946807,
+        "other_seconds": 5.615827805129811,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 42
+    },
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.48260993176648975,
+        0.45862638926515864,
+        0.5065934742678209
+      ],
+      "selection_iteration": 200,
+      "slurm": [
+        "7199698"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5375335120643432
+        ],
+        [
+          25,
+          0.5442359249329759
+        ],
+        [
+          50,
+          0.5583109919571045
+        ],
+        [
+          75,
+          0.5824396782841823
+        ],
+        [
+          100,
+          0.5878016085790885
+        ],
+        [
+          125,
+          0.5958445040214477
+        ],
+        [
+          150,
+          0.5884718498659517
+        ],
+        [
+          175,
+          0.5904825737265416
+        ],
+        [
+          200,
+          0.6079088471849865
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.519140625,
+        "reference_kl": 0.06691706517084185,
+        "clip_frac": 0.004907743628177741,
+        "grad_norm": 0.4917622628901154,
+        "truncation_fraction": 0.0018359375,
+        "response_length_mean": 104.1741796875,
+        "raw_advantage_token_zero_fraction": 0.3574924460566193,
+        "group_zero_reward_variance_fraction": 0.3734375
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.5615625,
+        "reference_kl": 0.10971570414898452,
+        "clip_frac": 0.0060211157526282475,
+        "grad_norm": 0.520947665348649,
+        "truncation_fraction": 0.00125,
+        "response_length_mean": 105.2859375,
+        "raw_advantage_token_zero_fraction": 0.3981668401701426,
+        "group_zero_reward_variance_fraction": 0.425
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/028dcbe7769a4311b85e940246232edf"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2666859,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 256.4395533960778,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 305.20301234489307,
+        "actor_refresh_seconds": 63.307522719027475,
+        "actor_update_seconds": 1465.4782339527737,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 10.267206387827173,
+        "validation_seconds": 355.7226076668594,
+        "iteration_seconds": 2464.1272083004005,
+        "other_seconds": 7.709071832941845,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 42
+    },
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.5208017437452616,
+        0.49723060867058294,
+        0.5443728788199402
+      ],
+      "selection_iteration": 450,
+      "slurm": [
+        "7204551"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5375335120643432
+        ],
+        [
+          25,
+          0.5522788203753352
+        ],
+        [
+          50,
+          0.5851206434316354
+        ],
+        [
+          75,
+          0.603887399463807
+        ],
+        [
+          100,
+          0.6273458445040214
+        ],
+        [
+          125,
+          0.6246648793565683
+        ],
+        [
+          150,
+          0.6193029490616622
+        ],
+        [
+          175,
+          0.623994638069705
+        ],
+        [
+          200,
+          0.6434316353887399
+        ],
+        [
+          225,
+          0.6441018766756033
+        ],
+        [
+          250,
+          0.646112600536193
+        ],
+        [
+          275,
+          0.6394101876675603
+        ],
+        [
+          300,
+          0.6333780160857909
+        ],
+        [
+          325,
+          0.6347184986595173
+        ],
+        [
+          350,
+          0.6454423592493297
+        ],
+        [
+          375,
+          0.6367292225201072
+        ],
+        [
+          400,
+          0.6487935656836461
+        ],
+        [
+          425,
+          0.6615281501340482
+        ],
+        [
+          450,
+          0.6769436997319035
+        ],
+        [
+          475,
+          0.6628686327077749
+        ],
+        [
+          500,
+          0.6729222520107239
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.57065625,
+        "reference_kl": 4.0631149642394915,
+        "clip_frac": 0.005744516514957468,
+        "grad_norm": 0.5782117319144309,
+        "truncation_fraction": 0.001375,
+        "response_length_mean": 121.004328125,
+        "raw_advantage_token_zero_fraction": 0.38854400385135973,
+        "group_zero_reward_variance_fraction": 0.414625
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.6165625,
+        "reference_kl": 0.21375769088277594,
+        "clip_frac": 0.0061229808583084374,
+        "grad_norm": 0.4645984088629484,
+        "truncation_fraction": 0.001875,
+        "response_length_mean": 138.58625,
+        "raw_advantage_token_zero_fraction": 0.42374494199712914,
+        "group_zero_reward_variance_fraction": 0.4625
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4d0549e9034642bd9372147eff790d34"
+      ],
+      "logged_iterations": 500,
+      "expected_iterations": 500,
+      "primary_tokens": 7744277,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 633.3964480434079,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 788.4162083480041,
+        "actor_refresh_seconds": 152.80810674023814,
+        "actor_update_seconds": 3537.1989297012333,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 14.9003244896885,
+        "validation_seconds": 986.653790183831,
+        "iteration_seconds": 6138.6051420837175,
+        "other_seconds": 25.231334577314556,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 42
+    },
+    "long-grpo-rhomath-gsm8k-seed43-vllm-h100-200iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.45602729340409404,
+        0.4327735656769882,
+        0.47928102113119986
+      ],
+      "selection_iteration": 100,
+      "slurm": [
+        "7199700"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5348525469168901
+        ],
+        [
+          25,
+          0.5482573726541555
+        ],
+        [
+          50,
+          0.5596514745308312
+        ],
+        [
+          75,
+          0.5536193029490617
+        ],
+        [
+          100,
+          0.5911528150134048
+        ],
+        [
+          125,
+          0.5683646112600537
+        ],
+        [
+          150,
+          0.574396782841823
+        ],
+        [
+          175,
+          0.5884718498659517
+        ],
+        [
+          200,
+          0.5810991957104558
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.5101953125,
+        "reference_kl": 0.06434539071063852,
+        "clip_frac": 0.00433724444048039,
+        "grad_norm": 0.4790121172694489,
+        "truncation_fraction": 0.001171875,
+        "response_length_mean": 105.4315234375,
+        "raw_advantage_token_zero_fraction": 0.3515841948423135,
+        "group_zero_reward_variance_fraction": 0.3625
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.585625,
+        "reference_kl": 0.10796078938758001,
+        "clip_frac": 0.006281749305962876,
+        "grad_norm": 0.5150131987035275,
+        "truncation_fraction": 0.000625,
+        "response_length_mean": 107.0121875,
+        "raw_advantage_token_zero_fraction": 0.38800112441138573,
+        "group_zero_reward_variance_fraction": 0.4175
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ae64c7a874d54513a06ab4f3dc8a2d96"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2699047,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 224.76610635081306,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 338.07877424522303,
+        "actor_refresh_seconds": 65.08736953651533,
+        "actor_update_seconds": 1469.493117888458,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 11.649392595980316,
+        "validation_seconds": 397.8936976750847,
+        "iteration_seconds": 2518.8740464469884,
+        "other_seconds": 11.905588154913858,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 43
+    },
+    "long-grpo-rhomath-gsm8k-seed43-vllm-h100-500iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.5088134950720242,
+        0.48541310498203977,
+        0.5322138851620087
+      ],
+      "selection_iteration": 350,
+      "slurm": [
+        "7204552"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5368632707774799
+        ],
+        [
+          25,
+          0.5455764075067024
+        ],
+        [
+          50,
+          0.5563002680965148
+        ],
+        [
+          75,
+          0.5737265415549598
+        ],
+        [
+          100,
+          0.5837801608579088
+        ],
+        [
+          125,
+          0.579088471849866
+        ],
+        [
+          150,
+          0.6159517426273458
+        ],
+        [
+          175,
+          0.6058981233243967
+        ],
+        [
+          200,
+          0.6300268096514745
+        ],
+        [
+          225,
+          0.6340482573726541
+        ],
+        [
+          250,
+          0.6206434316353887
+        ],
+        [
+          275,
+          0.6373994638069704
+        ],
+        [
+          300,
+          0.6387399463806971
+        ],
+        [
+          325,
+          0.6420911528150134
+        ],
+        [
+          350,
+          0.646112600536193
+        ],
+        [
+          375,
+          0.6434316353887399
+        ],
+        [
+          400,
+          0.6434316353887399
+        ],
+        [
+          425,
+          0.6373994638069704
+        ],
+        [
+          450,
+          0.6306970509383378
+        ],
+        [
+          475,
+          0.6266756032171581
+        ],
+        [
+          500,
+          0.6226541554959786
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.56096875,
+        "reference_kl": 0.15212040570028137,
+        "clip_frac": 0.005805330001459879,
+        "grad_norm": 0.4980411283466965,
+        "truncation_fraction": 0.002515625,
+        "response_length_mean": 119.179875,
+        "raw_advantage_token_zero_fraction": 0.36042229012807797,
+        "group_zero_reward_variance_fraction": 0.392
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.625,
+        "reference_kl": 0.15347435706295073,
+        "clip_frac": 0.00592382270078815,
+        "grad_norm": 0.465397741869092,
+        "truncation_fraction": 0.006875,
+        "response_length_mean": 131.2253125,
+        "raw_advantage_token_zero_fraction": 0.36149157003853266,
+        "group_zero_reward_variance_fraction": 0.4325
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/014ace656f404ad5a2a4fa445e02f2a3"
+      ],
+      "logged_iterations": 500,
+      "expected_iterations": 500,
+      "primary_tokens": 7627512,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 675.5930491040344,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 775.0806240961538,
+        "actor_refresh_seconds": 148.7389240922057,
+        "actor_update_seconds": 3704.444579658797,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 14.606728573795408,
+        "validation_seconds": 994.6460435979534,
+        "iteration_seconds": 6336.071118202701,
+        "other_seconds": 22.96116907976102,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 43
+    },
+    "long-grpo-rhomath-gsm8k-seed44-vllm-h100-200iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.4749810462471569,
+        0.4509896311364819,
+        0.49897246135783196
+      ],
+      "selection_iteration": 200,
+      "slurm": [
+        "7199702"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5355227882037534
+        ],
+        [
+          25,
+          0.5536193029490617
+        ],
+        [
+          50,
+          0.5750670241286864
+        ],
+        [
+          75,
+          0.5750670241286864
+        ],
+        [
+          100,
+          0.5831099195710456
+        ],
+        [
+          125,
+          0.6032171581769437
+        ],
+        [
+          150,
+          0.5844504021447721
+        ],
+        [
+          175,
+          0.5864611260053619
+        ],
+        [
+          200,
+          0.603887399463807
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.5116015625,
+        "reference_kl": 0.07524083289808288,
+        "clip_frac": 0.004637582428131282,
+        "grad_norm": 0.4867602853663266,
+        "truncation_fraction": 0.0058984375,
+        "response_length_mean": 109.717734375,
+        "raw_advantage_token_zero_fraction": 0.3235653529201113,
+        "group_zero_reward_variance_fraction": 0.3384375
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.575,
+        "reference_kl": 0.14966210750746542,
+        "clip_frac": 0.006427622255905589,
+        "grad_norm": 0.5043739601969719,
+        "truncation_fraction": 0.0175,
+        "response_length_mean": 122.4284375,
+        "raw_advantage_token_zero_fraction": 0.3311449311302705,
+        "group_zero_reward_variance_fraction": 0.4
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f7a655bd2937437da7f2831ae4e3066e"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2808774,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 311.99619375308976,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 342.1671655362006,
+        "actor_refresh_seconds": 65.99773206328973,
+        "actor_update_seconds": 1705.6614985426422,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 12.713974613929167,
+        "validation_seconds": 402.94753981614485,
+        "iteration_seconds": 2853.166872556787,
+        "other_seconds": 11.682768231490627,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 44
+    },
+    "long-grpo-rhomath-gsm8k-seed44-vllm-h100-500iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.5224601971190296,
+        0.49868654330082635,
+        0.5462338509372328
+      ],
+      "selection_iteration": 425,
+      "slurm": [
+        "7204553"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5361930294906166
+        ],
+        [
+          25,
+          0.5569705093833781
+        ],
+        [
+          50,
+          0.5650134048257374
+        ],
+        [
+          75,
+          0.5650134048257374
+        ],
+        [
+          100,
+          0.5804289544235925
+        ],
+        [
+          125,
+          0.5871313672922251
+        ],
+        [
+          150,
+          0.6045576407506702
+        ],
+        [
+          175,
+          0.6186327077747988
+        ],
+        [
+          200,
+          0.6394101876675603
+        ],
+        [
+          225,
+          0.6434316353887399
+        ],
+        [
+          250,
+          0.628686327077748
+        ],
+        [
+          275,
+          0.6407506702412868
+        ],
+        [
+          300,
+          0.6474530831099196
+        ],
+        [
+          325,
+          0.6487935656836461
+        ],
+        [
+          350,
+          0.646112600536193
+        ],
+        [
+          375,
+          0.6474530831099196
+        ],
+        [
+          400,
+          0.6615281501340482
+        ],
+        [
+          425,
+          0.6655495978552279
+        ],
+        [
+          450,
+          0.6387399463806971
+        ],
+        [
+          475,
+          0.6481233243967828
+        ],
+        [
+          500,
+          0.6575067024128687
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.57090625,
+        "reference_kl": 1.1232365815072913,
+        "clip_frac": 0.005346688669009381,
+        "grad_norm": 0.5431546347253025,
+        "truncation_fraction": 0.004140625,
+        "response_length_mean": 115.99946875,
+        "raw_advantage_token_zero_fraction": 0.36347599616778176,
+        "group_zero_reward_variance_fraction": 0.397625
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.6325,
+        "reference_kl": 8.125781807269668,
+        "clip_frac": 0.0057537208704525255,
+        "grad_norm": 0.7805606467649341,
+        "truncation_fraction": 0.0090625,
+        "response_length_mean": 132.99875,
+        "raw_advantage_token_zero_fraction": 0.4044752400916484,
+        "group_zero_reward_variance_fraction": 0.48
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f85ac506e433499ba0cae2e07906c2cb"
+      ],
+      "logged_iterations": 500,
+      "expected_iterations": 500,
+      "primary_tokens": 7423966,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 753.321277294308,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 775.7257000647951,
+        "actor_refresh_seconds": 132.89797876030207,
+        "actor_update_seconds": 3810.8961337020155,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 14.711057904874906,
+        "validation_seconds": 955.8794397613965,
+        "iteration_seconds": 6462.804260288365,
+        "other_seconds": 19.372672800673172,
+        "mc_generation_seconds": 0.0
+      },
+      "kl_coef": 0.0001,
+      "seed": 44
+    },
+    "long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.5093347232752085,
+        0.4857693222252763,
+        0.5329001243251407
+      ],
+      "selection_iteration": 175,
+      "slurm": [
+        "7187902"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5375335120643432
+        ],
+        [
+          25,
+          0.5489276139410189
+        ],
+        [
+          50,
+          0.6032171581769437
+        ],
+        [
+          75,
+          0.6126005361930295
+        ],
+        [
+          100,
+          0.6193029490616622
+        ],
+        [
+          125,
+          0.6199731903485255
+        ],
+        [
+          150,
+          0.6434316353887399
+        ],
+        [
+          175,
+          0.6722520107238605
+        ],
+        [
+          200,
+          0.6635388739946381
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.54296875,
+        "reference_kl": 5.793943749966566,
+        "clip_frac": 0.0034783183259696673,
+        "grad_norm": 0.609048515688628,
+        "truncation_fraction": 0.00078125,
+        "response_length_mean": 108.9532421875,
+        "raw_advantage_token_zero_fraction": 0.5487297301211369,
+        "vineppo/mc_prefix_value_mean": 0.47293687550765684,
+        "vineppo/mc_prefix_value_std": 0.4118089557400093
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.58,
+        "reference_kl": 9.762778505533934,
+        "clip_frac": 0.004769575511381845,
+        "grad_norm": 0.6516640119254589,
+        "truncation_fraction": 0.0003125,
+        "response_length_mean": 114.4140625,
+        "raw_advantage_token_zero_fraction": 0.5972511798614283,
+        "vineppo/mc_prefix_value_mean": 0.5056958280467451,
+        "vineppo/mc_prefix_value_std": 0.4172457531681224
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/05cc2b2ba8854f3e871594b260135bcf"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2789203,
+      "mc_tokens": 78072615,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 213.52427922189236,
+        "mc_estimation_seconds": 3399.2909073242918,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 323.69108477490954,
+        "actor_refresh_seconds": 58.813672453863546,
+        "actor_update_seconds": 1328.9354219937231,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 44.60095923230983,
+        "validation_seconds": 442.3433402408846,
+        "iteration_seconds": 6015.177389368648,
+        "other_seconds": 203.97772412677296,
+        "mc_generation_seconds": 3345.825249460293
+      },
+      "kl_coef": 0.0001,
+      "seed": 42
+    },
+    "long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.5046910538286581,
+        0.4814766191642229,
+        0.5279054884930933
+      ],
+      "selection_iteration": 150,
+      "slurm": [
+        "7199697"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5361930294906166
+        ],
+        [
+          25,
+          0.5703753351206435
+        ],
+        [
+          50,
+          0.5851206434316354
+        ],
+        [
+          75,
+          0.5951742627345844
+        ],
+        [
+          100,
+          0.6280160857908847
+        ],
+        [
+          125,
+          0.613941018766756
+        ],
+        [
+          150,
+          0.6675603217158177
+        ],
+        [
+          175,
+          0.6508042895442359
+        ],
+        [
+          200,
+          0.660857908847185
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.5446875,
+        "reference_kl": 5.76911823437782,
+        "clip_frac": 0.003774864618362699,
+        "grad_norm": 0.6292307836562395,
+        "truncation_fraction": 0.0008984375,
+        "response_length_mean": 108.0171484375,
+        "raw_advantage_token_zero_fraction": 0.544637541626718,
+        "vineppo/mc_prefix_value_mean": 0.4740710447395865,
+        "vineppo/mc_prefix_value_std": 0.41265878348121116
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.581875,
+        "reference_kl": 10.161178279221058,
+        "clip_frac": 0.00402067675931903,
+        "grad_norm": 0.6473093448579311,
+        "truncation_fraction": 0.0009375,
+        "response_length_mean": 118.74,
+        "raw_advantage_token_zero_fraction": 0.5622409785141046,
+        "vineppo/mc_prefix_value_mean": 0.496236662351915,
+        "vineppo/mc_prefix_value_std": 0.4183842055982086
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/799d68000e574e4a8678610f565df53b"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2765239,
+      "mc_tokens": 77554868,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 220.12350487569347,
+        "mc_estimation_seconds": 3300.7405906913336,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 306.2674140271265,
+        "actor_refresh_seconds": 132.30263670400018,
+        "actor_update_seconds": 1297.1956002466613,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 10.0246999328956,
+        "validation_seconds": 373.0329488060088,
+        "iteration_seconds": 5832.7958762217895,
+        "other_seconds": 193.10848093807,
+        "mc_generation_seconds": 3250.080133522919
+      },
+      "kl_coef": 0.0001,
+      "seed": 42
+    },
+    "long-vineppo-rhomath-gsm8k-seed43-vllm-h100-200iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.4987680060652009,
+        0.475426024714388,
+        0.5221099874160138
+      ],
+      "selection_iteration": 125,
+      "slurm": [
+        "7199699"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5361930294906166
+        ],
+        [
+          25,
+          0.5549597855227882
+        ],
+        [
+          50,
+          0.5851206434316354
+        ],
+        [
+          75,
+          0.6394101876675603
+        ],
+        [
+          100,
+          0.6420911528150134
+        ],
+        [
+          125,
+          0.6735924932975872
+        ],
+        [
+          150,
+          0.6615281501340482
+        ],
+        [
+          175,
+          0.6548257372654156
+        ],
+        [
+          200,
+          0.6668900804289544
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.547421875,
+        "reference_kl": 5.784112207076978,
+        "clip_frac": 0.0034243565173346724,
+        "grad_norm": 0.5972788645140826,
+        "truncation_fraction": 0.0008984375,
+        "response_length_mean": 108.536015625,
+        "raw_advantage_token_zero_fraction": 0.5477980305070698,
+        "vineppo/mc_prefix_value_mean": 0.48350736244061804,
+        "vineppo/mc_prefix_value_std": 0.4084477053430573
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.6265625,
+        "reference_kl": 9.748385182321071,
+        "clip_frac": 0.004567127760092262,
+        "grad_norm": 0.6505840487778187,
+        "truncation_fraction": 0.000625,
+        "response_length_mean": 114.4225,
+        "raw_advantage_token_zero_fraction": 0.6015987798698476,
+        "vineppo/mc_prefix_value_mean": 0.5580696717340847,
+        "vineppo/mc_prefix_value_std": 0.41816144490126583
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d9966bb4f1b149259f36200cabf1044b"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2778522,
+      "mc_tokens": 72833734,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 211.43516106600873,
+        "mc_estimation_seconds": 3205.6118228039704,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 322.72824561037123,
+        "actor_refresh_seconds": 49.478755672695115,
+        "actor_update_seconds": 1351.5403229778167,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 11.124437720514834,
+        "validation_seconds": 367.0075698434375,
+        "iteration_seconds": 5724.593891690252,
+        "other_seconds": 205.6675759954378,
+        "mc_generation_seconds": 3153.6834269976243
+      },
+      "kl_coef": 0.0001,
+      "seed": 43
+    },
+    "long-vineppo-rhomath-gsm8k-seed44-vllm-h100-200iter-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.48483699772554967,
+        0.46171070802571806,
+        0.5079632874253813
+      ],
+      "selection_iteration": 125,
+      "slurm": [
+        "7199701"
+      ],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [
+        [
+          0,
+          0.5361930294906166
+        ],
+        [
+          25,
+          0.5583109919571045
+        ],
+        [
+          50,
+          0.5730563002680965
+        ],
+        [
+          75,
+          0.5831099195710456
+        ],
+        [
+          100,
+          0.6072386058981233
+        ],
+        [
+          125,
+          0.6528150134048257
+        ],
+        [
+          150,
+          0.6427613941018766
+        ],
+        [
+          175,
+          0.6333780160857909
+        ],
+        [
+          200,
+          0.6273458445040214
+        ]
+      ],
+      "training_health_mean": {
+        "reward_mean": 0.5409375,
+        "reference_kl": 5.131178731909022,
+        "clip_frac": 0.003781839497578403,
+        "grad_norm": 0.6481938876956701,
+        "truncation_fraction": 0.0008203125,
+        "response_length_mean": 105.309609375,
+        "raw_advantage_token_zero_fraction": 0.5386411574455118,
+        "vineppo/mc_prefix_value_mean": 0.4754591177804601,
+        "vineppo/mc_prefix_value_std": 0.408769089846362
+      },
+      "training_health_tail_mean": {
+        "reward_mean": 0.6215625,
+        "reference_kl": 8.088440430536867,
+        "clip_frac": 0.005241268259051139,
+        "grad_norm": 0.702498646825552,
+        "truncation_fraction": 0.0003125,
+        "response_length_mean": 107.463125,
+        "raw_advantage_token_zero_fraction": 0.6051851581273375,
+        "vineppo/mc_prefix_value_mean": 0.5557335041673509,
+        "vineppo/mc_prefix_value_std": 0.41719985329053133
+      },
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a46b774c4d5d496894d85c82a76c92b5"
+      ],
+      "logged_iterations": 200,
+      "expected_iterations": 200,
+      "primary_tokens": 2695926,
+      "mc_tokens": 72923477,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {
+        "primary_generation_seconds": 206.08644620561972,
+        "mc_estimation_seconds": 3266.2019606421236,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 323.99364370293915,
+        "actor_refresh_seconds": 76.50166740058921,
+        "actor_update_seconds": 1343.842761874199,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 15.246802926296368,
+        "validation_seconds": 366.90246423287317,
+        "iteration_seconds": 5795.040976776741,
+        "other_seconds": 196.2652297921013,
+        "mc_generation_seconds": 3216.224832542008
+      },
+      "kl_coef": 0.0001,
+      "seed": 44
+    },
+    "sft-baseline-test-rhomath-gsm8k-vllm-h100-01": {
+      "task": "gsm8k",
+      "test_pass_at_1": [
+        0.4015352539802881,
+        0.38051443723529177,
+        0.42255607072528445
+      ],
+      "selection_iteration": null,
+      "slurm": [],
+      "resume_iterations": [],
+      "changes_across_resumes": {},
+      "validation": [],
+      "training_health_mean": {},
+      "training_health_tail_mean": {},
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/6e2b00733ec34779ae801c00a320b29d"
+      ],
+      "logged_iterations": 0,
+      "expected_iterations": 0,
+      "primary_tokens": 0,
+      "mc_tokens": 0,
+      "retried_recorded_tokens": 0,
+      "phase_seconds": {},
+      "kl_coef": null,
+      "seed": 42
+    }
+  },
+  "same_seed_differences": {
+    "handoff-rho-rloo-200-s42-03 minus long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": [
+      -0.00634950720242608,
+      -0.021943876184527034,
+      0.009244861779674873
+    ],
+    "handoff-rho-rloo-200-s42-03 minus long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      -0.01805344958301744,
+      -0.03391361856306217,
+      -0.002193280602972702
+    ],
+    "handoff-rho-rloo-200-s42-03 minus long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01": [
+      -0.05624526156178923,
+      -0.07459295824905887,
+      -0.0378975648745196
+    ],
+    "handoff-rho-rloo-200-s42-03 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": [
+      -0.044778241091736164,
+      -0.061733478620294435,
+      -0.027823003563177896
+    ],
+    "handoff-rho-rloo-200-s42-03 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      -0.040134571645185746,
+      -0.05518780202424233,
+      -0.02508134126612916
+    ],
+    "handoff-rho-rloo-200-s42-03 minus sft-baseline-test-rhomath-gsm8k-vllm-h100-01": [
+      0.06302122820318423,
+      0.0496459663163384,
+      0.07639649009003006
+    ],
+    "handoff-rho-rloo-200-s43-03 minus long-grpo-rhomath-gsm8k-seed43-vllm-h100-200iter-01": [
+      0.0116565579984837,
+      -0.0034319039854322775,
+      0.026745019982399677
+    ],
+    "handoff-rho-rloo-200-s43-03 minus long-grpo-rhomath-gsm8k-seed43-vllm-h100-500iter-01": [
+      -0.04112964366944655,
+      -0.05943400645109449,
+      -0.022825280887798605
+    ],
+    "handoff-rho-rloo-200-s43-03 minus long-vineppo-rhomath-gsm8k-seed43-vllm-h100-200iter-01": [
+      -0.0310841546626232,
+      -0.04606917681798879,
+      -0.01609913250725761
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      -0.011703942380591357,
+      -0.028555717619222355,
+      0.005147832858039639
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01": [
+      -0.04989575435936315,
+      -0.06911871436142811,
+      -0.030672794357298198
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": [
+      -0.038428733889310084,
+      -0.054848172660782984,
+      -0.022009295117837186
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      -0.033785064442759666,
+      -0.049519181583627,
+      -0.018050947301892325
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus sft-baseline-test-rhomath-gsm8k-vllm-h100-01": [
+      0.06937073540561031,
+      0.052875057447676295,
+      0.08586641336354434
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02 minus long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01": [
+      -0.0381918119787718,
+      -0.057068839406203664,
+      -0.019314784551339937
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": [
+      -0.026724791508718725,
+      -0.044132413879432696,
+      -0.009317169138004754
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      -0.02208112206216831,
+      -0.03912152533625726,
+      -0.005040718788079362
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02 minus sft-baseline-test-rhomath-gsm8k-vllm-h100-01": [
+      0.08107467778620167,
+      0.06420376783500989,
+      0.09794558773739345
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01": [
+      0.01146702047005307,
+      -0.006321425048636465,
+      0.029255465988742606
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      0.01611068991660349,
+      -0.001381897237567025,
+      0.033603277070774
+    ],
+    "long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01 minus sft-baseline-test-rhomath-gsm8k-vllm-h100-01": [
+      0.11926648976497346,
+      0.10124032688655918,
+      0.13729265264338775
+    ],
+    "long-grpo-rhomath-gsm8k-seed43-vllm-h100-200iter-01 minus long-grpo-rhomath-gsm8k-seed43-vllm-h100-500iter-01": [
+      -0.05278620166793025,
+      -0.07201472509740811,
+      -0.03355767823845239
+    ],
+    "long-grpo-rhomath-gsm8k-seed43-vllm-h100-200iter-01 minus long-vineppo-rhomath-gsm8k-seed43-vllm-h100-200iter-01": [
+      -0.0427407126611069,
+      -0.05909504804132763,
+      -0.026386377280886168
+    ],
+    "long-grpo-rhomath-gsm8k-seed43-vllm-h100-500iter-01 minus long-vineppo-rhomath-gsm8k-seed43-vllm-h100-200iter-01": [
+      0.01004548900682335,
+      -0.007704658889759979,
+      0.02779563690340668
+    ],
+    "long-grpo-rhomath-gsm8k-seed44-vllm-h100-200iter-01 minus long-grpo-rhomath-gsm8k-seed44-vllm-h100-500iter-01": [
+      -0.04747915087187263,
+      -0.065190568054678,
+      -0.029767733689067252
+    ],
+    "long-grpo-rhomath-gsm8k-seed44-vllm-h100-200iter-01 minus long-vineppo-rhomath-gsm8k-seed44-vllm-h100-200iter-01": [
+      -0.009855951478392721,
+      -0.026410691883467105,
+      0.006698788926681661
+    ],
+    "long-grpo-rhomath-gsm8k-seed44-vllm-h100-500iter-01 minus long-vineppo-rhomath-gsm8k-seed44-vllm-h100-200iter-01": [
+      0.03762319939347991,
+      0.020451929096691777,
+      0.05479446969026805
+    ],
+    "long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02": [
+      0.004643669446550417,
+      -0.010954112270999475,
+      0.020241451164100307
+    ],
+    "long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01 minus sft-baseline-test-rhomath-gsm8k-vllm-h100-01": [
+      0.10779946929492039,
+      0.09037294850463574,
+      0.12522599008520502
+    ],
+    "long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02 minus sft-baseline-test-rhomath-gsm8k-vllm-h100-01": [
+      0.10315579984836998,
+      0.0868313894420197,
+      0.11948021025472026
+    ]
+  }
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 14:36:44
+Job ID:        7227733
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-result-audit
+Resources:     cpu=1,mem=4G,node=1
+Rsrc Used:     cput=00:00:16,vmem=0,walltime=00:00:16,mem=343680K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-1-1
+---------------------------------------

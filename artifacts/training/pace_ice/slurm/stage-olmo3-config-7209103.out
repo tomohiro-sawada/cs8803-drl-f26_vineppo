@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 21:35:43
+Job ID:    7209103
+User ID:   tsawada7
+Account:   math
+Job name:  stage-olmo3-config
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+path=/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/math/models/Olmo-3-7B-Instruct-SFT-e1452fc
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 21:35:45
+Job ID:        7209103
+User ID:       tsawada7
+Account:       math
+Job name:      stage-olmo3-config
+Resources:     cpu=2,mem=4G,node=1
+Rsrc Used:     cput=00:00:06,vmem=0,walltime=00:00:03,mem=84188K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-2
+---------------------------------------

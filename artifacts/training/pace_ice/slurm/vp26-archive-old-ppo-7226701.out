@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:47:12
+Job ID:    7226701
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-archive-old-ppo
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-smoke-ppo-02: 57 files, 42202364755 bytes
+verified training/pace_ice/handoff-smoke-ppo-02: 57 files, 42202364755 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:54:27
+Job ID:        7226701
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-archive-old-ppo
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:21:45,vmem=0,walltime=00:07:15,mem=16600100K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-2
+---------------------------------------

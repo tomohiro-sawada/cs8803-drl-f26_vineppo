@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▍         | 10/201 [00:00<00:03, 59.07it/s]Loading weights:   8%|▊         | 17/201 [00:00<00:03, 47.12it/s]Loading weights:  19%|█▉        | 39/201 [00:00<00:01, 99.19it/s]Loading weights:  25%|██▌       | 51/201 [00:00<00:01, 78.17it/s]Loading weights:  35%|███▍      | 70/201 [00:00<00:01, 101.46it/s]Loading weights:  43%|████▎     | 87/201 [00:00<00:00, 115.88it/s]Loading weights:  50%|█████     | 101/201 [00:01<00:00, 101.81it/s]Loading weights:  56%|█████▌    | 113/201 [00:01<00:01, 80.70it/s] Loading weights:  62%|██████▏   | 124/201 [00:01<00:00, 81.34it/s]Loading weights:  68%|██████▊   | 137/201 [00:01<00:00, 91.15it/s]Loading weights:  74%|███████▎  | 148/201 [00:01<00:00, 82.78it/s]Loading weights:  79%|███████▊  | 158/201 [00:01<00:00, 76.25it/s]Loading weights:  83%|████████▎ | 167/201 [00:02<00:00, 70.51it/s]Loading weights:  87%|████████▋ | 175/201 [00:02<00:00, 68.72it/s]Loading weights: 100%|██████████| 201/201 [00:02<00:00, 90.25it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16715.68it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 3745648e28cc4077a7426b7de64db222
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-grpo-650-s42-07/attempt-0001/wandb/run-20261122_074238-3745648e28cc4077a7426b7de64db222
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-grpo-650-s42-07
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/3745648e28cc4077a7426b7de64db222
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ████▇▇▇▇▇▇▆▆▆▅▅▅▅▅▅▅▅▅▄▄▄▃▃▃▃▃▃▃▂▂▂▂▂▂▁▁
+wandb:        actor_refresh_seconds ▆▁▁█▁▂▁▁▁▁▁▂▁▁▁▁▁▁▁▁▁▁▂▁▁▃▁▁▁▁▁▁▁▁▁▁▁▂▁▁
+wandb:         actor_update_seconds ▂▃▃▅▃▃▄▃▁▄▂█▂▄▂▇▅▄▂▄▄▄▃▄▃▃▃▆▃▄▆▄▃▃▃▅▅▃▁▅
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▄▃▅▅▅▄▅▅▄▃▆▅█▄▆▃▃▃▄▃▂▁▃▃▅▃▂▅▃▄▂▄▃▃▂▃▃▂▂▂
+wandb:     budget/iteration_seconds ▁▁▁▁▁▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▅▅▅▅▅▅▅▆▆▆▆▇▇▇▇▇▇███
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▁▁▁▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇████
+wandb:                          +49 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 0
+wandb:        actor_refresh_seconds 0.26235
+wandb:         actor_update_seconds 45.85421
+wandb:          allocated_bytes_end 4555778048
+wandb:                    approx_kl 0.00025
+wandb:     budget/iteration_seconds 9113.70275
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 79872
+wandb:                          +67 ...
+wandb: 
+wandb: 🚀 View run handoff-rho-grpo-650-s42-07 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/3745648e28cc4077a7426b7de64db222
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-grpo-650-s42-07/attempt-0001/wandb/run-20261122_074238-3745648e28cc4077a7426b7de64db222/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed

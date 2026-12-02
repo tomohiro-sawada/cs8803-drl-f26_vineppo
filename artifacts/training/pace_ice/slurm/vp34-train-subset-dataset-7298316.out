@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 20:00:02
+Job ID:    7298316
+User ID:   tsawada7
+Account:   math
+Job name:  vp34-train-subset-dataset
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/datasets/gsm8k-train373-as-validation-s42: validation is 373 train rows, seed 42
+{'train': 7100, 'validation': 373, 'test': 1319}
+validation in train: 0 test in train: 0
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 20:00:21
+Job ID:        7298316
+User ID:       tsawada7
+Account:       math
+Job name:      vp34-train-subset-dataset
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:00:34,vmem=0,walltime=00:00:17,mem=225872K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-1-1
+---------------------------------------

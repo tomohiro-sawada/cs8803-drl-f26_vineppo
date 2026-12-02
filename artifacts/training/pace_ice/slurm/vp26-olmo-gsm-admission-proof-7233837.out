@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 21:35:14
+Job ID:    7233837
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo-gsm-admission-proof
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+Validated OLMo MATH and GSM8K admission order with identical production options and reservations.
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 21:35:15
+Job ID:        7233837
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo-gsm-admission-proof
+Resources:     cpu=1,mem=2G,node=1
+Rsrc Used:     cput=00:00:02,vmem=0,walltime=00:00:02,mem=14300K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

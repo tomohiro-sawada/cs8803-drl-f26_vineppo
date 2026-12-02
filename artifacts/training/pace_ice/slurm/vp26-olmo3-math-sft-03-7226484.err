@@ -1,0 +1,60 @@
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-sft-03/test/wandb/run-20261121_150750-e0696d624386463281804c8ed9933631
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-math-sft-03
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/e0696d624386463281804c8ed9933631
+wandb: updating run metadata; uploading summary
+wandb: 
+wandb: Run summary:
+wandb: failure_type AssertionError
+wandb: 
+wandb: 🚀 View run handoff-olmo3-math-sft-03 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/e0696d624386463281804c8ed9933631
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-sft-03/test/wandb/run-20261121_150750-e0696d624386463281804c8ed9933631/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/scripts/diagnostics/evaluate_model_baseline.py", line 83, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/scripts/diagnostics/evaluate_model_baseline.py", line 75, in main
+    result = evaluate.main(options)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/evaluate.py", line 711, in main
+    result = base | run_rounds(
+                    ~~~~~~~~~~^
+        args,
+        ^^^^^
+    ...<4 lines>...
+        formatter=partial(profile.format, tokenizer),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/evaluate.py", line 379, in run_rounds
+    records, metrics = evaluate(
+                       ~~~~~~~~^
+        examples[start : start + args.batch_size],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        reference_is_solution=task == "math",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/src/runtime/evaluate.py", line 85, in evaluate
+    completions = generator.generate(
+        prompts,
+    ...<2 lines>...
+        temperature=temperature,
+    )
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/evaluate.py", line 109, in generate
+    else {"stop_token_ids": self.profile.eos_ids(self.tokenizer)}
+                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/src/core/prompt_protocol.py", line 53, in eos_ids
+    assert all(type(t) is int and t in tokenizer.all_special_ids for t in tokens)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+srun: error: atl1-1-03-017-16-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-017-16-0: task 0: Killed

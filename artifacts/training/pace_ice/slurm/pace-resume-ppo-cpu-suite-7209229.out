@@ -1,0 +1,74 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 21:42:16
+Job ID:    7209229
+User ID:   tsawada7
+Account:   math
+Job name:  pace-resume-ppo-cpu-suite
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+...................F.................................................... [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+....................................................................     [100%]
+=================================== FAILURES ===================================
+_____________ test_main_pinned_train_model_loading_and_provenance ______________
+tests/test_sample_segmentation.py:360: in test_main_pinned_train_model_loading_and_provenance
+    result = sampler.main(config)
+             ^^^^^^^^^^^^^^^^^^^^
+scripts/diagnostics/sample_segmentation.py:307: in main
+    str(path.relative_to(ROOT)): hashlib.sha256(
+        ^^^^^^^^^^^^^^^^^^^^^^
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py:385: in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+E   ValueError: '/home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/inference.py' is not in the subpath of '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89'
+=============================== warnings summary ===============================
+../../../../../../../../home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+../../../../../../../../home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 11 warnings
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sample_segmentation.py::test_main_pinned_train_model_loading_and_provenance
+1 failed, 1579 passed, 43 warnings in 88.34s (0:01:28)
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 21:43:48
+Job ID:        7209229
+User ID:       tsawada7
+Account:       math
+Job name:      pace-resume-ppo-cpu-suite
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:06:12,vmem=0,walltime=00:01:33,mem=1459396K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-4-1
+---------------------------------------

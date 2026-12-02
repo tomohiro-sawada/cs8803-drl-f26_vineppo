@@ -1,0 +1,30 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 20:51:32
+Job ID:    7233427
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo-math-reference-audit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+train {'different': 188, 'same': 11312, 'multi-full': 161, 'bad-full': 6, 'bad-final': 4}
+(1740, 'test/number_theory/880.json', '\\mbox{Saturday}', ('',), ('',), 'Since $31 \\equiv 3$ (mod 7), he made his wife disappear 3 days before a Tuesday, or $\\boxed{\\mbox{Saturday}}$.')
+(3512, 'train/prealgebra/79.json', '\\mbox{four}', ('',), ('',), 'The positive integers that divide exactly into $40$ are $1,$ $2,$ $4,$ $5,$ $8,$ $10,$ $20,$ $40.$\n\nThe positive integers that divide exactly into $72$ are $1,$ $2,$ $3,$ $4,$ $6,$ $8,$ $9,$ $12,$ $18,$ $24,$ $36,$ $72.$\n\nThe numbers that occur in both lists are $1,$ $2,$ $4,$ $8,$ or $\\boxed{\\mbox{four}}$ numbers in total.')
+(4867, 'train/algebra/25040.json', 'None', (), ('None',), 'We see that $(x + y)^2 = (x^2 + y^2) + 2xy = 1$. We want to find $x^2 + y^2$ and are given $xy = -4$. So, $x^2 + y^2 + 2xy = x^2 + y^2 + 2(-4) = 1$. It follows that $x^2 + y^2 = \\boxed 9$.')
+(6075, 'train/algebra/24014.json', 'None', (), ('None',), 's with $2x^2 + 2 = 5x$. Rearranging the terms, we have $2x^2 - 5x + 2 = 0$. We can now solve for $x$ by factoring: $(2x - 1)(x - 2) = 0$. We could also use the quadratic formula:  $$x = \\frac{5 \\pm \\sqrt{(-5)^2 - 4(2)(2)}}{4}.$$Either way, we find that $x = 1/2$ or $x = 2$. Since we want the largest value of $x$, our answer is $\\boxed 2$.')
+(7318, 'train/number_theory/7115.json', '', ('',), ('',), 'Observe that for all $k \\in 1< k< n$, since $k$ divides $n!$, $k$ also divides $n!+k$. Therefore, all numbers $a$ in the range $n!+1<a<n!+n$ are composite. Therefore there are $\\boxed{}$ primes in that range.')
+(11385, 'train/number_theory/7117.json', '', ('',), ('',), 'st, note that $n$ does not have a prime number larger than $61$ as one of its factors. Also, note that $n$ does not equal $1$.\nTherefore, since the prime factorization of $n$ only has primes from $2$ to $59$, $n$ and $P$ share at least one common factor other than $1$. Therefore $P+n$ is not prime for any $n$, so the answer is $\\boxed{}$.')
+validation {'same': 490, 'multi-full': 12, 'different': 10}
+test {'same': 492, 'multi-full': 3, 'different': 8}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 20:51:38
+Job ID:        7233427
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo-math-reference-audit
+Resources:     cpu=1,mem=6G,node=1
+Rsrc Used:     cput=00:00:06,vmem=0,walltime=00:00:06,mem=106352K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------

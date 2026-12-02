@@ -1,0 +1,4 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/0389489/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/0389489/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"

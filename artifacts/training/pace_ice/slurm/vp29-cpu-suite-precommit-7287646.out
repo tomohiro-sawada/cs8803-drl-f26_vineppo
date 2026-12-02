@@ -1,0 +1,37 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 11:27:16
+Job ID:    7287646
+User ID:   tsawada7
+Account:   math
+Job name:  vp29-cpu-suite-precommit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+4c924f8
+ M scripts/README.md
+?? experiments/training/pace_ice/handoff_20261120/
+?? scripts/diagnostics/regrade_evaluation.py
+?? scripts/remote_sync/delete_planned.py
+?? tests/test_bucket_delete_planned.py
+?? tests/test_regrade_evaluation.py
+36ef4795f3bd25a32b59c90d4f8a8f2fb7d75ea496776f7067ac2912d7fc7118  scripts/remote_sync/delete_planned.py
+dfa1114fc92dfca2be7804046af23465637819ccec79f3ad7d5da4b97b5b057c  scripts/diagnostics/regrade_evaluation.py
+eea46d1003604f36263d3421d49e024d608a5c67f44d398cb3852b87810f57e9  tests/test_bucket_delete_planned.py
+8b3fc31902927d4c5fe4fc892f0151ea0d643dec86673c3b54c4317332db78e8  tests/test_regrade_evaluation.py
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1628 passed, 48 warnings in 109.42s (0:01:49)
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 11:29:08
+Job ID:        7287646
+User ID:       tsawada7
+Account:       math
+Job name:      vp29-cpu-suite-precommit
+Resources:     cpu=4,mem=24G,node=1
+Rsrc Used:     cput=00:07:32,vmem=0,walltime=00:01:53,mem=625784K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-1
+---------------------------------------

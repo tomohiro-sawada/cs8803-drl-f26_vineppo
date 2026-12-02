@@ -1,0 +1,76 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 22:52:22
+Job ID:    7210568
+User ID:   tsawada7
+Account:   math
+Job name:  pace-resume-coverage-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+....................F................................................... [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+___________ test_only_production_assertion_and_valueerror_are_caught ___________
+tests/test_sample_segmentation.py:171: in test_only_production_assertion_and_valueerror_are_caught
+    production.assert_called_once_with(
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/unittest/mock.py:991: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/unittest/mock.py:979: in assert_called_with
+    raise AssertionError(_error_message()) from cause
+E   AssertionError: expected call not found.
+E   Expected: mock([2], <ANY>, dataset='gsm8k', eos_token_ids=[2], context_ids=())
+E     Actual: mock([2], <tests.test_sample_segmentation.Tokenizer object at 0x15547efbba70>, dataset='gsm8k', eos_token_ids=[2], context_ids=(), context_special_ids=())
+=============================== warnings summary ===============================
+src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/50ac565/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/50ac565/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 17 warnings
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sample_segmentation.py::test_only_production_assertion_and_valueerror_are_caught
+1 failed, 1593 passed, 49 warnings in 117.25s (0:01:57)
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 22:54:23
+Job ID:        7210568
+User ID:       tsawada7
+Account:       math
+Job name:      pace-resume-coverage-cpu
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:08:00,vmem=0,walltime=00:02:00,mem=649288K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

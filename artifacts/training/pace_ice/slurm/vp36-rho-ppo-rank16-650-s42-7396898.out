@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 03:07:55
+Job ID:    7396898
+User ID:   tsawada7
+Account:   math
+Job name:  vp36-rho-ppo-rank16-650-s42
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 650; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 16:26:05
+Job ID:        7396898
+User ID:       tsawada7
+Account:       math
+Job name:      vp36-rho-ppo-rank16-650-s42
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=6-15:38:12,vmem=0,walltime=13:18:11,mem=521380K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

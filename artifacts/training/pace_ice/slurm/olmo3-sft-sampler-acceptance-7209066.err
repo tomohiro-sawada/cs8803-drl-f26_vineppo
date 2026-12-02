@@ -1,0 +1,40 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/scripts/diagnostics/check_remote_sampler.py", line 208, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/scripts/diagnostics/check_remote_sampler.py", line 87, in main
+    tokenizer = AutoTokenizer.from_pretrained(
+        str(args.model_path), local_files_only=True
+    )
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/transformers/models/auto/tokenization_auto.py", line 1008, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/transformers/tokenization_utils_base.py", line 1768, in from_pretrained
+    return cls._from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~^
+        resolved_vocab_files,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/transformers/tokenization_utils_base.py", line 1962, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/transformers/tokenization_utils_tokenizers.py", line 413, in __init__
+    raise ValueError(
+    ...<5 lines>...
+    )
+ValueError: Couldn't instantiate the backend tokenizer from one of: 
+(1) a `tokenizers` library serialization file, 
+(2) a slow tokenizer instance to convert or 
+(3) an equivalent slow tokenizer class to instantiate and convert. 
+You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+srun: error: atl1-1-03-013-8-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed

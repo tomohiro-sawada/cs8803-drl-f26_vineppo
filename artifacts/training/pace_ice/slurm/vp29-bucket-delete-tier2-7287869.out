@@ -1,0 +1,28 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 11:39:19
+Job ID:    7287869
+User ID:   tsawada7
+Account:   math
+Job name:  vp29-bucket-delete-tier2
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+PREVIEW
+tier 2: 162 files, 249854973850 bytes
+checks passed; nothing deleted (pass --apply to delete)
+APPLY
+tier 2: 162 files, 249854973850 bytes
+deleted 162 files, 249854973850 bytes; bucket now has 10845 files, 415503334162 bytes
+263 /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/handoff-20261120/control-21/deleted.jsonl
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 11:41:25
+Job ID:        7287869
+User ID:       tsawada7
+Account:       math
+Job name:      vp29-bucket-delete-tier2
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:04:12,vmem=0,walltime=00:02:06,mem=84172K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

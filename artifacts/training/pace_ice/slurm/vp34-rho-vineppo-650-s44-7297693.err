@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   8%|▊         | 16/201 [00:00<00:01, 137.31it/s]Loading weights:  15%|█▍        | 30/201 [00:00<00:02, 82.66it/s] Loading weights:  22%|██▏       | 45/201 [00:00<00:01, 99.40it/s]Loading weights:  34%|███▍      | 69/201 [00:00<00:01, 128.87it/s]Loading weights:  41%|████▏     | 83/201 [00:00<00:00, 125.97it/s]Loading weights:  48%|████▊     | 97/201 [00:00<00:00, 120.79it/s]Loading weights:  55%|█████▍    | 110/201 [00:00<00:00, 110.75it/s]Loading weights:  61%|██████    | 123/201 [00:01<00:00, 103.93it/s]Loading weights:  67%|██████▋   | 134/201 [00:01<00:00, 99.31it/s] Loading weights:  72%|███████▏  | 145/201 [00:01<00:00, 101.52it/s]Loading weights:  78%|███████▊  | 156/201 [00:01<00:00, 94.16it/s] Loading weights:  85%|████████▌ | 171/201 [00:01<00:00, 105.14it/s]Loading weights:  91%|█████████ | 182/201 [00:01<00:00, 105.16it/s]Loading weights:  96%|█████████▌| 193/201 [00:01<00:00, 101.72it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 110.55it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17122.39it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run ad52213044e6443f968ed9d7d7aab85c
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s44-30/attempt-0000/wandb/run-20261125_002609-ad52213044e6443f968ed9d7d7aab85c
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-vineppo-650-s44-30
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ad52213044e6443f968ed9d7d7aab85c
+wandb: updating run metadata
+wandb: uploading config.yaml; uploading wandb-summary.json
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▂▅████▇▇▇▇▇▇▆▆▆▆▆▆▆▅▅▅▅▅▅▅▅▅▅▄▄▄▄▄▄▄▄▄▄
+wandb:        actor_refresh_seconds ▁▂▁▅▁▁▁▁▁▁▁▇▁▁▁▁▁▁▁▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁
+wandb:         actor_update_seconds ▁▆▁▇▁▇▂▁█▇▁▂▆▁▁▂▁▇▁▇▇▁▂▁▇▂▂▂█▇▆▇▃▁▁▇▂▂▂█
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▁▂▄▃▃▃▃▄▃▃▂▃▂▃▃▃▄▂▄▅▄▃▃▃▂▃▄▄▂▂█▄▃▃▂▂▂▂▂▂
+wandb:     budget/iteration_seconds ▁▁▁▂▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▄▅▅▅▅▅▅▅▅▆▆▆▆▇▇▇▇██
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▇▇▇█████
+wandb:         budget/mc_expansions ▁▁▁▁▁▂▂▂▂▂▂▂▂▂▂▃▃▃▃▃▃▄▄▄▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇█
+wandb:             budget/mc_tokens ▁▁▁▁▁▂▂▂▃▃▃▃▃▄▄▄▄▄▅▅▅▅▆▆▆▆▆▆▆▇▇▇▇▇▇▇████
+wandb: budget/primary_continuations ▁▁▂▂▂▂▂▂▃▃▃▃▄▄▄▄▄▄▄▄▅▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇▇██
+wandb:                          +53 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.21978
+wandb:         actor_update_seconds 42.91589
+wandb:          allocated_bytes_end 4555778048
+wandb:                    approx_kl 0.00069
+wandb:     budget/iteration_seconds 27832.59164
+wandb:      budget/mc_continuations 3818016
+wandb:         budget/mc_expansions 424224
+wandb:             budget/mc_tokens 319163092
+wandb: budget/primary_continuations 154624
+wandb:                          +65 ...
+wandb: 
+wandb: 🚀 View run handoff-rho-vineppo-650-s44-30 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ad52213044e6443f968ed9d7d7aab85c
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s44-30/attempt-0000/wandb/run-20261125_002609-ad52213044e6443f968ed9d7d7aab85c/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-13-0: task 0: Killed

@@ -1,0 +1,41 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   1%|▏         | 3/201 [00:00<00:08, 23.21it/s]Loading weights:   8%|▊         | 17/201 [00:00<00:02, 83.81it/s]Loading weights:  14%|█▍        | 29/201 [00:00<00:01, 90.29it/s]Loading weights:  19%|█▉        | 39/201 [00:00<00:01, 82.24it/s]Loading weights:  24%|██▍       | 48/201 [00:00<00:01, 82.85it/s]Loading weights:  28%|██▊       | 57/201 [00:00<00:01, 73.71it/s]Loading weights:  32%|███▏      | 65/201 [00:00<00:01, 72.98it/s]Loading weights:  39%|███▉      | 79/201 [00:00<00:01, 87.76it/s]Loading weights:  44%|████▍     | 88/201 [00:01<00:01, 85.37it/s]Loading weights:  48%|████▊     | 97/201 [00:01<00:01, 68.38it/s]Loading weights:  52%|█████▏    | 105/201 [00:01<00:01, 63.95it/s]Loading weights:  56%|█████▌    | 113/201 [00:01<00:01, 67.67it/s]Loading weights:  61%|██████    | 122/201 [00:01<00:01, 68.02it/s]Loading weights:  65%|██████▍   | 130/201 [00:01<00:01, 56.65it/s]Loading weights:  71%|███████   | 142/201 [00:01<00:00, 70.33it/s]Loading weights:  75%|███████▍  | 150/201 [00:02<00:00, 67.66it/s]Loading weights:  79%|███████▊  | 158/201 [00:02<00:00, 61.06it/s]Loading weights:  84%|████████▍ | 169/201 [00:02<00:00, 64.71it/s]Loading weights:  90%|████████▉ | 180/201 [00:02<00:00, 69.06it/s]Loading weights: 100%|██████████| 201/201 [00:02<00:00, 76.64it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13351.94it/s]
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 976, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 897, in main
+    trainer.train(
+    ~~~~~~~~~~~~~^
+        **inputs,
+        ^^^^^^^^^
+        record_metrics=trainer.record_metrics,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_at_boundary=trainer.stop_at_boundary,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/runtime/train.py", line 656, in train
+    self.save_checkpoint()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 497, in save_checkpoint
+    self.archive_candidate(saved)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 518, in archive_candidate
+    archive_checkpoint(Path(self._frozen_checkpoint[0]["path"]))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/archive.py", line 28, in archive_checkpoint
+    assert file_sha256(downloaded) == digest, (
+           ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/runtime/checkpoints.py", line 15, in file_sha256
+    with path.open("rb") as stream:
+         ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'open'
+srun: error: atl1-1-03-013-8-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed

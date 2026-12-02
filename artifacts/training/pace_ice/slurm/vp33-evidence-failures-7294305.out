@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:55:23
+Job ID:    7294305
+User ID:   tsawada7
+Account:   math
+Job name:  vp33-evidence-failures
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"samples": 512, "failures": 7, "prompts_with_failures": 4}
+7
+      7 "frames": [["segmentation.py", 144, "math_step_boundaries", "return _token_step_boundaries("]
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:56:15
+Job ID:        7294305
+User ID:       tsawada7
+Account:       math
+Job name:      vp33-evidence-failures
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:01:44,vmem=0,walltime=00:00:52,mem=949668K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-5-2
+---------------------------------------

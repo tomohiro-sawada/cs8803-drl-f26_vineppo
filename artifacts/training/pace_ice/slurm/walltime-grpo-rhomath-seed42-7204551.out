@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 18:41:42
+Job ID:    7204551
+User ID:   tsawada7
+Account:   math
+Job name:  walltime-grpo-rhomath-seed42
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 500; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 20:35:04
+Job ID:        7204551
+User ID:       tsawada7
+Account:       math
+Job name:      walltime-grpo-rhomath-seed42
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=22:40:36,vmem=0,walltime=01:53:23,mem=19864K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-13-0
+---------------------------------------

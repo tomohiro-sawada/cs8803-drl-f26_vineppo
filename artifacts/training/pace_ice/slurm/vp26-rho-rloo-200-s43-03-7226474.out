@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:50:44
+Job ID:    7226474
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-rho-rloo-200-s43-03
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/frozen-lora.pt: 4400347131 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-25.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-50.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-75.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-100.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-125.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-150.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-175.pt: 151888772 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000/checkpoints/iteration-200.pt: 151888772 bytes (checkpoint history)
+Completed iteration 200; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-rloo-200-s43-03/attempt-0000
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 14:36:17
+Job ID:        7226474
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-rho-rloo-200-s43-03
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=09:06:48,vmem=0,walltime=00:45:34,mem=519876K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-23-0
+---------------------------------------

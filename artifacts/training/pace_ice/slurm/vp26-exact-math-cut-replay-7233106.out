@@ -1,0 +1,25 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 20:19:39
+Job ID:    7233106
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-exact-math-cut-replay
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+source sha256 ac96339abcedffcdcad1ade7e04437fb5d6b9a0f4022906ffc49cf31e7628349
+transitions [(('inside_token', 'success'), 42), (('success', 'success'), 463), (('upstream_or_span', 'failure'), 7)]
+changed prior successes 0
+remaining [(('math_extract_steps_inplace.py', 'assert result[-1] == len(text)', ''), 1), (('math_extract_steps_inplace.py', 'assert text == reasoning_latex', ''), 6)]
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 20:20:12
+Job ID:        7233106
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-exact-math-cut-replay
+Resources:     cpu=1,mem=5G,node=1
+Rsrc Used:     cput=00:00:32,vmem=0,walltime=00:00:32,mem=469480K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

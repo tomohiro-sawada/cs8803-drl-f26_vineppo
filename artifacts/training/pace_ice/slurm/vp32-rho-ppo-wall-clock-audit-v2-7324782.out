@@ -1,0 +1,146 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 16:00:49
+Job ID:    7324782
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-rho-ppo-wall-clock-audit-v2
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"selected_rank": 16, "selection": "validation"}
+{"run": "handoff-rho-ppo-200-s42-03", "rank": null, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6112600536193029, "test_pass_at_1": [0.4556956027293404, 0.43253689225504527, 0.47885431320363553], "critic_loss": 0.09740766811016784, "critic_loss_last_25": 0.08519358695317351, "value_residual_std": 0.43772222174869674, "value_residual_std_last_25": 0.42938004435236476, "mean_iteration_seconds": 42.119440475712764, "mean_critic_update_seconds": 19.22189706314006, "mean_actor_update_seconds": 6.2710088503733274, "checkpoint_seconds": 2065.272798663471, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 8914, "primary_tokens": 2541225, "jobs": ["7226686"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32"]}
+{"run": "handoff-rho-ppo-200-s43-07", "rank": null, "seed": 43, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 200, "validation_pass_at_1": 0.6474530831099196, "test_pass_at_1": [0.48531084154662624, 0.46191241201733096, 0.5087092710759215], "critic_loss": 0.09576229026359342, "critic_loss_last_25": 0.07909346300126345, "value_residual_std": 0.43806770527028, "value_residual_std_last_25": 0.4168411122439719, "mean_iteration_seconds": 42.20182861769121, "mean_critic_update_seconds": 20.805592093182945, "mean_actor_update_seconds": 6.348134185052675, "checkpoint_seconds": 1758.4817917408654, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9287, "primary_tokens": 2735678, "jobs": ["7226940", "7229011", "7231548", "7231705"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8"]}
+{"run": "handoff-rho-ppo-200-s44-07", "rank": null, "seed": 44, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 175, "validation_pass_at_1": 0.6119302949061662, "test_pass_at_1": [0.47796626231993933, 0.4544985928102954, 0.5014339318295832], "critic_loss": 0.09459482465823114, "critic_loss_last_25": 0.08081250591392745, "value_residual_std": 0.44308747281828087, "value_residual_std_last_25": 0.4369331355725102, "mean_iteration_seconds": 44.66345276805922, "mean_critic_update_seconds": 21.89116332603966, "mean_actor_update_seconds": 6.961524290154073, "checkpoint_seconds": 1851.193761327595, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9857, "primary_tokens": 2593354, "jobs": ["7227708", "7229238", "7231706"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712"]}
+{"run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30", "rank": 16, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 175, "validation_pass_at_1": 0.6300268096514745, "test_pass_at_1": [0.4884855951478393, 0.46538173654834514, 0.5115894537473334], "critic_loss": 0.1410971350937325, "critic_loss_last_25": 0.0910518660597154, "value_residual_std": 0.49776617602653783, "value_residual_std_last_25": 0.4233730139298703, "mean_iteration_seconds": 20.306865760700312, "mean_critic_update_seconds": 6.707571338316193, "mean_actor_update_seconds": 7.036898721697508, "checkpoint_seconds": 33.77849902654998, "selected_checkpoint_bytes": 303779692, "gpu_wall_seconds": 4648, "primary_tokens": 2693281, "jobs": ["7293227"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4a6e9bc74810491fab4712c0d2c2cc0e"]}
+{"run": "handoff-rho-ppo-lora-critic-rank64-200-s42-30", "rank": 64, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6253351206434317, "test_pass_at_1": [0.47678165276724793, 0.45390424470151547, 0.4996590608329804], "critic_loss": 0.1170659004670597, "critic_loss_last_25": 0.08890110132691915, "value_residual_std": 0.46119900474414105, "value_residual_std_last_25": 0.40998049146780746, "mean_iteration_seconds": 20.198393072389297, "mean_critic_update_seconds": 6.7024304949084765, "mean_actor_update_seconds": 6.908741873635445, "checkpoint_seconds": 57.903418665751815, "selected_checkpoint_bytes": 757945324, "gpu_wall_seconds": 4641, "primary_tokens": 2617853, "jobs": ["7293229"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f6135776b0d443c1bfc540b2b695ce62"]}
+{"run": "handoff-rho-ppo-lora-critic-rank256-200-s42-30", "rank": 256, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 125, "validation_pass_at_1": 0.6052278820375334, "test_pass_at_1": [0.4752653525398029, 0.45205020268304874, 0.49848050239655706], "critic_loss": 0.10170038896356345, "critic_loss_last_25": 0.08135793185014335, "value_residual_std": 0.43913757726184727, "value_residual_std_last_25": 0.41318101081372516, "mean_iteration_seconds": 21.933092920851195, "mean_critic_update_seconds": 8.434466172989923, "mean_actor_update_seconds": 6.534914694760228, "checkpoint_seconds": 143.0524529244285, "selected_checkpoint_bytes": 2574605036, "gpu_wall_seconds": 4762, "primary_tokens": 2687415, "jobs": ["7293231"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/8162e486d47a4fe8855415674fcca646"]}
+{"run": "handoff-rho-ppo-lora-critic-rank16-200-s43-30", "rank": 16, "seed": 43, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6226541554959786, "test_pass_at_1": [0.46820507960576196, 0.4452290872485611, 0.49118107196296285], "critic_loss": 0.1326287140065324, "critic_loss_last_25": 0.09252208858975791, "value_residual_std": 0.4891617077849025, "value_residual_std_last_25": 0.41401854198822047, "mean_iteration_seconds": 20.298211900328752, "mean_critic_update_seconds": 6.765502471360378, "mean_actor_update_seconds": 7.046781270953361, "checkpoint_seconds": 36.54768914333545, "selected_checkpoint_bytes": 303779692, "gpu_wall_seconds": 4412, "primary_tokens": 2611534, "jobs": ["7298729"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a193cdade8c4c659623e82fcf7b9501"]}
+{"run": "handoff-rho-ppo-lora-critic-rank16-200-s44-30", "rank": 16, "seed": 44, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 175, "validation_pass_at_1": 0.6186327077747988, "test_pass_at_1": [0.48061978771796815, 0.45715228246159534, 0.504087292974341], "critic_loss": 0.13723720882433554, "critic_loss_last_25": 0.09358811133890413, "value_residual_std": 0.49310690971340826, "value_residual_std_last_25": 0.4202322447993137, "mean_iteration_seconds": 20.258331762844463, "mean_critic_update_seconds": 6.8227485797373815, "mean_actor_update_seconds": 7.073196051263949, "checkpoint_seconds": 33.96863902930636, "selected_checkpoint_bytes": 303779692, "gpu_wall_seconds": 4494, "primary_tokens": 2702405, "jobs": ["7298731"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/edf3aa9b370b43bf849a9c3b06995840"]}
+| Run | Seed | Winner | Pass@1 [95% CI] | Primary / MC training tokens | GPU wall | Start→end | Initial queue | W&B | Verified bucket copy |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| RhoMath SFT | 42 | SFT | 40.15% [38.05, 42.26] | — | 0:04:35 | 0:04:35 | 0:51:02 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/6e2b00733ec34779ae801c00a320b29d) | Full (7208659) |
+| GRPO 200 (1e-4 ablation) | 42 | 200 | 48.26% [45.86, 50.66] | 2,666,859 / 0 | 0:47:30 | 0:47:30 | 0:23:16 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/028dcbe7769a4311b85e940246232edf) | Full (7208659) |
+| GRPO 200 (1e-4 ablation) | 43 | 100 | 45.60% [43.28, 47.93] | 2,699,047 / 0 | 0:52:17 | 0:52:17 | 1:00:00 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ae64c7a874d54513a06ab4f3dc8a2d96) | Full (7208659) |
+| GRPO 200 (1e-4 ablation) | 44 | 200 | 47.50% [45.10, 49.90] | 2,808,774 / 0 | 0:58:38 | 0:58:38 | 1:52:20 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f7a655bd2937437da7f2831ae4e3066e) | Full (7208659) |
+| VinePPO 200 (no dedup) | 42 | 150 | 50.47% [48.15, 52.79] | 2,765,239 / 77,554,868 | 1:44:35 | 1:44:35 | 0:22:16 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/799d68000e574e4a8678610f565df53b) | Full (7208659) |
+| VinePPO 200 (no dedup) | 43 | 125 | 49.88% [47.54, 52.21] | 2,778,522 / 72,833,734 | 1:42:58 | 1:42:58 | 0:33:50 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d9966bb4f1b149259f36200cabf1044b) | Full (7208659) |
+| VinePPO 200 (no dedup) | 44 | 125 | 48.48% [46.17, 50.80] | 2,695,926 / 72,923,477 | 1:44:47 | 1:44:47 | 1:11:05 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a46b774c4d5d496894d85c82a76c92b5) | Full (7208659) |
+| GRPO 500 (1e-4 ablation) | 42 | 450 | 52.08% [49.72, 54.44] | 7,744,277 / 0 | 1:53:23 | 1:53:23 | 0:42:29 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4d0549e9034642bd9372147eff790d34) | Full (7208659) |
+| GRPO 500 (1e-4 ablation) | 43 | 350 | 50.88% [48.54, 53.22] | 7,627,512 / 0 | 1:56:07 | 1:56:07 | 1:29:46 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/014ace656f404ad5a2a4fa445e02f2a3) | Full (7209032) |
+| GRPO 500 (1e-4 ablation) | 44 | 425 | 52.25% [49.87, 54.62] | 7,423,966 / 0 | 1:58:53 | 1:58:53 | 1:29:46 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f85ac506e433499ba0cae2e07906c2cb) | Full (7209032) |
+| GRPO 200 (1e-4 ablation), earlier replicate | 42 | 150 | 47.09% [44.72, 49.46] | 2,690,397 / 0 | 0:42:05 | 0:42:05 | 0:15:32 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/36a30617c8464529800a0ea847efd6b5) | Full (7208659) |
+| VinePPO 200 (no dedup), earlier replicate | 42 | 175 | 50.93% [48.58, 53.29] | 2,789,203 / 78,072,615 | 1:50:34 | 1:50:34 | 0:17:44 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/05cc2b2ba8854f3e871594b260135bcf) | Full (7208659) |
+| RLOO 200 | 42 | 175 | 46.46% [44.19, 48.72] | 2,605,118 / 0 | 0:48:23 | 0:48:23 | 0:08:36 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/031c6a4410204436ab23d5ddca785050) | Full (7227707) |
+| RLOO 200 | 43 | 200 | 46.77% [44.50, 49.04] | 2,565,044 / 0 | 0:45:34 | 0:45:34 | 0:12:37 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a47fa97417624902ba00cf5f6ec21f13) | Full (7227734) |
+| RLOO 200 | 44 | 175 | 45.40% [43.13, 47.67] | 2,633,247 / 0 | 0:49:49 | 0:49:49 | 0:30:43 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/2da621a5f42c41d08705eafde3721f40) | Full (7228207) |
+| GRPO 200 | 42 | 150 | 47.37% [45.09, 49.65] | 2,711,588 / 0 | 0:51:05 | 0:51:05 | 0:30:43 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/154b72d1fa604d5d8df0a0df1bd6e82b) | Full (7228227) |
+| GRPO 200 | 43 | 200 | 48.53% [46.21, 50.85] | 2,704,787 / 0 | 0:50:57 | 0:50:57 | 0:57:20 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/15e2401a8c204478a9472e9302060331) | Full (7228663) |
+| GRPO 200 | 44 | 200 | 46.89% [44.56, 49.21] | 2,686,032 / 0 | 0:53:32 | 0:53:32 | 0:58:21 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a00706756a784e42931bb8e42f747640) | Full (7228746) |
+| PPO 200 | 42 | 200 | 45.57% [43.25, 47.89] | 2,541,225 / 0 | 2:28:34 | 2:28:34 | 1:50:41 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32) | Full (7231508) |
+| PPO 200 | 43 | 200 | 48.53% [46.19, 50.87] | ≥2,735,678 / 0 | 2:34:47 | 2:44:26 | 1:48:35 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8) | Full (7280642, 7231830) |
+| PPO 200 | 44 | 175 | 47.80% [45.45, 50.14] | ≥2,593,354 / 0 | 2:44:17 | 3:05:31 | 1:21:53 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712) | Full (7280643, 7280641) |
+| VinePPO 200 (dedup) | 42 | 200 | 51.11% [48.75, 53.47] | 2,764,012 / 52,120,683 | 1:33:43 | 1:33:43 | 1:22:58 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a4f52111cac94f24a6c2f2986452aa34) | Full (7230112) |
+| VinePPO 200 (dedup) | 43 | 200 | 51.40% [49.05, 53.75] | 2,818,999 / 56,020,071 | 1:34:58 | 1:34:58 | 1:23:59 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/fcdd745e1fd14763a1289ad55c2af64a) | Full (7230164) |
+| VinePPO 200 (dedup) | 44 | 200 | 52.67% [50.30, 55.03] | 2,750,509 / 48,957,038 | 1:28:51 | 1:28:51 | 1:35:02 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1dcfccce20dd463c9ca441c62bc2fae9) | Full (7230236) |
+| RestEM matched | 42 | 1 | 40.37% [38.22, 42.53] | 2,627,443 / 0 | 0:58:03 | 0:58:03 | 0:33:57 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/75607342034443738694f6863678b0ee) | Full (7230787) |
+| RLOO 650 | 42 | 525 | 51.48% [49.14, 53.82] | 34,870,707 / 0 | 7:37:08 | 7:37:08 | 0:47:07 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1cb4bf0fbcb54428aaae194194ec69b1) | Full (7280637) |
+| GRPO 650 | 42 | 625 | 53.63% [51.26, 55.99] | 40,727,435 / 0 | 10:33:54 | 10:42:58 | 1:29:18 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/3745648e28cc4077a7426b7de64db222) | Full (7280638) |
+| PPO 650 | 42 | 575 | 53.62% [51.23, 56.00] | 36,855,940 / 0 | 27:19:46 | 27:50:04 | 2:54:41 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/116ea5f7d5b54879b0a4ecab61e817ae) | Full (7280640) |
+| VinePPO 650 (dedup) | 42 | 550 | 56.90% [54.50, 59.30] | ≥38,736,542 / ≥629,448,585 | 15:37:05 | 16:27:08 | 0:30:43 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1738284b47af4e3390aa8b79494403cd) | Full (7280639, 7279858) |
+| OLMo MATH SFT | 42 | SFT | 70.59% [67.32, 73.85] | — | 0:33:31 | 0:33:31 | 1:22:51 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/e4ccb98121eb4d9b86842ea569828660) | Full (7230727) |
+| OLMo MATH GRPO 50 | 42 | 50 | 71.86% [68.57, 75.16] | 2,789,254 / 0 | 3:57:09 | 4:46:37 | 0:00:02 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/64370195038c4e568bc0f69f97ffae3f) | Full (7280644) |
+| OLMo GSM8K SFT | 42 | SFT | 61.65% [59.80, 63.50] | — | 0:17:55 | 0:17:55 | 0:11:39 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5755e93304ba4608935fa20e210084c0) | Full (7236496) |
+| OLMo GSM8K GRPO 50 | 42 | 50 | 87.87% [86.45, 89.30] | 1,017,333 / 0 | 1:28:20 | 1:28:20 | 2:04:07 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0ddc996b3b4d428691c0613f72eed7f7) | Full (7282681) |
+
+GRPO 200 (1e-4 ablation): n=3, mean 47.12%, sample SD 1.37 pp.
+VinePPO 200 (no dedup): n=3, mean 49.61%, sample SD 1.02 pp.
+GRPO 500 (1e-4 ablation): n=3, mean 51.74%, sample SD 0.74 pp.
+RLOO 200: n=3, mean 46.21%, sample SD 0.72 pp.
+GRPO 200: n=3, mean 47.60%, sample SD 0.85 pp.
+PPO 200: n=3, mean 47.30%, sample SD 1.54 pp.
+VinePPO 200 (dedup): n=3, mean 51.73%, sample SD 0.83 pp.
+
+| Arm | Minutes in recorded iterations / mean per run | Main phases (% of measured iteration time) |
+|---|---:|---|
+| GRPO 200 (1e-4 ablation) | 43.5 | primary generation 10.1%, score cache 12.6%, actor refresh 2.5%, actor update 59.2%, checkpoint 0.4%, validation 14.8%, other 0.4% |
+| VinePPO 200 (no dedup) | 96.4 | primary generation 3.7%, mc estimation 56.3%, score cache 5.5%, actor refresh 1.5%, actor update 23.0%, checkpoint 0.2%, validation 6.4%, other 3.4% |
+| GRPO 500 (1e-4 ablation) | 105.2 | primary generation 10.9%, score cache 12.4%, actor refresh 2.3%, actor update 58.4%, checkpoint 0.2%, validation 15.5%, other 0.4% |
+| GRPO 200 (1e-4 ablation), earlier replicate | 36.2 | primary generation 10.6%, score cache 11.6%, actor refresh 2.0%, actor update 56.5%, checkpoint 1.7%, validation 17.3%, other 0.3% |
+| VinePPO 200 (no dedup), earlier replicate | 100.3 | primary generation 3.5%, mc estimation 56.5%, score cache 5.4%, actor refresh 1.0%, actor update 22.1%, checkpoint 0.7%, validation 7.4%, other 3.4% |
+| RLOO 200 | 39.1 | primary generation 9.4%, score cache 13.3%, actor refresh 2.1%, actor update 55.6%, checkpoint 4.4%, validation 14.9%, other 0.2% |
+| GRPO 200 | 41.4 | primary generation 9.6%, score cache 12.8%, actor refresh 2.0%, actor update 55.7%, checkpoint 5.0%, validation 14.6%, other 0.3% |
+| PPO 200 | 142.8 | primary generation 2.6%, ppo estimation 4.0%, score cache 3.7%, actor refresh 0.6%, actor update 15.2%, critic update 48.0%, checkpoint 22.1%, validation 3.8% |
+| VinePPO 200 (dedup) | 83.4 | primary generation 4.3%, mc estimation 47.6%, score cache 6.3%, actor refresh 1.1%, actor update 26.9%, checkpoint 2.4%, validation 7.2%, other 4.1% |
+| RestEM matched | 46.5 | primary generation 4.5%, actor refresh 0.2%, actor update 73.7%, checkpoint 4.8%, validation 16.8% |
+| RLOO 650 | 446.4 | primary generation 6.5%, score cache 14.5%, actor refresh 0.6%, actor update 72.8%, checkpoint 0.2%, validation 5.0%, other 0.4% |
+| GRPO 650 | 614.8 | primary generation 6.8%, score cache 11.1%, actor refresh 0.5%, actor update 77.4%, checkpoint 0.1%, validation 3.9%, other 0.2% |
+| PPO 650 | 1610.8 | primary generation 2.1%, ppo estimation 4.6%, score cache 4.0%, actor refresh 0.4%, actor update 18.0%, critic update 66.1%, checkpoint 3.4%, validation 1.3% |
+| VinePPO 650 (dedup) | 906.8 | primary generation 3.1%, mc estimation 49.8%, score cache 6.9%, actor refresh 0.3%, actor update 31.7%, checkpoint 0.8%, validation 2.1%, other 5.1% |
+| OLMo MATH GRPO 50 | 147.5 | primary generation 6.1%, score cache 6.5%, actor refresh 0.5%, actor update 28.1%, checkpoint 1.0%, validation 45.3%, other 12.5% |
+| OLMo GSM8K GRPO 50 | 65.0 | primary generation 6.8%, score cache 11.9%, actor refresh 0.8%, actor update 50.8%, checkpoint 2.3%, validation 27.5% |
+
+| Seed-42 validation checkpoints | Iteration → Pass@1 (%) |
+|---|---|
+| GRPO 200 (1e-4 ablation) | 0 → 53.75, 25 → 54.42, 50 → 55.83, 75 → 58.24, 100 → 58.78, 125 → 59.58, 150 → 58.85, 175 → 59.05, 200 → 60.79 |
+| VinePPO 200 (no dedup) | 0 → 53.62, 25 → 57.04, 50 → 58.51, 75 → 59.52, 100 → 62.80, 125 → 61.39, 150 → 66.76, 175 → 65.08, 200 → 66.09 |
+| GRPO 500 (1e-4 ablation) | 0 → 53.75, 25 → 55.23, 50 → 58.51, 75 → 60.39, 100 → 62.73, 125 → 62.47, 150 → 61.93, 175 → 62.40, 200 → 64.34, 225 → 64.41, 250 → 64.61, 275 → 63.94, 300 → 63.34, 325 → 63.47, 350 → 64.54, 375 → 63.67, 400 → 64.88, 425 → 66.15, 450 → 67.69, 475 → 66.29, 500 → 67.29 |
+| GRPO 200 (1e-4 ablation), earlier replicate | 0 → 53.62, 25 → 54.42, 50 → 57.37, 75 → 59.32, 100 → 58.45, 125 → 60.52, 150 → 61.93, 175 → 61.13, 200 → 59.79 |
+| VinePPO 200 (no dedup), earlier replicate | 0 → 53.75, 25 → 54.89, 50 → 60.32, 75 → 61.26, 100 → 61.93, 125 → 62.00, 150 → 64.34, 175 → 67.23, 200 → 66.35 |
+| RLOO 200 | 0 → 53.62, 25 → 54.36, 50 → 56.50, 75 → 55.29, 100 → 57.37, 125 → 58.71, 150 → 59.58, 175 → 60.72, 200 → 60.59 |
+| GRPO 200 | 0 → 53.62, 25 → 55.36, 50 → 58.91, 75 → 58.58, 100 → 58.45, 125 → 60.66, 150 → 62.94, 175 → 62.80, 200 → 62.73 |
+| PPO 200 | 0 → 53.55, 25 → 53.75, 50 → 52.41, 75 → 54.29, 100 → 56.64, 125 → 58.98, 150 → 56.50, 175 → 60.25, 200 → 61.13 |
+| VinePPO 200 (dedup) | 0 → 53.69, 25 → 55.76, 50 → 59.18, 75 → 61.66, 100 → 63.67, 125 → 64.28, 150 → 64.54, 175 → 64.95, 200 → 65.75 |
+| RestEM matched | 0 → 53.62, 1 → 51.61, 2 → 50.80, 3 → 51.34, 4 → 48.73, 5 → 49.73, 6 → 48.59, 7 → 47.86, 8 → 45.71, 9 → 46.11, 10 → 45.24 |
+| RLOO 650 | 0 → 53.69, 25 → 56.37, 50 → 58.71, 75 → 59.72, 100 → 59.12, 125 → 62.53, 150 → 63.07, 175 → 64.61, 200 → 63.34, 225 → 64.01, 250 → 65.75, 275 → 64.48, 300 → 64.81, 325 → 66.49, 350 → 66.76, 375 → 66.69, 400 → 66.76, 425 → 66.42, 450 → 66.49, 475 → 67.63, 500 → 66.76, 525 → 67.76, 550 → 66.35, 575 → 66.82, 600 → 66.89, 625 → 67.23, 650 → 66.76 |
+| GRPO 650 | 0 → 53.62, 25 → 54.42, 50 → 56.84, 75 → 60.12, 100 → 61.73, 125 → 63.61, 150 → 63.61, 175 → 64.28, 200 → 63.67, 225 → 63.61, 250 → 65.42, 275 → 65.21, 300 → 66.89, 325 → 65.55, 350 → 65.15, 375 → 66.22, 400 → 66.09, 425 → 65.88, 450 → 65.01, 475 → 65.28, 500 → 65.88, 525 → 66.62, 550 → 67.02, 575 → 66.42, 600 → 66.89, 625 → 67.63, 650 → 67.36 |
+| PPO 650 | 0 → 53.75, 25 → 56.77, 50 → 58.78, 75 → 63.00, 100 → 63.81, 125 → 64.08, 150 → 63.67, 175 → 64.81, 200 → 65.62, 225 → 67.90, 250 → 66.96, 275 → 69.24, 300 → 67.69, 325 → 68.70, 350 → 67.16, 375 → 67.29, 400 → 68.43, 425 → 68.50, 450 → 69.77, 475 → 68.10, 500 → 70.78, 525 → 70.17, 550 → 70.51, 575 → 71.18, 600 → 70.38, 625 → 70.78, 650 → 70.24 |
+| VinePPO 650 (dedup) | 0 → 53.69, 25 → 58.38, 50 → 62.53, 75 → 66.55, 100 → 66.96, 125 → 66.69, 150 → 68.70, 175 → 70.44, 200 → 68.63, 225 → 68.43, 250 → 67.49, 275 → 69.57, 300 → 68.10, 325 → 69.91, 350 → 69.91, 375 → 70.78, 400 → 70.31, 425 → 71.25, 450 → 70.58, 475 → 70.84, 500 → 70.98, 525 → 70.64, 550 → 72.59, 575 → 71.45, 600 → 71.58, 625 → 71.92, 650 → 71.78 |
+| OLMo MATH GRPO 50 | 0 → 67.15, 10 → 66.25, 20 → 66.90, 30 → 67.30, 40 → 67.05, 50 → 67.90 |
+| OLMo GSM8K GRPO 50 | 0 → 68.57, 10 → 84.05, 20 → 92.43, 30 → 93.10, 40 → 93.36, 50 → 93.83 |
+
+| Arm | Reward | Ref. KL | Clip (%) | Grad norm | Truncated (%) | Length | Zero adv. (%) | Zero-variance groups (%) | Value loss | MC value mean / SD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| GRPO 200 (1e-4 ablation) | 0.574 | 0.122 | 0.624 | 0.513 | 0.646 | 111.576 | 37.244 | 41.417 | — | — / — |
+| VinePPO 200 (no dedup) | 0.610 | 9.333 | 0.461 | 0.667 | 0.062 | 113.542 | 58.967 | — | — | 0.537 / 0.418 |
+| GRPO 500 (1e-4 ablation) | 0.625 | 2.831 | 0.593 | 0.570 | 0.594 | 134.270 | 39.657 | 45.833 | — | — / — |
+| GRPO 200 (1e-4 ablation), earlier replicate | 0.563 | 0.653 | 0.665 | 0.528 | 0.156 | 109.958 | 40.790 | 43.500 | — | — / — |
+| VinePPO 200 (no dedup), earlier replicate | 0.580 | 9.763 | 0.477 | 0.652 | 0.031 | 114.414 | 59.725 | — | — | 0.506 / 0.417 |
+| RLOO 200 | 0.544 | 3.469 | 35.490 | 14.757 | 0.115 | 101.266 | 33.503 | 35.083 | — | — / — |
+| GRPO 200 | 0.570 | 0.084 | 0.453 | 0.475 | 0.156 | 110.002 | 35.543 | 38.750 | — | — / — |
+| PPO 200 | 0.539 | 6.439 | 0.449 | 0.588 | 0.083 | 107.849 | 0.000 | — | 0.082 | — / — |
+| VinePPO 200 (dedup) | 0.610 | 9.719 | 0.467 | 0.662 | 0.062 | 114.977 | 58.133 | — | — | 0.544 / 0.418 |
+| RestEM matched | 0.422 | — | — | 0.478 | 0.316 | 102.634 | — | — | — | — / — |
+| RLOO 650 | 0.644 | 7.134 | 28.617 | 17.191 | 0.039 | 106.658 | 40.514 | 44.125 | — | — / — |
+| GRPO 650 | 0.668 | 0.114 | 0.180 | 0.424 | 2.156 | 127.393 | 36.273 | 47.812 | — | — / — |
+| PPO 650 | 0.721 | 10.641 | 0.233 | 0.625 | 0.016 | 114.825 | 0.000 | — | 0.045 | — / — |
+| VinePPO 650 (dedup) | 0.753 | 13.452 | 0.258 | 0.807 | 0.039 | 119.728 | 67.426 | — | — | 0.693 / 0.403 |
+| OLMo MATH GRPO 50 | 0.631 | 0.003 | 0.028 | 0.027 | 1.906 | 438.685 | 46.410 | 54.500 | — | — / — |
+| OLMo GSM8K GRPO 50 | 0.870 | 0.028 | 0.036 | 0.048 | 0.469 | 159.446 | 59.607 | 68.750 | — | — / — |
+
+| Comparison | Seed 42 | Seed 43 | Seed 44 | Mean | 3-seed t interval |
+|---|---:|---:|---:|---:|---:|
+| VinePPO 200 (dedup) minus GRPO 200 | +3.74 [+2.12, +5.37] | +2.87 [+1.15, +4.59] | +5.78 [+4.16, +7.41] | +4.13 | [+0.42, +7.84] |
+| VinePPO 200 (dedup) minus RLOO 200 | +4.66 [+3.02, +6.30] | +4.63 [+2.95, +6.30] | +7.27 [+5.61, +8.92] | +5.52 | [+1.75, +9.28] |
+| VinePPO 200 (dedup) minus PPO 200 | +5.54 [+3.84, +7.24] | +2.87 [+1.15, +4.58] | +4.87 [+3.20, +6.54] | +4.43 | [+0.97, +7.89] |
+| VinePPO 200 (dedup) minus VinePPO 200 (no dedup) | +0.64 [-0.99, +2.28] | +1.52 [-0.07, +3.11] | +4.18 [+2.65, +5.71] | +2.12 | [-2.46, +6.70] |
+| GRPO 200 minus GRPO 200 (1e-4 ablation) | -0.89 [-2.56, +0.77] | +2.93 [+1.37, +4.49] | -0.61 [-2.25, +1.02] | +0.48 | [-4.81, +5.76] |
+| VinePPO 200 (no dedup) minus GRPO 500 (1e-4 ablation) | -1.61 [-3.36, +0.14] | -1.00 [-2.78, +0.77] | -3.76 [-5.48, -2.05] | -2.13 | [-5.73, +1.47] |
+| VinePPO 200 (dedup) minus GRPO 500 (1e-4 ablation) | -0.97 [-2.81, +0.88] | +0.52 [-1.29, +2.33] | +0.42 [-1.28, +2.13] | -0.01 | [-2.07, +2.05] |
+| RestEM matched minus RhoMath SFT | +0.22 [-0.53, +0.97] | — | — | +0.22 | — |
+| VinePPO 650 (dedup) minus GRPO 650 | +3.27 [+1.60, +4.94] | — | — | +3.27 | — |
+| VinePPO 650 (dedup) minus RLOO 650 | +5.42 [+3.69, +7.16] | — | — | +5.42 | — |
+| VinePPO 650 (dedup) minus PPO 650 | +3.28 [+1.54, +5.03] | — | — | +3.28 | — |
+| OLMo MATH GRPO 50 minus OLMo MATH SFT | +1.27 [+0.38, +2.17] | — | — | +1.27 | — |
+| OLMo GSM8K GRPO 50 minus OLMo GSM8K SFT | +26.23 [+24.61, +27.84] | — | — | +26.23 | — |
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 16:01:01
+Job ID:        7324782
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-rho-ppo-wall-clock-audit-v2
+Resources:     cpu=2,mem=6G,node=1
+Rsrc Used:     cput=00:00:26,vmem=0,walltime=00:00:13,mem=218764K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-2-2
+---------------------------------------

@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 10:38:00
+Job ID:    7286740
+User ID:   tsawada7
+Account:   math
+Job name:  vp28-review-olmo-frozen-xet
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+hash_files doc: Compute Xet hashes for files without uploading.
+result type: list ['PyXetUploadInfo']
+{"file_size": 29192322063, "filesize": 29192322063, "hash": "665af7d44105c0721b4840c03c6158fa486a83c2a281d8338c96c3781eb94aa5", "sha256": "None"}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 10:38:33
+Job ID:        7286740
+User ID:       tsawada7
+Account:       math
+Job name:      vp28-review-olmo-frozen-xet
+Resources:     cpu=8,mem=16G,node=1
+Rsrc Used:     cput=00:04:32,vmem=0,walltime=00:00:34,mem=841592K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

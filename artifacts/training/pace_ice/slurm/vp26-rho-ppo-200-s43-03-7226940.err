@@ -1,0 +1,94 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17352.88it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16529.20it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  22%|██▎       | 45/200 [00:00<00:00, 430.78it/s]Loading weights:  51%|█████     | 102/200 [00:00<00:00, 503.17it/s]Loading weights:  82%|████████▎ | 165/200 [00:00<00:00, 547.67it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 558.00it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 0a2ca78c75bf43078a831f30062f7706
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/wandb/run-20261121_154531-0a2ca78c75bf43078a831f30062f7706
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-ppo-200-s43-03
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ▁▁▂▁█▂▁▂▂▁▂▁▂▁▁▁▂▅▂▁▁▁▂▁▁▁▁▂▁▂▂▁▄▃▁▃▂▁▁▁
+wandb:         actor_update_seconds ▁▃▂▄▁█▁▇▇▁▁▁▁▁▁▁▁▁▁▂▁▁▁▁▁▁▁▆▁▁▁█▁▁▇▁▁▁▁▁
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▁▁▁▁▁▁▁▁▂▁▂▁▂▁▁▂▁▁▂▂▂▂▂▂▂▂▂▃▂▂▂▂█▂▂▂▃▂▂▂
+wandb:     budget/iteration_seconds ▁▁▁▂▂▂▂▃▃▃▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇█
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▁▁▁▂▂▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▄▄▅▅▆▆▆▆▆▆▆▆▇▇▇▇██
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.21793
+wandb:         actor_update_seconds 5.50541
+wandb:          allocated_bytes_end 16978276864
+wandb:                    approx_kl 0.00042
+wandb:     budget/iteration_seconds 8398.16389
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 25472
+wandb:                          +56 ...
+wandb: 
+wandb: 🚀 View run handoff-rho-ppo-200-s43-03 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/wandb/run-20261121_154531-0a2ca78c75bf43078a831f30062f7706/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 1119, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 1030, in main
+    trainer.train(
+    ~~~~~~~~~~~~~^
+        **inputs,
+        ^^^^^^^^^
+        record_metrics=trainer.record_metrics,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_at_boundary=trainer.stop_at_boundary,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/src/runtime/train.py", line 697, in train
+    self.save_checkpoint()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 515, in save_checkpoint
+    self.archive_candidate(saved)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 590, in archive_candidate
+    archive_checkpoint(self.critic_checkpoint)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/archive.py", line 25, in archive_checkpoint
+    hf("buckets", "cp", str(path), destination, online=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/scripts/remote_sync/hf_bucket_sync.py", line 81, in hf
+    assert result.returncode == 0, f"hf {' '.join(args)} failed:\n{output[-2000:]}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: hf buckets cp /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-200.pt hf://buckets/tsawada/cs8803-drl-f26_vineppo/checkpoint-history/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-200.pt failed:
+Error: (Request ID: Root=1-6b022473-7fba298a21ff5f790d2a8cb7;91c7a5dc-c0c9-46aa-afce-cd60729cc3d7)
+
+403 Forbidden: You need to set up automatic credit recharge to use more storage. You can do so at /settings/billing..
+Cannot access content at: https://huggingface.co/api/buckets/tsawada/cs8803-drl-f26_vineppo/batch.
+Make sure your token has the correct permissions.
+Hint: set HF_DEBUG=1 as environment variable for full traceback.
+
+srun: error: atl1-1-03-012-23-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-23-0: task 0: Killed

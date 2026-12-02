@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-23-2026 05:00:20
+Job ID:    7251091
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-deferred-mirror-audit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-23-2026 05:00:24
+Job ID:        7251091
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-deferred-mirror-audit
+Resources:     cpu=1,mem=3G,node=1
+Rsrc Used:     cput=00:00:13,vmem=0,walltime=00:00:13,mem=39912K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

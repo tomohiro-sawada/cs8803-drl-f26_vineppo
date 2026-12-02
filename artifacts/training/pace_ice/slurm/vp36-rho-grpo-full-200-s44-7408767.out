@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 17:47:40
+Job ID:    7408767
+User ID:   tsawada7
+Account:   math
+Job name:  vp36-rho-grpo-full-200-s44
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127       11T  136G   11T   2% /tmp
+Completed iteration 200; metrics and summary: /tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40
+1721981	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/evaluations/validation-150
+3392335	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/wandb/run-20261129_174839-95d8407bab4e4d6ab3bad59b80b9ffac/run-95d8407bab4e4d6ab3bad59b80b9ffac.wandb
+3864621	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/wandb/run-20261129_174839-95d8407bab4e4d6ab3bad59b80b9ffac
+3864963	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/wandb
+14619343	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/evaluations
+17601167203	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/checkpoints/iteration-200.pt
+17601167241	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40/checkpoints
+17620045412	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40
+17642908012	/tmp/vp-full-WDYwh6/training/pace_ice/handoff-rho-grpo-full-200-s44-40
+4402565726	/tmp/vp-full-WDYwh6/model
+pushed training/pace_ice/handoff-rho-grpo-full-200-s44-40: 182 files, 17638353014 bytes
+verified training/pace_ice/handoff-rho-grpo-full-200-s44-40: 182 files, 17638353014 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 00:24:07
+Job ID:        7408767
+User ID:       tsawada7
+Account:       math
+Job name:      vp36-rho-grpo-full-200-s44
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=3-07:17:36,vmem=0,walltime=06:36:28,mem=23688408K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

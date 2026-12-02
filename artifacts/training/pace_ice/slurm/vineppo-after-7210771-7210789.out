@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 23:43:25
+Job ID:    7210789
+User ID:   tsawada7
+Account:   math
+Job name:  vineppo-after-7210771
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-smoke-vineppo-02/attempt-0001/checkpoints/iteration-4.pt: 151888836 bytes (checkpoint history)
+Completed iteration 4; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-smoke-vineppo-02/attempt-0001
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 23:50:17
+Job ID:        7210789
+User ID:       tsawada7
+Account:       math
+Job name:      vineppo-after-7210771
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=01:22:36,vmem=0,walltime=00:06:53,mem=495460K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-3-0
+---------------------------------------

@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   4%|▍         | 15/355 [00:00<00:02, 118.85it/s]Loading weights:   8%|▊         | 28/355 [00:00<00:03, 103.60it/s]Loading weights:  11%|█▏        | 40/355 [00:00<00:02, 108.79it/s]Loading weights:  15%|█▍        | 53/355 [00:00<00:02, 108.20it/s]Loading weights:  18%|█▊        | 64/355 [00:00<00:02, 102.53it/s]Loading weights:  22%|██▏       | 78/355 [00:00<00:02, 112.45it/s]Loading weights:  25%|██▌       | 90/355 [00:00<00:03, 83.04it/s] Loading weights:  29%|██▊       | 102/355 [00:01<00:02, 90.63it/s]Loading weights:  32%|███▏      | 113/355 [00:01<00:02, 90.68it/s]Loading weights:  37%|███▋      | 131/355 [00:01<00:02, 105.71it/s]Loading weights:  40%|████      | 143/355 [00:01<00:02, 85.70it/s] Loading weights:  43%|████▎     | 153/355 [00:01<00:02, 87.53it/s]Loading weights:  46%|████▌     | 163/355 [00:01<00:02, 84.00it/s]Loading weights:  50%|████▉     | 177/355 [00:01<00:01, 95.81it/s]Loading weights:  53%|█████▎    | 188/355 [00:02<00:02, 80.35it/s]Loading weights:  56%|█████▌    | 199/355 [00:02<00:01, 85.46it/s]Loading weights:  60%|██████    | 214/355 [00:02<00:01, 95.36it/s]Loading weights:  64%|██████▎   | 226/355 [00:02<00:01, 99.66it/s]Loading weights:  68%|██████▊   | 240/355 [00:02<00:01, 94.64it/s]Loading weights:  72%|███████▏  | 254/355 [00:02<00:01, 99.13it/s]Loading weights:  75%|███████▍  | 265/355 [00:02<00:01, 89.41it/s]Loading weights:  79%|███████▉  | 281/355 [00:02<00:00, 100.50it/s]Loading weights:  83%|████████▎ | 296/355 [00:03<00:00, 98.73it/s] Loading weights:  86%|████████▋ | 307/355 [00:03<00:00, 93.12it/s]Loading weights:  90%|█████████ | 321/355 [00:03<00:00, 103.30it/s]Loading weights:  94%|█████████▍| 334/355 [00:03<00:00, 109.70it/s]Loading weights: 100%|██████████| 355/355 [00:03<00:00, 101.13it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/scripts/diagnostics/check_remote_sampler.py", line 208, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/scripts/diagnostics/check_remote_sampler.py", line 100, in main
+    client, workers = VLLMClient.from_directory(
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        args.worker_dir,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        other_gpu_uuids=[learner_gpu["uuid"]],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/4a16b8e/src/core/vllm_inference.py", line 142, in from_directory
+    assert len(set(uuids)) == len(uuids), f"Processes share a GPU: {uuids}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Processes share a GPU: ['GPU-edefda7e-4314-ea92-1b5c-aad7e176bf05', 'GPU-edefda7e-4314-ea92-1b5c-aad7e176bf05']
+srun: error: atl1-1-03-012-23-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-23-0: task 0: Killed

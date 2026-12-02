@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 17:51:11
+Job ID:    7360493
+User ID:   tsawada7
+Account:   math
+Job name:  vp35-value-replay-rank16-s43
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 200; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/value-replay-rho-ppo-rank16-s43-i200-30
+---------------------------------------
+Begin Slurm Epilog: Nov-26-2026 18:13:38
+Job ID:        7360493
+User ID:       tsawada7
+Account:       math
+Job name:      vp35-value-replay-rank16-s43
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=04:29:24,vmem=0,walltime=00:22:27,mem=17624K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-8-0
+---------------------------------------

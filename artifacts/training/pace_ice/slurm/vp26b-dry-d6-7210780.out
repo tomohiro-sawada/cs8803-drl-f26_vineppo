@@ -1,0 +1,44 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 23:31:47
+Job ID:    7210780
+User ID:   tsawada7
+Account:   math
+Job name:  vp26b-dry-d6
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 23:33:47
+Job ID:        7210780
+User ID:       tsawada7
+Account:       math
+Job name:      vp26b-dry-d6
+Resources:     cpu=12,gres/gpu:a100=1,mem=96G,node=1
+Rsrc Used:     cput=00:18:00,vmem=0,walltime=00:01:30,mem=26516K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-15-0
+---------------------------------------
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 23:57:03
+Job ID:    7210780
+User ID:   tsawada7
+Account:   math
+Job name:  vp26b-dry-d6
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 6; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-dry-d6-02/attempt-0001
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 00:04:12
+Job ID:        7210780
+User ID:       tsawada7
+Account:       math
+Job name:      vp26b-dry-d6
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=01:26:00,vmem=0,walltime=00:07:10,mem=494960K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-3-0
+---------------------------------------

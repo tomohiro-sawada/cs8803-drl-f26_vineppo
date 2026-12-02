@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:12:31
+Job ID:    7225659
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-production-chain-smoke-v3
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Stopping at completed iteration 2 for the allocation deadline
+Completed iteration 2; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-production-chain-smoke-03/attempt-0000
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:20:57
+Job ID:        7225659
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-production-chain-smoke-v3
+Resources:     cpu=12,gres/gpu:a40=1,mem=96G,node=1
+Rsrc Used:     cput=01:41:24,vmem=0,walltime=00:08:27,mem=40020K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-11-0
+---------------------------------------

@@ -1,0 +1,121 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 20:00:39
+Job ID:    7232943
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-math-grader-wall-timeout-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+.................................................F...................... [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_restart_separates_worker_attempts[colocated-1] ______________
+
+launch = namespace(run=<function launch.<locals>.run at 0x15547273e020>, env={'SHELL': '/bin/bash', 'LMOD_SITE_NAME': 'PACE', '...th spaces'), dataset=PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_restart_separates_worker_1/dataset with spaces'))
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_restart_separates_worker_1')
+placement = 'colocated', tasks = '1'
+
+    @pytest.mark.parametrize("placement,tasks", [("dedicated", "2"), ("colocated", "1")])
+    def test_restart_separates_worker_attempts(launch, tmp_path, placement, tasks):
+        launch.env.update(
+            SLURM_NTASKS=tasks, SLURM_JOB_ID="77", VLLM_PYTHON=launch.env["PYTHON"]
+        )
+        flags = [
+            "--backend",
+            "vllm",
+            "--num-workers",
+            "1",
+            "--finetuning",
+            "lora",
+            "--worker-placement",
+            placement,
+        ]
+>       first = launch.run("pace_ice", "train", flags)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_training_launchers.py:618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_training_launchers.py:105: in run
+    return subprocess.run(
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py:1222: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py:2129: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['bash', '/storage/ice1/2/9/tsawada7/cs8803-drl...>
+endtime = 1651591.179857437, orig_timeout = 10, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['bash', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/experiments/training/pace_ice/train.slurm', '--task', 'gsm8k', '--model-path', '/tmp/pytest-of-tsawada7/pytest-0/test_restart_separates_worker_1/model with spaces', '--dataset-path', '/tmp/pytest-of-tsawada7/pytest-0/test_restart_separates_worker_1/dataset with spaces', '--output', '/tmp/pytest-of-tsawada7/pytest-0/test_restart_separates_worker_1/new output', '--backend', 'vllm', '--num-workers', '1', '--finetuning', 'lora', '--worker-placement', 'colocated']' timed out after 10 seconds
+
+/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py:1269: TimeoutExpired
+=============================== warnings summary ===============================
+src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 17 warnings
+tests/runtime/test_ppo_train.py: 1 warning
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_training_launchers.py::test_restart_separates_worker_attempts[colocated-1]
+1 failed, 1607 passed, 50 warnings in 120.30s (0:02:00)
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 20:02:43
+Job ID:        7232943
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-math-grader-wall-timeout-cpu
+Resources:     cpu=4,mem=12G,node=1
+Rsrc Used:     cput=00:08:16,vmem=0,walltime=00:02:04,mem=634536K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------

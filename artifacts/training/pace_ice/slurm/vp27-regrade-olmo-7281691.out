@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 06:24:45
+Job ID:    7281691
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-regrade-olmo
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+4c924f8
+101b91c2537444620594890d6a22825124ee01867deccb1eabf6b29a512c37d7  scripts/diagnostics/regrade_evaluation.py
+3e514b5af4de632a0840332f6e52e9dc82852c2736c282671901bf771ef0a422  src/core/verifier.py
+885640b49d6d127b76a53fd1990e10dd69aecfbf3e1f6781542e80dce6341a37  src/core/_safe_symbolic.py
+.........                                                                [100%]
+9 passed in 0.13s
+MATH
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/evaluations/test-selected", "records": 8000, "stored_correct": 5749, "regraded_correct": 5749, "grades_changed": 0, "truncated": 195}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-sft-04/test", "records": 8000, "stored_correct": 5647, "regraded_correct": 5647, "grades_changed": 0, "truncated": 189}
+{"first_minus_second_points": {"stored": [1.27, 0.38, 2.17], "regraded": [1.27, 0.38, 2.17]}}
+GSM8K-OLMO
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 06:38:24
+Job ID:        7281691
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-regrade-olmo
+Resources:     cpu=16,mem=32G,node=1
+Rsrc Used:     cput=03:38:40,vmem=0,walltime=00:13:40,mem=896404K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-23-2
+---------------------------------------

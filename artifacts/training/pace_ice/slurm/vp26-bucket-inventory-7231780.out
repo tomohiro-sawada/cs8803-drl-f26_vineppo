@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 18:25:22
+Job ID:    7231780
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-bucket-inventory
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"checkpoint-history": {"bytes": 431314180046, "files": 171}, "training": {"bytes": 423109485696, "files": 7787}}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 18:25:24
+Job ID:        7231780
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-bucket-inventory
+Resources:     cpu=1,mem=2G,node=1
+Rsrc Used:     cput=00:00:02,vmem=0,walltime=00:00:02,mem=52052K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

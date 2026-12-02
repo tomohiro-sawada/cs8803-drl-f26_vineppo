@@ -1,0 +1,88 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 19:39:32
+Job ID:    7297853
+User ID:   tsawada7
+Account:   math
+Job name:  vp34-splitter-fix-suite
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+......................................................F................. [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+_ test_observed_failure_categories[ids4-tokenizer4-math-upstream_or_span-AssertionError] _
+
+ids = [130]
+tokenizer = <tests.test_sample_segmentation.Tokenizer object at 0x15547a351350>
+task = 'math', category = 'upstream_or_span', exception = 'AssertionError'
+
+    @pytest.mark.parametrize(
+        "ids,tokenizer,task,category,exception",
+        [
+            ([3, 5], Tokenizer(), "gsm8k", "special", "AssertionError"),
+            ([2, 2], Tokenizer(), "gsm8k", "special", "AssertionError"),
+            ([2], Tokenizer(), "gsm8k", "empty", "AssertionError"),
+            ([], Tokenizer(), "gsm8k", "empty", "AssertionError"),
+            (tokens("x"), Tokenizer(), "math", "upstream_or_span", "AssertionError"),
+            (tokens("\n\n"), Tokenizer(), "gsm8k", "upstream_or_span", "AssertionError"),
+        ],
+    )
+    def test_observed_failure_categories(ids, tokenizer, task, category, exception):
+        result = sampler.assess(ids, tokenizer, task=task, eos_token_ids=[2])
+        assert result["success"] is False
+        assert result["category"] == category
+>       assert result["exception_type"] == exception
+E       AssertionError: assert 'SplitterRejection' == 'AssertionError'
+E         
+E         - AssertionError
+E         + SplitterRejection
+
+tests/test_sample_segmentation.py:161: AssertionError
+=============================== warnings summary ===============================
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 17 warnings
+tests/runtime/test_ppo_train.py: 2 warnings
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sample_segmentation.py::test_observed_failure_categories[ids4-tokenizer4-math-upstream_or_span-AssertionError]
+1 failed, 1634 passed, 49 warnings in 143.51s (0:02:23)
+== failures replay
+{"samples": 512, "failures": 0, "prompts_with_failures": 0}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 19:42:38
+Job ID:        7297853
+User ID:       tsawada7
+Account:       math
+Job name:      vp34-splitter-fix-suite
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:12:24,vmem=0,walltime=00:03:06,mem=1469M,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-2-1
+---------------------------------------

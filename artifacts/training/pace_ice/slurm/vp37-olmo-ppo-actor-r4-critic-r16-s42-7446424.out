@@ -1,0 +1,9 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-01-2026 23:21:15
+Job ID:    7446424
+User ID:   tsawada7
+Account:   math
+Job name:  vp37-olmo-ppo-actor-r4-critic-r16-s42
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------

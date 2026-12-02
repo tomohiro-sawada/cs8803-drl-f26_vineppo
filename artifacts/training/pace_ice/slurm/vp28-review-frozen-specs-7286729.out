@@ -1,0 +1,33 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 10:35:59
+Job ID:    7286729
+User ID:   tsawada7
+Account:   math
+Job name:  vp28-review-frozen-specs
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+handoff-olmo3-gsm8k-grpo-50-s42-10 | iteration-50.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: True | handoff-olmo3-gsm8k-grpo-50-s42-10/attempt-0000/checkpoints/frozen-lora.pt
+handoff-olmo3-gsm8k-restem-match-s42-20 | iteration-8.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: True | handoff-olmo3-gsm8k-restem-match-s42-20/attempt-0000/checkpoints/frozen-lora.pt
+handoff-olmo3-gsm8k-rloo-50-s42-20 | iteration-50.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: True | handoff-olmo3-gsm8k-rloo-50-s42-20/attempt-0000/checkpoints/frozen-lora.pt
+handoff-olmo3-math-restem-match-s42-20 | iteration-2.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: True | handoff-olmo3-math-restem-match-s42-20/attempt-0000/checkpoints/frozen-lora.pt
+handoff-olmo3-math-rloo-50-s42-20 | iteration-40.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: True | handoff-olmo3-math-rloo-50-s42-20/attempt-0000/checkpoints/frozen-lora.pt
+handoff-olmo3-math-smoke-07 | iteration-2.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: True | handoff-olmo3-math-smoke-07/attempt-0000/checkpoints/frozen-lora.pt
+handoff-olmo3-math-smoke-08 | iteration-4.pt | format 2 | frozen sha256 7a574b6997d1acb1 | frozen path in its own checkpoint dir: False | handoff-olmo3-math-smoke-07/attempt-0000/checkpoints/frozen-lora.pt
+handoff-rho-ppo-200-s43-03 | iteration-200.pt | format 2 | frozen sha256 086cc6d318d3aead | frozen path in its own checkpoint dir: True | handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/frozen-lora.pt
+handoff-rho-ppo-200-s44-03 | iteration-175.pt | format 2 | frozen sha256 086cc6d318d3aead | frozen path in its own checkpoint dir: True | handoff-rho-ppo-200-s44-03/attempt-0000/checkpoints/frozen-lora.pt
+handoff-rho-vineppo-650-s42-03 | iteration-625.pt | format 2 | frozen sha256 086cc6d318d3aead | frozen path in its own checkpoint dir: False | handoff-rho-vineppo-650-s42-03/attempt-0000/checkpoints/frozen-lora.pt
+{'7a574b6997d1acb1': ['olmo3'], '086cc6d318d3aead': ['rho']}
+sha256 086cc6d318d3aeadf44ab916dd960f5dceb56c14dcd0d1e90f5bdfa45d0b9fbf handoff-rho-vineppo-650-s42-03/attempt-0000/checkpoints/frozen-lora.pt 1
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 10:36:39
+Job ID:        7286729
+User ID:       tsawada7
+Account:       math
+Job name:      vp28-review-frozen-specs
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:01:20,vmem=0,walltime=00:00:40,mem=5592268K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

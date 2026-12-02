@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 03:56:31
+Job ID:    7298014
+User ID:   tsawada7
+Account:   math
+Job name:  vp34-arc-olmo-math-vineppo-smoke
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 03:56:31
+Job ID:        7298014
+User ID:       tsawada7
+Account:       math
+Job name:      vp34-arc-olmo-math-vineppo-smoke
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:00:03,vmem=0,walltime=00:00:01,mem=10976K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-2-1
+---------------------------------------

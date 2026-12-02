@@ -1,0 +1,31 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 08:56:10
+Job ID:    7284876
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-regrade-olmo-gsm8k-rloo
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+4c924f8
+dfa1114fc92dfca2be7804046af23465637819ccec79f3ad7d5da4b97b5b057c  scripts/diagnostics/regrade_evaluation.py
+RLOO-vs-SFT
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-rloo-50-s42-20/attempt-0000/evaluations/test-selected", "records": 21104, "stored_correct": 18573, "regraded_correct": 18573, "grades_changed": 0, "truncated": 85, "extracted": 21012, "lenient_correct": 18838, "unextracted_boxed": 4, "unextracted_lenient_correct": 5, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 184}}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-sft-10/test", "records": 21104, "stored_correct": 13010, "regraded_correct": 13010, "grades_changed": 0, "truncated": 69, "extracted": 17319, "lenient_correct": 17578, "unextracted_boxed": 3650, "unextracted_lenient_correct": 3134, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 165}}
+{"first_minus_second_points": {"stored": [26.36, 24.74, 27.98], "regraded": [26.36, 24.74, 27.98], "lenient": [5.97, 4.99, 6.95]}}
+RLOO-vs-GRPO
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-rloo-50-s42-20/attempt-0000/evaluations/test-selected", "records": 21104, "stored_correct": 18573, "regraded_correct": 18573, "grades_changed": 0, "truncated": 85, "extracted": 21012, "lenient_correct": 18838, "unextracted_boxed": 4, "unextracted_lenient_correct": 5, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 184}}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-grpo-50-s42-10/attempt-0000/evaluations/test-selected", "records": 21104, "stored_correct": 18545, "regraded_correct": 18545, "grades_changed": 0, "truncated": 63, "extracted": 21040, "lenient_correct": 18945, "unextracted_boxed": 1, "unextracted_lenient_correct": 5, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 186}}
+{"first_minus_second_points": {"stored": [0.13, -0.56, 0.82], "regraded": [0.13, -0.56, 0.82], "lenient": [-0.51, -1.13, 0.11]}}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 08:56:21
+Job ID:        7284876
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-regrade-olmo-gsm8k-rloo
+Resources:     cpu=8,mem=24G,node=1
+Rsrc Used:     cput=00:01:36,vmem=0,walltime=00:00:12,mem=282932K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-2
+---------------------------------------

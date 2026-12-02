@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 06:16:10
+Job ID:    7280640
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-arc-rho-ppo-650-s42-07
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-rho-ppo-650-s42-07: 553 files, 21495634476 bytes
+verified training/pace_ice/handoff-rho-ppo-650-s42-07: 553 files, 21495634476 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 06:31:37
+Job ID:        7280640
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-arc-rho-ppo-650-s42-07
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:46:21,vmem=0,walltime=00:15:27,mem=16388528K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-1
+---------------------------------------

@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 15:44:34
+Job ID:    7229003
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-arc-restem-budget-check-03
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-restem-budget-check-03: 17 files, 4653391416 bytes
+verified training/pace_ice/handoff-restem-budget-check-03: 17 files, 4653391416 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 15:45:53
+Job ID:        7229003
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-arc-restem-budget-check-03
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:04:00,vmem=0,walltime=00:01:20,mem=6670216K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 23:59:35
+Job ID:    7211431
+User ID:   tsawada7
+Account:   math
+Job name:  vineppo-after-7210782
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-restem-smoke-02/attempt-0001/checkpoints/iteration-3.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-restem-smoke-02/attempt-0001/checkpoints/iteration-4.pt: 202459344 bytes (checkpoint history)
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 00:08:00
+Job ID:        7211431
+User ID:       tsawada7
+Account:       math
+Job name:      vineppo-after-7210782
+Resources:     cpu=12,gres/gpu:a100=1,mem=96G,node=1
+Rsrc Used:     cput=01:41:12,vmem=0,walltime=00:08:26,mem=26740K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-15-0
+---------------------------------------

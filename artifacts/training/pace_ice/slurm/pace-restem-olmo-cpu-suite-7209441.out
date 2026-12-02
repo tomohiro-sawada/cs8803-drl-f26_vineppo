@@ -1,0 +1,303 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 21:51:50
+Job ID:    7209441
+User ID:   tsawada7
+Account:   math
+Job name:  pace-restem-olmo-cpu-suite
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+......F................................................................. [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+...........FFFF......................................................... [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+.................................................EEEEEEEEEEEEEEEEE...... [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_ties_choose_earliest_freeze_then_test_cannot_change_best _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_____ ERROR at setup of test_invalid_validation_cannot_select[incomplete] ______
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+________ ERROR at setup of test_invalid_validation_cannot_select[test] _________
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+________ ERROR at setup of test_invalid_validation_cannot_select[hash] _________
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+______ ERROR at setup of test_invalid_validation_cannot_select[iteration] ______
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+______ ERROR at setup of test_invalid_validation_cannot_select[protocol] _______
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_____ ERROR at setup of test_missing_schedule_and_changed_dataset_rejected _____
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_subprocess_argv_timeout_and_failure_preserves_evidence _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_resume_recovers_interrupted_validation_and_keeps_prior_best _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[lookahead] _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[schedule] _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[cadence] __
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[protocol] _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+___ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[data] ___
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+_ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[metadata] _
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+__ ERROR at setup of test_resume_rejects_scope_and_evidence_tampering[frozen] __
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+___ ERROR at setup of test_resume_completed_candidate_is_not_evaluated_again ___
+tests/test_checkpoint_selection.py:66: in case
+    controller = selection.CheckpointSelection(args, checkpoint_every=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/training/selection.py:36: in __init__
+    protocol = protocol_for(args.backend, args.model_protocol, args.task)
+                                          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'model_protocol'
+=================================== FAILURES ===================================
+___ test_chat_prompt_controls_are_allowlisted_without_changing_response_ids ____
+tests/core/test_segmentation.py:546: in test_chat_prompt_controls_are_allowlisted_without_changing_response_ids
+    plain = step_boundaries_from_tokens(
+src/core/segmentation.py:119: in step_boundaries_from_tokens
+    return segment(text, ids, spans)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/core/segmentation.py:140: in math_step_boundaries
+    return _token_step_boundaries(
+src/core/segmentation.py:205: in _token_step_boundaries
+    chars = split_characters(text)
+            ^^^^^^^^^^^^^^^^^^^^^^
+src/core/vendor/vineppo/math_extract_steps_inplace.py:208: in split_solution_inplace
+    assert result[-1] == len(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+E   Sampled response token IDs: [69, 72, 81, 82, 83, 220, 82, 83, 68, 79, 198, 82, 68, 66, 78, 77, 67, 256]
+______ test_restem_samples_current_adapter_then_resets_and_resumes[cuts0] ______
+tests/runtime/test_lora_train.py:99: in test_restem_samples_current_adapter_then_resets_and_resumes
+    expected = train(full, 4)
+               ^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:85: in train
+    result = trainer.train(
+src/runtime/train.py:659: in train
+    updates = self.update_policy(batch)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:79: in observe_update
+    assert_exact(p, trainer.restem_initial[key])
+tests/runtime/test_train.py:319: in assert_exact
+    assert type(actual) is type(expected)
+E   AssertionError: assert <class 'torch.nn.parameter.Parameter'> is <class 'torch.Tensor'>
+E    +  where <class 'torch.nn.parameter.Parameter'> = type(Parameter containing:\ntensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]],\n       requires_grad=True))
+E    +  and   <class 'torch.Tensor'> = type(tensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]]))
+______ test_restem_samples_current_adapter_then_resets_and_resumes[cuts1] ______
+tests/runtime/test_lora_train.py:99: in test_restem_samples_current_adapter_then_resets_and_resumes
+    expected = train(full, 4)
+               ^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:85: in train
+    result = trainer.train(
+src/runtime/train.py:659: in train
+    updates = self.update_policy(batch)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:79: in observe_update
+    assert_exact(p, trainer.restem_initial[key])
+tests/runtime/test_train.py:319: in assert_exact
+    assert type(actual) is type(expected)
+E   AssertionError: assert <class 'torch.nn.parameter.Parameter'> is <class 'torch.Tensor'>
+E    +  where <class 'torch.nn.parameter.Parameter'> = type(Parameter containing:\ntensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]],\n       requires_grad=True))
+E    +  and   <class 'torch.Tensor'> = type(tensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]]))
+______ test_restem_samples_current_adapter_then_resets_and_resumes[cuts2] ______
+tests/runtime/test_lora_train.py:99: in test_restem_samples_current_adapter_then_resets_and_resumes
+    expected = train(full, 4)
+               ^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:85: in train
+    result = trainer.train(
+src/runtime/train.py:659: in train
+    updates = self.update_policy(batch)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:79: in observe_update
+    assert_exact(p, trainer.restem_initial[key])
+tests/runtime/test_train.py:319: in assert_exact
+    assert type(actual) is type(expected)
+E   AssertionError: assert <class 'torch.nn.parameter.Parameter'> is <class 'torch.Tensor'>
+E    +  where <class 'torch.nn.parameter.Parameter'> = type(Parameter containing:\ntensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]],\n       requires_grad=True))
+E    +  and   <class 'torch.Tensor'> = type(tensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]]))
+______ test_restem_samples_current_adapter_then_resets_and_resumes[cuts3] ______
+tests/runtime/test_lora_train.py:99: in test_restem_samples_current_adapter_then_resets_and_resumes
+    expected = train(full, 4)
+               ^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:85: in train
+    result = trainer.train(
+src/runtime/train.py:659: in train
+    updates = self.update_policy(batch)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/runtime/test_lora_train.py:79: in observe_update
+    assert_exact(p, trainer.restem_initial[key])
+tests/runtime/test_train.py:319: in assert_exact
+    assert type(actual) is type(expected)
+E   AssertionError: assert <class 'torch.nn.parameter.Parameter'> is <class 'torch.Tensor'>
+E    +  where <class 'torch.nn.parameter.Parameter'> = type(Parameter containing:\ntensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]],\n       requires_grad=True))
+E    +  and   <class 'torch.Tensor'> = type(tensor([[ 0.2897,  0.2350, -0.2639, -0.3282, -0.3492,  0.2467,  0.3298,  0.0205],\n        [-0.1874,  0.3331,  0.0918,  0.0958, -0.1031, -0.1536,  0.0457, -0.1511]]))
+=============================== warnings summary ===============================
+src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/638f3c5/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/638f3c5/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 15 warnings
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_checkpoint_selection.py::test_ties_choose_earliest_freeze_then_test_cannot_change_best
+ERROR tests/test_checkpoint_selection.py::test_invalid_validation_cannot_select[incomplete]
+ERROR tests/test_checkpoint_selection.py::test_invalid_validation_cannot_select[test]
+ERROR tests/test_checkpoint_selection.py::test_invalid_validation_cannot_select[hash]
+ERROR tests/test_checkpoint_selection.py::test_invalid_validation_cannot_select[iteration]
+ERROR tests/test_checkpoint_selection.py::test_invalid_validation_cannot_select[protocol]
+ERROR tests/test_checkpoint_selection.py::test_missing_schedule_and_changed_dataset_rejected
+ERROR tests/test_checkpoint_selection.py::test_subprocess_argv_timeout_and_failure_preserves_evidence
+ERROR tests/test_checkpoint_selection.py::test_resume_recovers_interrupted_validation_and_keeps_prior_best
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[lookahead]
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[schedule]
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[cadence]
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[protocol]
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[data]
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[metadata]
+ERROR tests/test_checkpoint_selection.py::test_resume_rejects_scope_and_evidence_tampering[frozen]
+ERROR tests/test_checkpoint_selection.py::test_resume_completed_candidate_is_not_evaluated_again
+FAILED tests/core/test_segmentation.py::test_chat_prompt_controls_are_allowlisted_without_changing_response_ids
+FAILED tests/runtime/test_lora_train.py::test_restem_samples_current_adapter_then_resets_and_resumes[cuts0]
+FAILED tests/runtime/test_lora_train.py::test_restem_samples_current_adapter_then_resets_and_resumes[cuts1]
+FAILED tests/runtime/test_lora_train.py::test_restem_samples_current_adapter_then_resets_and_resumes[cuts2]
+FAILED tests/runtime/test_lora_train.py::test_restem_samples_current_adapter_then_resets_and_resumes[cuts3]
+5 failed, 1563 passed, 47 warnings, 17 errors in 118.12s (0:01:58)
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 21:53:54
+Job ID:        7209441
+User ID:       tsawada7
+Account:       math
+Job name:      pace-restem-olmo-cpu-suite
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:08:20,vmem=0,walltime=00:02:05,mem=1522632K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-1-1
+---------------------------------------

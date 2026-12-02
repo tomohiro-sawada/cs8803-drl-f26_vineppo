@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 12:33:43
+Job ID:    7408772
+User ID:   tsawada7
+Account:   math
+Job name:  vp36-grader-check
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+('1.\\quad-\\frac{b}{a}=k,\\quad2.\\quad\\frac{c}{a}=k,\\quad3.\\quada+b+c=k', 'A') ('(A)',)
+0 True 2.87
+1 True 0.78
+2 True 0.88
+3 True 0.79
+4 True 0.76
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 12:33:50
+Job ID:        7408772
+User ID:       tsawada7
+Account:       math
+Job name:      vp36-grader-check
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:00:30,vmem=0,walltime=00:00:15,mem=96300K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-2
+---------------------------------------

@@ -1,0 +1,37 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17443.00it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16911.16it/s]
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 976, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 897, in main
+    trainer.train(
+    ~~~~~~~~~~~~~^
+        **inputs,
+        ^^^^^^^^^
+        record_metrics=trainer.record_metrics,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_at_boundary=trainer.stop_at_boundary,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/runtime/train.py", line 656, in train
+    self.save_checkpoint()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 497, in save_checkpoint
+    self.archive_candidate(saved)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 518, in archive_candidate
+    archive_checkpoint(Path(self._frozen_checkpoint[0]["path"]))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/archive.py", line 28, in archive_checkpoint
+    assert file_sha256(downloaded) == digest, (
+           ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/src/runtime/checkpoints.py", line 15, in file_sha256
+    with path.open("rb") as stream:
+         ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'open'
+srun: error: atl1-1-03-013-8-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed

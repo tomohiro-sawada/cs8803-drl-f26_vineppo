@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 23:21:40
+Job ID:    7210776
+User ID:   tsawada7
+Account:   math
+Job name:  vp26b-d9-auto-warning
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Stopping at completed iteration 0 for the allocation deadline
+Completed iteration 0; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-d9-auto-warning-02/attempt-0000
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 23:29:06
+Job ID:        7210776
+User ID:       tsawada7
+Account:       math
+Job name:      vp26b-d9-auto-warning
+Resources:     cpu=12,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=01:29:24,vmem=0,walltime=00:07:27,mem=28580K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

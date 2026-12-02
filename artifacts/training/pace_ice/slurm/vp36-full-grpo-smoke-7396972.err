@@ -1,0 +1,12 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7638a62/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7638a62/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 32/201 [00:00<00:00, 312.75it/s]Loading weights:  47%|████▋     | 94/201 [00:00<00:00, 481.18it/s]Loading weights:  77%|███████▋  | 154/201 [00:00<00:00, 527.15it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 532.74it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 54/201 [00:00<00:00, 520.93it/s]Loading weights:  56%|█████▌    | 113/201 [00:00<00:00, 540.89it/s]Loading weights:  90%|████████▉ | 180/201 [00:00<00:00, 586.49it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 601.05it/s]
+[transformers] Both `min_new_tokens` (=0) and `min_length`(=0) seem to have been set. `min_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `min_new_tokens` (=0) and `min_length`(=0) seem to have been set. `min_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.45s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.45s/it]
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-28-0: task 0: Killed

@@ -1,0 +1,86 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:17:02
+Job ID:    7225195
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo-paired-lora
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+{
+  "greedy": {
+    "base": {
+      "identical_sequences": 8,
+      "first_divergence": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "learner": {
+      "identical_sequences": 8,
+      "first_divergence": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "zero_adapter": [
+    {
+      "max_abs": 0.2456669807434082,
+      "mean_abs": 0.009376523563303043,
+      "tokens": 1499
+    }
+  ],
+  "learner_change": {
+    "max_abs": 1.5661869049072266,
+    "mean_abs": 0.05567906468273663,
+    "tokens": 1499
+  },
+  "changed_adapter": [
+    {
+      "vs_learner": {
+        "max_abs": 0.24769163131713867,
+        "mean_abs": 0.010327126228664264,
+        "tokens": 1499
+      },
+      "vs_previous_version": {
+        "max_abs": 1.204174518585205,
+        "mean_abs": 0.05618201258834558,
+        "tokens": 1499
+      },
+      "base_drift": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "tokens": 1499
+      },
+      "paired_effect": {
+        "projection": 0.9699234648825602,
+        "relative_squared_error": 0.06887798235790912
+      }
+    }
+  ]
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:19:44
+Job ID:        7225195
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo-paired-lora
+Resources:     cpu=12,gres/gpu:h200=1,mem=96G,node=1
+Rsrc Used:     cput=00:32:24,vmem=0,walltime=00:02:42,mem=29144K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-23-0
+---------------------------------------

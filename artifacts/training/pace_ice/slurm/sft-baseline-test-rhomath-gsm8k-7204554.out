@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 18:50:14
+Job ID:    7204554
+User ID:   tsawada7
+Account:   math
+Job name:  sft-baseline-test-rhomath-gsm8k
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 18:55:18
+Job ID:        7204554
+User ID:       tsawada7
+Account:       math
+Job name:      sft-baseline-test-rhomath-gsm8k
+Resources:     cpu=8,gres/gpu:h100=1,mem=64G,node=1
+Rsrc Used:     cput=00:36:40,vmem=0,walltime=00:04:35,mem=15756K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

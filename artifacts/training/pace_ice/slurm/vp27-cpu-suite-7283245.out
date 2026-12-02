@@ -1,0 +1,31 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 07:33:24
+Job ID:    7283245
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-cpu-suite
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+4c924f8
+?? experiments/training/pace_ice/handoff_20261120/
+?? scripts/diagnostics/regrade_evaluation.py
+?? tests/test_regrade_evaluation.py
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1619 passed, 48 warnings in 124.38s (0:02:04)
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 07:35:34
+Job ID:        7283245
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-cpu-suite
+Resources:     cpu=4,mem=24G,node=1
+Rsrc Used:     cput=00:08:44,vmem=0,walltime=00:02:11,mem=1476696K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-2
+---------------------------------------

@@ -1,0 +1,78 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   4%|▍         | 14/355 [00:00<00:05, 58.71it/s]Loading weights:   7%|▋         | 25/355 [00:00<00:04, 77.66it/s]Loading weights:  10%|▉         | 35/355 [00:00<00:04, 77.82it/s]Loading weights:  14%|█▍        | 49/355 [00:00<00:03, 90.36it/s]Loading weights:  17%|█▋        | 59/355 [00:00<00:04, 72.74it/s]Loading weights:  20%|█▉        | 70/355 [00:00<00:03, 81.76it/s]Loading weights:  24%|██▍       | 86/355 [00:01<00:02, 93.92it/s]Loading weights:  28%|██▊       | 99/355 [00:01<00:02, 97.32it/s]Loading weights:  32%|███▏      | 112/355 [00:01<00:03, 73.73it/s]Loading weights:  37%|███▋      | 131/355 [00:01<00:02, 93.47it/s]Loading weights:  42%|████▏     | 148/355 [00:01<00:02, 93.66it/s]Loading weights:  47%|████▋     | 166/355 [00:01<00:01, 107.53it/s]Loading weights:  50%|█████     | 178/355 [00:01<00:01, 109.16it/s]Loading weights:  54%|█████▎    | 190/355 [00:02<00:01, 108.54it/s]Loading weights:  57%|█████▋    | 203/355 [00:02<00:01, 101.45it/s]Loading weights:  62%|██████▏   | 220/355 [00:02<00:01, 116.41it/s]Loading weights:  66%|██████▌   | 233/355 [00:02<00:01, 91.70it/s] Loading weights:  69%|██████▊   | 244/355 [00:02<00:01, 85.12it/s]Loading weights:  72%|███████▏  | 254/355 [00:02<00:01, 80.56it/s]Loading weights:  74%|███████▍  | 263/355 [00:02<00:01, 82.12it/s]Loading weights:  77%|███████▋  | 272/355 [00:03<00:00, 83.92it/s]Loading weights:  79%|███████▉  | 281/355 [00:03<00:00, 79.55it/s]Loading weights:  82%|████████▏ | 292/355 [00:03<00:00, 81.64it/s]Loading weights:  87%|████████▋ | 309/355 [00:03<00:00, 102.06it/s]Loading weights:  91%|█████████ | 322/355 [00:03<00:00, 104.85it/s]Loading weights:  94%|█████████▍| 333/355 [00:03<00:00, 91.51it/s] Loading weights: 100%|██████████| 355/355 [00:03<00:00, 94.40it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 16450.43it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 15c933fbea7343dc91fb648e498650a3
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-grpo-50-s42-09/attempt-0000/wandb/run-20261121_203215-15c933fbea7343dc91fb648e498650a3
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-math-grpo-50-s42-09
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/15c933fbea7343dc91fb648e498650a3
+wandb: updating run metadata
+wandb: uploading config.yaml; uploading wandb-summary.json
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁
+wandb:        actor_refresh_seconds ▁
+wandb:         actor_update_seconds ▁
+wandb:          allocated_bytes_end ▁
+wandb:                    approx_kl ▁
+wandb:     budget/iteration_seconds ▁
+wandb:      budget/mc_continuations ▁
+wandb:         budget/mc_expansions ▁
+wandb:             budget/mc_tokens ▁
+wandb: budget/primary_continuations ▁
+wandb:                          +43 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 1.86316
+wandb:         actor_update_seconds 51.34514
+wandb:          allocated_bytes_end 29674196992
+wandb:                    approx_kl 0.00014
+wandb:     budget/iteration_seconds 123.99147
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 128
+wandb:                          +45 ...
+wandb: 
+wandb: 🚀 View run handoff-olmo3-math-grpo-50-s42-09 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/15c933fbea7343dc91fb648e498650a3
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-grpo-50-s42-09/attempt-0000/wandb/run-20261121_203215-15c933fbea7343dc91fb648e498650a3/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/experiments/training/run.py", line 1123, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/experiments/training/run.py", line 1034, in main
+    trainer.train(
+    ~~~~~~~~~~~~~^
+        **inputs,
+        ^^^^^^^^^
+        record_metrics=trainer.record_metrics,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_at_boundary=trainer.stop_at_boundary,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/src/runtime/train.py", line 558, in train
+    rewards = score_responses(groups)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/src/runtime/train.py", line 530, in score_responses
+    verified = verify_math_responses(
+        list(stopped.values()),
+    ...<3 lines>...
+        workers=self.math_grader_workers,
+    )
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/src/core/verifier.py", line 120, in verify_math_responses
+    references = _math_references(question, reference_answer, reference_is_solution)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/75af343/src/core/verifier.py", line 89, in _math_references
+    raise ValueError("MATH solution must contain nonempty reference answers")
+ValueError: MATH solution must contain nonempty reference answers
+Verification example math:train:11385; stopped samples [(0, 'The problem involves a sequence of 58 terms where each term is of the form $P+n$, with $P$ being the product of all prime numbers less than or equal to 61, and $n$ taking the values 2 through 59. \n\nTo solve this problem, we first need to understand that $P+n$ will be prime if and only if $n$ is a prime number that is not one of the primes used in creating $P$. This is because if $n$ is composite, $P+n$ will have factors in addition to 1 and itself, thereby making it composite. On the other hand, if 
+srun: error: atl1-1-03-017-30-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-017-30-0: task 0: Killed

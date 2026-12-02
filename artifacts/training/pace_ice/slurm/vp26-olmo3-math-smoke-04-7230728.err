@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   3%|▎         | 12/355 [00:00<00:03, 103.44it/s]Loading weights:   8%|▊         | 29/355 [00:00<00:02, 140.03it/s]Loading weights:  12%|█▏        | 44/355 [00:00<00:03, 85.47it/s] Loading weights:  18%|█▊        | 63/355 [00:00<00:02, 104.02it/s]Loading weights:  21%|██        | 75/355 [00:00<00:02, 105.55it/s]Loading weights:  28%|██▊       | 100/355 [00:00<00:01, 142.05it/s]Loading weights:  33%|███▎      | 116/355 [00:00<00:01, 133.80it/s]Loading weights:  37%|███▋      | 131/355 [00:01<00:01, 117.82it/s]Loading weights:  41%|████      | 144/355 [00:01<00:01, 111.02it/s]Loading weights:  45%|████▍     | 158/355 [00:01<00:01, 114.82it/s]Loading weights:  48%|████▊     | 170/355 [00:01<00:01, 93.29it/s] Loading weights:  52%|█████▏    | 185/355 [00:01<00:01, 99.48it/s]Loading weights:  55%|█████▌    | 196/355 [00:01<00:01, 101.77it/s]Loading weights:  59%|█████▊    | 208/355 [00:01<00:01, 101.28it/s]Loading weights:  62%|██████▏   | 220/355 [00:02<00:01, 94.22it/s] Loading weights:  65%|██████▌   | 231/355 [00:02<00:01, 96.21it/s]Loading weights:  68%|██████▊   | 243/355 [00:02<00:01, 100.27it/s]Loading weights:  72%|███████▏  | 254/355 [00:02<00:01, 93.66it/s] Loading weights:  74%|███████▍  | 264/355 [00:02<00:01, 85.77it/s]Loading weights:  77%|███████▋  | 273/355 [00:02<00:01, 80.66it/s]Loading weights:  79%|███████▉  | 282/355 [00:02<00:00, 76.13it/s]Loading weights:  83%|████████▎ | 296/355 [00:02<00:00, 90.70it/s]Loading weights:  87%|████████▋ | 310/355 [00:03<00:00, 102.43it/s]Loading weights:  90%|█████████ | 321/355 [00:03<00:00, 76.64it/s] Loading weights:  95%|█████████▌| 339/355 [00:03<00:00, 98.05it/s]Loading weights: 100%|██████████| 355/355 [00:03<00:00, 103.10it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 16616.20it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-04/attempt-0000/wandb/run-20261121_172121-7cd5845516574914bf05da2e32107de2
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-math-smoke-04
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/7cd5845516574914bf05da2e32107de2
+wandb: updating run metadata
+wandb: uploading config.yaml; uploading wandb-summary.json
+wandb: 
+wandb: Run summary:
+wandb: failure_type CalledProcessError
+wandb: 
+wandb: 🚀 View run handoff-olmo3-math-smoke-04 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/7cd5845516574914bf05da2e32107de2
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-04/attempt-0000/wandb/run-20261121_172121-7cd5845516574914bf05da2e32107de2/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/8052fab/experiments/training/run.py", line 1119, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/8052fab/experiments/training/run.py", line 1026, in main
+    trainer.selection.baseline()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/8052fab/experiments/training/selection.py", line 269, in baseline
+    result = self._evaluate("validation", iteration=0)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/8052fab/experiments/training/selection.py", line 254, in _evaluate
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        command,
+        ^^^^^^^^
+    ...<4 lines>...
+        stderr=subprocess.STDOUT,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/bin/python', '-m', 'experiments.training.evaluate', '--split', 'validation', '--training-output', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-04/attempt-0000', '--output', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-04/attempt-0000/evaluations/validation-0', '--rounds', '1', '--seed', '42', '--batch-size', '256', '--wandb-mode', 'online', '--wandb-project', 'vineppo', '--wandb-name', 'attempt-0000-validation-0', '--backend', 'vllm', '--num-workers', '1', '--worker-dir', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training-cache/workers/7230728-0', '--baseline', '--wandb-entity', 'tsawada', '--wandb-group', 'handoff-20261120']' returned non-zero exit status 1.
+srun: error: atl1-1-03-017-30-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-017-30-0: task 0: Killed

@@ -1,0 +1,64 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 18:48:00
+Job ID:    7232029
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo-actor-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"model_protocol": "olmo3-sft", "iteration": 2, "sha256": "eede62f7aa56a5175c44edf89b69f1c0f6069736a0499fbd2136dcf3eccb67b2", "load_seconds": 100.82513337605633}
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/d15e1c7/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/d15e1c7/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 17 warnings
+tests/runtime/test_ppo_train.py: 1 warning
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1608 passed, 50 warnings in 78.82s (0:01:18)
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 18:51:13
+Job ID:        7232029
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo-actor-cpu
+Resources:     cpu=8,mem=96G,node=1
+Rsrc Used:     cput=00:25:52,vmem=0,walltime=00:03:14,mem=15971904K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-4-1
+---------------------------------------

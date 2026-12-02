@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/d167344/experiments/training/pace_ice/chain.py", line 209, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/d167344/experiments/training/pace_ice/chain.py", line 205, in main
+    return supervise(root, options, dict(os.environ))
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/d167344/experiments/training/pace_ice/chain.py", line 114, in supervise
+    child = successor(job, [str(root), *options], env)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/d167344/experiments/training/pace_ice/chain.py", line 43, in successor
+    limit, constraint = run_command(
+    ^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

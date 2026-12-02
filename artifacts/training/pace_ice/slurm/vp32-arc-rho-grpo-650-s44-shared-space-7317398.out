@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 13:53:21
+Job ID:    7317398
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-arc-rho-grpo-650-s44-shared-space
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+linked /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-grpo-650-s44-30/attempt-0000/checkpoints/frozen-lora.pt
+pushed training/pace_ice/handoff-rho-grpo-650-s44-30: 527 files, 4274909407 bytes
+verified training/pace_ice/handoff-rho-grpo-650-s44-30: 527 files, 4274909407 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 14:10:50
+Job ID:        7317398
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-arc-rho-grpo-650-s44-shared-space
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:52:30,vmem=0,walltime=00:17:30,mem=7956996K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-1-2
+---------------------------------------

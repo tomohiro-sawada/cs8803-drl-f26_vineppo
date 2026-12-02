@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/e8f15cd/experiments/training/pace_ice/handoff_20261120/vp-link-frozen-base.py", line 31, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/e8f15cd/experiments/training/pace_ice/handoff_20261120/vp-link-frozen-base.py", line 16, in main
+    assert (args.run / "COMPLETE").is_file(), f"Run incomplete: {args.run}"
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError: Run incomplete: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-vineppo-smoke-s42-30

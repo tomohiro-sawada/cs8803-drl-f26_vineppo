@@ -1,0 +1,31 @@
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/sft-baseline-test-rhomath-gsm8k-vllm-h100-01/wandb/run-20261120_185150-6e2b00733ec34779ae801c00a320b29d
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run sft-baseline-test-rhomath-gsm8k
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/6e2b00733ec34779ae801c00a320b29d
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:         eval/test/num_examples ▁
+wandb:            eval/test/pass_at_1 ▁
+wandb: eval/test/round_std_population ▁
+wandb:     eval/test/rounds_completed ▁
+wandb:          eval/test/total_count ▁
+wandb:                      iteration ▁
+wandb: 
+wandb: Run summary:
+wandb:         eval/test/num_examples 1319
+wandb:            eval/test/pass_at_1 0.40154
+wandb: eval/test/round_std_population 0.00603
+wandb:     eval/test/rounds_completed 16
+wandb:          eval/test/total_count 21104
+wandb:                      iteration 0
+wandb: 
+wandb: 🚀 View run sft-baseline-test-rhomath-gsm8k at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/6e2b00733ec34779ae801c00a320b29d
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 2 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/sft-baseline-test-rhomath-gsm8k-vllm-h100-01/wandb/run-20261120_185150-6e2b00733ec34779ae801c00a320b29d/logs

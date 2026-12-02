@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:20:34
+Job ID:    7225742
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-frozen-test-inject-7225741
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:22:14
+Job ID:        7225742
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-frozen-test-inject-7225741
+Resources:     cpu=1,mem=1G,node=1
+Rsrc Used:     cput=00:01:41,vmem=0,walltime=00:01:41,mem=2408K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

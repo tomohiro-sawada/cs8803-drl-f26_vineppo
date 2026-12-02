@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/57f422a/experiments/training/archive.py", line 25, in archive_checkpoint
+    hf("buckets", "cp", str(path), destination, online=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/57f422a/scripts/remote_sync/hf_bucket_sync.py", line 81, in hf
+    assert result.returncode == 0, f"hf {' '.join(args)} failed:\n{output[-2000:]}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: hf buckets cp /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-grpo-50-s42-10/attempt-0000/checkpoints/iteration-50.pt hf://buckets/tsawada/cs8803-drl-f26_vineppo/checkpoint-history/training/pace_ice/handoff-olmo3-gsm8k-grpo-50-s42-10/attempt-0000/checkpoints/iteration-50.pt failed:
+Error: (Request ID: Root=1-6b02b7e2-553a9eba5ff1cb1d0940e0a1;2b46d5ba-c8e8-476e-988e-611b14ccb0e0)
+
+403 Forbidden: You need to set up automatic credit recharge to use more storage. You can do so at /settings/billing..
+Cannot access content at: https://huggingface.co/api/buckets/tsawada/cs8803-drl-f26_vineppo/batch.
+Make sure your token has the correct permissions.
+Hint: set HF_DEBUG=1 as environment variable for full traceback.
+

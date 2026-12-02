@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 15:03:37
+Job ID:    7226484
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo3-math-sft-03
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 15:07:55
+Job ID:        7226484
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo3-math-sft-03
+Resources:     cpu=12,gres/gpu:h200=1,mem=96G,node=1
+Rsrc Used:     cput=00:51:48,vmem=0,walltime=00:04:19,mem=28996K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-16-0
+---------------------------------------

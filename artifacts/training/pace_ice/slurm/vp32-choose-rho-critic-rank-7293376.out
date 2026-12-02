@@ -1,0 +1,28 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 20:11:27
+Job ID:    7293376
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-choose-rho-critic-rank
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"selected_rank": 16, "selection": "validation"}
+{"run": "handoff-rho-ppo-200-s42-03", "rank": null, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6112600536193029, "test_pass_at_1": [0.4556956027293404, 0.43253689225504527, 0.47885431320363553], "critic_loss": 0.09740766811016784, "mean_iteration_seconds": 42.119440475712764, "mean_critic_update_seconds": 19.22189706314006, "mean_actor_update_seconds": 6.2710088503733274, "checkpoint_seconds": 2065.272798663471, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 8914, "primary_tokens": 2541225, "jobs": ["7226686"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32"]}
+{"run": "handoff-rho-ppo-200-s43-07", "rank": null, "seed": 43, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 200, "validation_pass_at_1": 0.6474530831099196, "test_pass_at_1": [0.48531084154662624, 0.46191241201733096, 0.5087092710759215], "critic_loss": 0.09576229026359342, "mean_iteration_seconds": 42.20182861769121, "mean_critic_update_seconds": 20.805592093182945, "mean_actor_update_seconds": 6.348134185052675, "checkpoint_seconds": 1758.4817917408654, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9287, "primary_tokens": 2735678, "jobs": ["7226940", "7229011", "7231705"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8"]}
+{"run": "handoff-rho-ppo-200-s44-07", "rank": null, "seed": 44, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 175, "validation_pass_at_1": 0.6119302949061662, "test_pass_at_1": [0.47796626231993933, 0.4544985928102954, 0.5014339318295832], "critic_loss": 0.09459482465823114, "mean_iteration_seconds": 44.66345276805922, "mean_critic_update_seconds": 21.89116332603966, "mean_actor_update_seconds": 6.961524290154073, "checkpoint_seconds": 1851.193761327595, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9777, "primary_tokens": 2593354, "jobs": ["7227708", "7231706"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712"]}
+{"run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30", "rank": 16, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 175, "validation_pass_at_1": 0.6300268096514745, "test_pass_at_1": [0.4884855951478393, 0.46538173654834514, 0.5115894537473334], "critic_loss": 0.1410971350937325, "mean_iteration_seconds": 20.306865760700312, "mean_critic_update_seconds": 6.707571338316193, "mean_actor_update_seconds": 7.036898721697508, "checkpoint_seconds": 33.77849902654998, "selected_checkpoint_bytes": 303779692, "gpu_wall_seconds": 4648, "primary_tokens": 2693281, "jobs": ["7293227"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4a6e9bc74810491fab4712c0d2c2cc0e"]}
+{"run": "handoff-rho-ppo-lora-critic-rank64-200-s42-30", "rank": 64, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6253351206434317, "test_pass_at_1": [0.47678165276724793, 0.45390424470151547, 0.4996590608329804], "critic_loss": 0.1170659004670597, "mean_iteration_seconds": 20.198393072389297, "mean_critic_update_seconds": 6.7024304949084765, "mean_actor_update_seconds": 6.908741873635445, "checkpoint_seconds": 57.903418665751815, "selected_checkpoint_bytes": 757945324, "gpu_wall_seconds": 4641, "primary_tokens": 2617853, "jobs": ["7293229"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f6135776b0d443c1bfc540b2b695ce62"]}
+{"run": "handoff-rho-ppo-lora-critic-rank256-200-s42-30", "rank": 256, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 125, "validation_pass_at_1": 0.6052278820375334, "test_pass_at_1": [0.4752653525398029, 0.45205020268304874, 0.49848050239655706], "critic_loss": 0.10170038896356345, "mean_iteration_seconds": 21.933092920851195, "mean_critic_update_seconds": 8.434466172989923, "mean_actor_update_seconds": 6.534914694760228, "checkpoint_seconds": 143.0524529244285, "selected_checkpoint_bytes": 2574605036, "gpu_wall_seconds": 4762, "primary_tokens": 2687415, "jobs": ["7293231"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/8162e486d47a4fe8855415674fcca646"]}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 20:11:30
+Job ID:        7293376
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-choose-rho-critic-rank
+Resources:     cpu=2,mem=6G,node=1
+Rsrc Used:     cput=00:00:08,vmem=0,walltime=00:00:04,mem=152044K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   4%|▍         | 15/355 [00:00<00:03, 108.80it/s]Loading weights:   7%|▋         | 26/355 [00:00<00:04, 74.44it/s] Loading weights:  10%|▉         | 34/355 [00:00<00:04, 74.78it/s]Loading weights:  15%|█▍        | 52/355 [00:00<00:03, 98.30it/s]Loading weights:  18%|█▊        | 65/355 [00:00<00:02, 107.34it/s]Loading weights:  22%|██▏       | 77/355 [00:00<00:03, 88.60it/s] Loading weights:  25%|██▌       | 89/355 [00:00<00:02, 94.23it/s]Loading weights:  28%|██▊       | 99/355 [00:01<00:02, 90.11it/s]Loading weights:  31%|███       | 109/355 [00:01<00:02, 88.84it/s]Loading weights:  34%|███▎      | 119/355 [00:01<00:02, 82.10it/s]Loading weights:  36%|███▌      | 128/355 [00:01<00:03, 68.78it/s]Loading weights:  39%|███▊      | 137/355 [00:01<00:03, 72.29it/s]Loading weights:  41%|████      | 145/355 [00:01<00:02, 71.13it/s]Loading weights:  43%|████▎     | 154/355 [00:01<00:02, 71.02it/s]Loading weights:  46%|████▌     | 163/355 [00:02<00:02, 72.91it/s]Loading weights:  48%|████▊     | 171/355 [00:02<00:03, 59.82it/s]Loading weights:  50%|█████     | 178/355 [00:02<00:03, 57.51it/s]Loading weights:  52%|█████▏    | 185/355 [00:02<00:03, 52.40it/s]Loading weights:  54%|█████▍    | 191/355 [00:02<00:03, 50.93it/s]Loading weights:  55%|█████▌    | 197/355 [00:02<00:04, 37.31it/s]Loading weights:  57%|█████▋    | 204/355 [00:03<00:03, 42.22it/s]Loading weights:  59%|█████▉    | 209/355 [00:03<00:03, 42.56it/s]Loading weights:  61%|██████    | 217/355 [00:03<00:02, 49.38it/s]Loading weights:  63%|██████▎   | 223/355 [00:03<00:02, 44.79it/s]Loading weights:  64%|██████▍   | 228/355 [00:03<00:03, 41.91it/s]Loading weights:  66%|██████▋   | 236/355 [00:03<00:02, 46.60it/s]Loading weights:  68%|██████▊   | 241/355 [00:03<00:02, 44.15it/s]Loading weights:  70%|███████   | 249/355 [00:03<00:02, 46.52it/s]Loading weights:  72%|███████▏  | 254/355 [00:04<00:02, 42.79it/s]Loading weights:  74%|███████▍  | 263/355 [00:04<00:02, 45.38it/s]Loading weights:  75%|███████▌  | 268/355 [00:04<00:02, 36.75it/s]Loading weights:  77%|███████▋  | 274/355 [00:04<00:01, 41.10it/s]Loading weights:  79%|███████▉  | 281/355 [00:04<00:01, 43.75it/s]Loading weights:  81%|████████  | 287/355 [00:04<00:01, 44.76it/s]Loading weights:  82%|████████▏ | 292/355 [00:05<00:01, 42.64it/s]Loading weights:  85%|████████▍ | 300/355 [00:05<00:01, 51.16it/s]Loading weights: 100%|██████████| 355/355 [00:05<00:00, 68.22it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 16574.03it/s]
+Loading weights:   0%|          | 0/354 [00:00<?, ?it/s]Loading weights: 100%|██████████| 354/354 [00:00<00:00, 17103.24it/s]
+[transformers] [1mOlmo3Model LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/math/models/Olmo-3-7B-Instruct-SFT-e1452fc
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 0de72c36c9e94fd3a41208ff53538d6e
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /tmp/vineppo-lora-7446424-4mHTY4/training/pace_ice/vp37-olmo-ppo-actor-r4-critic-r16-s42/attempt-0000/wandb/run-20261201_232918-0de72c36c9e94fd3a41208ff53538d6e
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run vp37-olmo-ppo-actor-r4-critic-r16-s42
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0de72c36c9e94fd3a41208ff53538d6e

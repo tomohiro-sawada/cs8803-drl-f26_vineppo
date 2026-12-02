@@ -1,0 +1,99 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 04:45:44
+Job ID:    7398975
+User ID:   tsawada7
+Account:   math
+Job name:  vp36-describe-smoke
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{
+ "run": "smoke-rho-grpo-full-2-s42-41",
+ "seed": 42,
+ "iterations": 2,
+ "health": {
+  "reward_mean": 0.34375,
+  "reference_kl": 0.03457879958115653,
+  "clip_frac": 0.03383607667637989,
+  "grad_norm": 2.6319289207458496,
+  "truncation_fraction": 0.0,
+  "response_length_mean": 114.01953125,
+  "raw_advantage_token_zero_fraction": 0.3853097894352562,
+  "raw_advantage_token_std": 0.7939738598975496,
+  "group_zero_reward_variance_fraction": 0.3125
+ },
+ "health_tail": {
+  "reward_mean": 0.34375,
+  "reference_kl": 0.03457879958115653,
+  "clip_frac": 0.03383607667637989,
+  "grad_norm": 2.6319289207458496,
+  "truncation_fraction": 0.0,
+  "response_length_mean": 114.01953125,
+  "raw_advantage_token_zero_fraction": 0.3853097894352562,
+  "raw_advantage_token_std": 0.7939738598975496,
+  "group_zero_reward_variance_fraction": 0.3125
+ },
+ "selected": 2,
+ "test": [
+  40.16774071266111,
+  38.06638916586076,
+  42.269092259461445
+ ],
+ "validation": [
+  [
+   0,
+   52.55,
+   0.0
+  ],
+  [
+   1,
+   52.88,
+   0.086
+  ],
+  [
+   2,
+   53.89,
+   0.193
+  ]
+ ],
+ "primary_tokens": 29189,
+ "mc_tokens": 0,
+ "phase_seconds": {
+  "primary_generation_seconds": 47.461145126027986,
+  "mc_estimation_seconds": 0.0,
+  "ppo_estimation_seconds": 0.0,
+  "score_cache_seconds": 7.714525096002035,
+  "actor_refresh_seconds": 2.130295615643263e-05,
+  "actor_update_seconds": 52.953765502083115,
+  "critic_update_seconds": 0.0,
+  "checkpoint_seconds": 29.711148430942558,
+  "validation_seconds": 554.9106772210216,
+  "iteration_seconds": 693.386894523981,
+  "other_seconds": 0.6356118449475616,
+  "mc_generation_seconds": 0.0
+ },
+ "wandb": [],
+ "train_accuracy": [
+  [
+   1,
+   34.38
+  ],
+  [
+   2,
+   34.38
+  ]
+ ]
+}
+1319
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 04:45:45
+Job ID:        7398975
+User ID:       tsawada7
+Account:       math
+Job name:      vp36-describe-smoke
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:00:04,vmem=0,walltime=00:00:02,mem=52748K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-20-1
+---------------------------------------

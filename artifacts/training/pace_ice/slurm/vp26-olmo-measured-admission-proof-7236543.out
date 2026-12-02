@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 00:58:40
+Job ID:    7236543
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo-measured-admission-proof
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+35 GiB reservation and six-hour link verified; all scientific options and gates match.
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 00:58:41
+Job ID:        7236543
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo-measured-admission-proof
+Resources:     cpu=1,mem=2G,node=1
+Rsrc Used:     cput=00:00:01,vmem=0,walltime=00:00:01,mem=14908K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------

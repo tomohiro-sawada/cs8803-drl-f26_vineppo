@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:53:38
+Job ID:    7226845
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-wandb-production-proof
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"name": "handoff-rho-rloo-200-s42-03", "id": "031c6a4410204436ab23d5ddca785050", "state": "running", "url": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/031c6a4410204436ab23d5ddca785050", "algorithm": "rloo"}
+{"name": "handoff-smoke-ppo-06", "id": "b9d24e0eb84e4bf188a8925c06e3b23e", "state": "finished", "url": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/b9d24e0eb84e4bf188a8925c06e3b23e", "algorithm": "ppo"}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:53:42
+Job ID:        7226845
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-wandb-production-proof
+Resources:     cpu=1,mem=2G,node=1
+Rsrc Used:     cput=00:00:04,vmem=0,walltime=00:00:04,mem=116480K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-1
+---------------------------------------

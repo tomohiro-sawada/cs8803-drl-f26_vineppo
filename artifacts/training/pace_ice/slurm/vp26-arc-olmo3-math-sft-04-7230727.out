@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 17:11:58
+Job ID:    7230727
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-arc-olmo3-math-sft-04
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-olmo3-math-sft-04: 39 files, 22265848 bytes
+verified training/pace_ice/handoff-olmo3-math-sft-04: 39 files, 22265848 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 17:12:49
+Job ID:        7230727
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-arc-olmo3-math-sft-04
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:02:33,vmem=0,walltime=00:00:51,mem=257232K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,59 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16883.73it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17162.48it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 39/200 [00:00<00:00, 362.69it/s]Loading weights:  48%|████▊     | 97/200 [00:00<00:00, 484.68it/s]Loading weights:  78%|███████▊  | 157/200 [00:00<00:00, 517.72it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 531.06it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/experiments/training/run.py", line 1066, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/experiments/training/run.py", line 984, in main
+    trainer.archive_candidate(args.resume)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/experiments/training/run.py", line 557, in archive_candidate
+    archive_checkpoint(path)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/experiments/training/archive.py", line 28, in archive_checkpoint
+    hf("buckets", "cp", destination, str(downloaded), online=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/scripts/remote_sync/hf_bucket_sync.py", line 64, in hf
+    assert result.returncode == 0, f"hf {' '.join(args)} failed:\n{output[-2000:]}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: hf buckets cp hf://buckets/tsawada/cs8803-drl-f26_vineppo/checkpoint-history/training/pace_ice/handoff-smoke-ppo-02/attempt-0001/checkpoints/iteration-4.pt /home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/checkpoint-verify-bb6u1qdu/download failed:
+/.venv/lib/python3.13/site-packages/huggingface_hub/cli/_framework.py", line 365, in handler
+    return func(**call_kwargs)
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/huggingface_hub/cli/_cp.py", line 87, in cp
+    _run_cp(src, dst, token)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/huggingface_hub/cli/_cp.py", line 140, in _run_cp
+    _download_file_to_local(api, src, dst)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/huggingface_hub/cli/_cp.py", line 176, in _download_file_to_local
+    _download_single(api, uri, local_path)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/huggingface_hub/cli/_cp.py", line 186, in _download_single
+    api.download_bucket_files(uri.id, [(uri.path_in_repo, local_path)], raise_on_missing_files=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/huggingface_hub/hf_api.py", line 15195, in download_bucket_files
+    with session.new_file_download_group(
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        token_refresh_url=metadata.xet_file_data.refresh_route,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        progress_callback=progress.update_progress,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as group:
+    ^
+RuntimeError: Task error: File reconstruction error: IO Error: Disk quota exceeded (os error 122)
+
+srun: error: atl1-1-03-013-3-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-3-0: task 0: Killed

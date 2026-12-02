@@ -1,0 +1,42 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:34:12
+Job ID:    7293872
+User ID:   tsawada7
+Account:   math
+Job name:  vp33-evidence-scripts
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"run": "handoff-olmo3-gsm8k-vineppo-smoke-s42-30", "logged_iterations": 4, "primary_continuations": 512, "primary_tokens": 74971, "mc_continuations": 43011, "mc_tokens": 4689384, "vineppo/step_count": 5274.0, "primary_generation_seconds": 22.175851793959737, "mc_generation_seconds": 603.4179812902585, "mc_estimation_seconds": 606.2089248707052, "iteration_seconds": 1213.0842533300165, "mc_tokens_per_primary_token": 62.54930573154953, "mc_tokens_per_generation_second": 7771.369341650915}
+== cause
+{"samples": 512, "rejected": 7, "prompts": 64, "prompts_with_a_rejection": 4}
+{"accepted_steps_mean": 22.3, "accepted_with_nested_placeholders": 0}
+{"prompt": "math:train:3257", "sample": 5, "tokens": 531, "finish": "stop", "nested_placeholders": 1, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 0, "correct": true, "extracted": "[4,\\infty)", "siblings_rejected": 1, "siblings": 8, "sibling_steps": [9, 16, 25, 24, 20, 30, 28], "question": "The domain of the function $q(x) = x^4 + 4x^2 + 4$ is $[0,\\infty)$. What is the range?"}
+{"prompt": "math:train:3527", "sample": 5, "tokens": 689, "finish": "stop", "nested_placeholders": 1, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 0, "correct": false, "extracted": "1", "siblings_rejected": 1, "siblings": 8, "sibling_steps": [31, 31, 47, 31, 31, 44, 26], "question": "A function $f$ is defined by $f(z) = i\\overline{z}$, where $i^2 = -1$ and $\\overline{z}$ is the complex conjug"}
+{"prompt": "math:train:10647", "sample": 1, "tokens": 362, "finish": "stop", "nested_placeholders": 2, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 3, "correct": true, "extracted": "920.25", "siblings_rejected": 4, "siblings": 8, "sibling_steps": [24, 29, 21, 19], "question": "How many dollars in interest are earned in two years on a deposit of $\\$$10,000 invested at 4.5$\\%$ and compou"}
+{"prompt": "math:train:10647", "sample": 3, "tokens": 368, "finish": "stop", "nested_placeholders": 3, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 3, "correct": true, "extracted": "920.25", "siblings_rejected": 4, "siblings": 8, "sibling_steps": [24, 29, 21, 19], "question": "How many dollars in interest are earned in two years on a deposit of $\\$$10,000 invested at 4.5$\\%$ and compou"}
+{"prompt": "math:train:10647", "sample": 5, "tokens": 329, "finish": "stop", "nested_placeholders": 3, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 3, "correct": true, "extracted": "920.25", "siblings_rejected": 4, "siblings": 8, "sibling_steps": [24, 29, 21, 19], "question": "How many dollars in interest are earned in two years on a deposit of $\\$$10,000 invested at 4.5$\\%$ and compou"}
+{"prompt": "math:train:10647", "sample": 6, "tokens": 430, "finish": "stop", "nested_placeholders": 2, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 2, "correct": true, "extracted": "920.25", "siblings_rejected": 4, "siblings": 8, "sibling_steps": [24, 29, 21, 19], "question": "How many dollars in interest are earned in two years on a deposit of $\\$$10,000 invested at 4.5$\\%$ and compou"}
+{"prompt": "math:train:11490", "sample": 1, "tokens": 547, "finish": "stop", "nested_placeholders": 3, "upstream_recovery_restores_text": false, "reverse_order_recovery_restores_text": true, "leftover_placeholder_in_upstream_recovery": true, "currency_dollar_signs": 0, "correct": false, "extracted": "-9", "siblings_rejected": 1, "siblings": 8, "sibling_steps": [45, 39, 29, 47, 52, 39, 41], "question": "Let $x,$ $y,$ $z$ be nonnegative real numbers.  Let\n\\begin{align*}\nA &= \\sqrt{x + 2} + \\sqrt{y + 5} + \\sqrt{z "}
+== whatif
+{"accepted_before": 505, "unchanged_after": 505}
+{"prompt": "math:train:3257", "sample": 5, "after": 30, "longest_step_chars": 94, "first_steps": ["To find the range of the function \\( q(x) = x^4 + 4x^2 + 4 \\", " we start by making a substitution to simplify the expressio", " Let \\( y = x^2 \\). Since \\( x \\) is non-negative, \\( y \\) r"]}
+{"prompt": "math:train:3527", "sample": 5, "after": 47, "longest_step_chars": 100, "first_steps": ["Given the function \\( f(z) = i\\overline{z} \\),", " where \\( i^2 = -1 \\) and \\( \\overline{z} \\) is the complex ", " we need to find the number of values of \\( z \\) that satisf"]}
+{"prompt": "math:train:10647", "sample": 1, "after": 24, "longest_step_chars": 97, "first_steps": ["To calculate the interest earned on a deposit of $10,", "000 invested at 4.5% annual interest compounded annually ove", " we use the compound interest formula \\( A ="]}
+{"prompt": "math:train:10647", "sample": 3, "after": 22, "longest_step_chars": 97, "first_steps": ["We need to find the interest earned on a deposit of $10,000 ", " compounded annually, over two years, and express the answer", "\n\nTo do this, we need to calculate the future value \\( FV \\)"]}
+{"prompt": "math:train:10647", "sample": 5, "after": 25, "longest_step_chars": 133, "first_steps": ["To determine the interest earned on a $10,", "000 deposit at 4.5% interest compounded annually over two ye", "\n\n\\[\nA = P \\left(1 + \\frac{r}{n}\\right)^{nt}\n\\]\n\nwhere:\n- \\("]}
+{"prompt": "math:train:10647", "sample": 6, "after": 25, "longest_step_chars": 96, "first_steps": ["Given the problem: How many dollars in interest are earned i", "000 invested at 4.5% and compounded annually? Express your a", "\n\nTo solve this, we use the compound interest formula:"]}
+{"prompt": "math:train:11490", "sample": 1, "after": 29, "longest_step_chars": 103, "first_steps": ["To find the minimum value of \\( A^2 - B^2 \\), we start by ex", "\n\n\\[\nA^2 - B^2 = (A - B)(A + B)", "\n\\]"]}
+== failures
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:34:42
+Job ID:        7293872
+User ID:       tsawada7
+Account:       math
+Job name:      vp33-evidence-scripts
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:01:00,vmem=0,walltime=00:00:30,mem=1053100K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-20-1
+---------------------------------------

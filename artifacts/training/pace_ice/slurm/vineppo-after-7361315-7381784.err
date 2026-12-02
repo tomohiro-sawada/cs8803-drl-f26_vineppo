@@ -1,0 +1,129 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   5%|▍         | 17/355 [00:00<00:02, 158.08it/s]Loading weights:   9%|▉         | 33/355 [00:00<00:02, 124.73it/s]Loading weights:  16%|█▌        | 56/355 [00:00<00:01, 159.67it/s]Loading weights:  21%|██        | 73/355 [00:00<00:02, 119.84it/s]Loading weights:  25%|██▍       | 87/355 [00:00<00:02, 111.79it/s]Loading weights:  28%|██▊       | 99/355 [00:00<00:02, 109.93it/s]Loading weights:  31%|███▏      | 111/355 [00:00<00:02, 102.96it/s]Loading weights:  34%|███▍      | 122/355 [00:01<00:02, 90.01it/s] Loading weights:  37%|███▋      | 132/355 [00:01<00:02, 91.85it/s]Loading weights:  40%|████      | 142/355 [00:01<00:02, 78.96it/s]Loading weights:  43%|████▎     | 151/355 [00:01<00:02, 75.67it/s]Loading weights:  45%|████▍     | 159/355 [00:01<00:02, 68.46it/s]Loading weights:  51%|█████     | 181/355 [00:01<00:01, 96.56it/s]Loading weights:  54%|█████▍    | 192/355 [00:01<00:01, 97.51it/s]Loading weights:  58%|█████▊    | 205/355 [00:02<00:01, 97.31it/s]Loading weights:  61%|██████    | 215/355 [00:02<00:01, 97.93it/s]Loading weights:  65%|██████▍   | 229/355 [00:02<00:01, 106.09it/s]Loading weights:  68%|██████▊   | 240/355 [00:02<00:01, 85.20it/s] Loading weights:  70%|███████   | 250/355 [00:02<00:01, 76.64it/s]Loading weights:  75%|███████▌  | 267/355 [00:02<00:00, 89.03it/s]Loading weights:  78%|███████▊  | 277/355 [00:02<00:00, 90.52it/s]Loading weights:  82%|████████▏ | 292/355 [00:03<00:00, 99.80it/s]Loading weights:  85%|████████▌ | 303/355 [00:03<00:00, 86.50it/s]Loading weights:  89%|████████▉ | 317/355 [00:03<00:00, 98.68it/s]Loading weights: 100%|██████████| 355/355 [00:03<00:00, 106.88it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 13802.55it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 2779e88aeddb4a8ca8646cbf5a89bf0d
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-vineppo-50-s42-30/attempt-0002/wandb/run-20261128_005312-2779e88aeddb4a8ca8646cbf5a89bf0d
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-math-vineppo-50-s42-30
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/2779e88aeddb4a8ca8646cbf5a89bf0d
+wandb: updating run metadata
+wandb: uploading wandb-summary.json
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ▆█▅▅▁▁▂▂▅▁▁
+wandb:         actor_update_seconds ▇▅▄▅▁▄▄█▅▅▅
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▃▅▁▂▂▅▅▂█▂▄
+wandb:     budget/iteration_seconds ▁▁▂▂▃▃▄▄▅▇█
+wandb:      budget/mc_continuations ▁▂▂▃▄▄▅▆▆▇█
+wandb:         budget/mc_expansions ▁▂▂▃▄▄▅▆▆▇█
+wandb:             budget/mc_tokens ▁▂▂▃▄▄▅▆▆▇█
+wandb: budget/primary_continuations ▁▂▂▃▄▅▅▆▇▇█
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 1.29854
+wandb:         actor_update_seconds 49.20621
+wandb:          allocated_bytes_end 29674196992
+wandb:                    approx_kl 0.00014
+wandb:     budget/iteration_seconds 46857.62824
+wandb:      budget/mc_continuations 323874
+wandb:         budget/mc_expansions 35986
+wandb:             budget/mc_tokens 87584098
+wandb: budget/primary_continuations 1408
+wandb:                          +56 ...
+wandb: 
+wandb: 🚀 View run handoff-olmo3-math-vineppo-50-s42-30 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/2779e88aeddb4a8ca8646cbf5a89bf0d
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-vineppo-50-s42-30/attempt-0002/wandb/run-20261128_005312-2779e88aeddb4a8ca8646cbf5a89bf0d/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/experiments/training/run.py", line 1152, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/experiments/training/run.py", line 1063, in main
+    trainer.train(
+    ~~~~~~~~~~~~~^
+        **inputs,
+        ^^^^^^^^^
+        record_metrics=trainer.record_metrics,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_at_boundary=trainer.stop_at_boundary,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/runtime/train.py", line 611, in train
+    estimates = self.estimate_vineppo_batch(
+        [
+    ...<10 lines>...
+        record_prefix_samples=record_prefix_samples,
+    )
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/experiments/training/run.py", line 361, in wrapped
+    return method(self, *args, **kwargs)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/experiments/training/run.py", line 484, in estimate_vineppo_batch
+    return super().estimate_vineppo_batch(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/runtime/train.py", line 274, in estimate_vineppo_batch
+    return estimate_vineppo_batch(
+        items,
+    ...<5 lines>...
+        record_prefix_samples=record_prefix_samples,
+    )
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/algorithms/vineppo.py", line 179, in estimate_vineppo_batch
+    rewards = score_responses(responses)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/runtime/train.py", line 465, in _score_responses
+    verified = verify_math_responses(
+        list(stopped.values()),
+    ...<3 lines>...
+        workers=self.math_grader_workers,
+    )
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/core/verifier.py", line 140, in verify_math_responses
+    correct = dict(zip(indices, executor.map(grade, indices), strict=True))
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/core/verifier.py", line 131, in grade
+    return _math_correct(predictions, references)
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/core/verifier.py", line 50, in _math_correct
+    result = subprocess.run(
+        [sys.executable, "-I", str(worker)],
+    ...<5 lines>...
+        env={},
+    )
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 2129, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/bin/python', '-I', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/core/_verifier_worker.py']' timed out after 60 seconds
+MATH sample 3, predictions=('1.\\quad-\\frac{b}{a}=k,\\quad2.\\quad\\frac{c}{a}=k,\\quad3.\\quada+b+c=k', 'A'), references=('(A)',)
+Verification example math:train:935; stopped samples [(0, "Let's break down the given information step by step.\n\nGiven \\( f(x) = ax^2 + bx + c \\). The **sum of the zeros** of \\( f(x) \\) is \\(-\\frac{b}{a} \\), and the **product of the zeros** is \\(\\frac{c}{a} \\). The **sum of the coefficients** of \\( f(x) \\) is \\( a + b + c \\).\n\n**The problem states:**\n\n> The sum of the zeros, the product of the zeros, and the sum of the coefficients of the function \\( f(x) = ax^{2} + bx + c \\) are equal.\n>\n> Their common value must also be which of the 
+MC episode 47:math:train:935:6, response prefix length 71
+srun: error: atl1-1-03-017-30-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-017-30-0: task 0: Killed
