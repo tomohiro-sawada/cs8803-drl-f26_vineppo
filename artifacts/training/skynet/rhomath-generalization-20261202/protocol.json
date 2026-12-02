@@ -1,0 +1,17 @@
+{
+  "temperature": 0.35,
+  "top_p": 0.9,
+  "top_k": 0,
+  "max_new_tokens": 1024,
+  "context_size": 2047,
+  "num_samples": 1,
+  "prompt": "[MATH_TASK] Problem:\n{question}\n\nSolution:",
+  "stop": "\n\n\nProblem:",
+  "stop_policy": "server-side stop string",
+  "seed_policy": "sha256(seed, question counter across rounds) per request",
+  "accuracy_policy": "mean Pass@1; no truncation penalty",
+  "backend": "vllm",
+  "rounds": 16,
+  "seed": 42,
+  "batch_size": 256
+}
