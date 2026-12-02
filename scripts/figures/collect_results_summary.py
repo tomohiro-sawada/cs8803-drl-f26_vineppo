@@ -20,14 +20,15 @@ arms of one budget and against SFT, in points over the test questions;
 protocol on the validation split and on 373 random training questions.
 """
 
+import argparse
 import json
 import runpy
-import sys
 from itertools import pairwise
 from pathlib import Path
 
 from scripts.diagnostics.regrade_evaluation import lenient, load, question_means
 from scripts.diagnostics.value_estimate_analysis import summarize
+from scripts.figures.replay_ids import REPLAY_LABELS
 
 ANALYSIS = "experiments/training/pace_ice/handoff_20261120/vp-training-analysis.py"
 analysis = runpy.run_path(str(Path(__file__).resolve().parents[2] / ANALYSIS))
@@ -86,15 +87,6 @@ RUNS = {
         "VinePPO 50": ["handoff-olmo3-gsm8k-vineppo-50-s42-30"],
     },
 }
-REPLAYS = {
-    "Full critic, seed 43": "full-s43-i200",
-    "Rank 16, seed 43": "rank16-s43-i200",
-    "Rank 16, seed 42": "rank16-s42-i200",
-    "Rank 64, seed 42": "rank64-s42-i200",
-    "Rank 256, seed 42": "rank256-s42-i200",
-    "Full critic, seed 42, 650 x 512": "full-s42-i650",
-    "Rank 16, seed 42, 650 x 512": "rank16-s42-i650",
-}
 SFT_CHECK = {"RhoMath": "rho", "OLMo 3": "olmo3"}
 
 
@@ -112,17 +104,23 @@ def logged(runs_dir, lineage):
     return rows
 
 
-def test_records(root):
-    marker = root / "test-complete.json"
-    pointer = json.loads(
-        (marker if marker.is_file() else root / "COMPLETE").read_text()
-    )
-    return load(Path(pointer["result"]).parent)
-
-
-def describe(runs_dir, task, name):
-    run, scores = extract(runs_dir / name)
-    rows = logged(runs_dir, run["lineage"])
+def describe(root, task, name, *, explicit=False):
+    run, scores = extract(root)
+    assert run["task"] == task.rsplit("-", 1)[1], root
+    rows = logged(root.parent, run["lineage"])
+    seed = run["seed"]
+    if explicit:
+        protocol = run["test_protocol"]
+        expected_model = "rhomath" if task.startswith("rhomath-") else "olmo3-sft"
+        assert (
+            protocol["rounds"] == 16
+            and protocol.get("model_protocol", "rhomath") == expected_model
+        ), root
+        assert run["test_dataset"]["rows"] == len(scores), root
+        seed = run["training_seed"]
+        if seed is None:
+            assert not rows, f"Missing training seed: {root}"
+            seed = protocol["seed"]
     assert len(rows) == run["logged_iterations"], name
 
     def hours(iteration):
@@ -138,7 +136,9 @@ def describe(runs_dir, task, name):
     points = [i for i, _ in run["validation"]]
     record = {
         "run": name,
-        "seed": run["seed"],
+        "seed": seed,
+        "test_protocol": run["test_protocol"],
+        "test_dataset": run["test_dataset"],
         "iterations": run["logged_iterations"],
         "health": run["training_health_mean"],
         "health_tail": run["training_health_tail_mean"],
@@ -155,13 +155,13 @@ def describe(runs_dir, task, name):
         ],
     }
     if task == "olmo-gsm8k":
-        grades = question_means(test_records(runs_dir / name), lenient)
+        grades = question_means(load(run["test_records_directory"]), lenient)
         assert grades.keys() == scores.keys(), name
         record["test_lenient"] = [100 * x for x in ci(list(grades.values()))]
     return record, scores
 
 
-def paired(arms, scores):
+def paired(arms, scores, *, explicit=False):
     """Same-seed differences in points: arms of one budget, and each arm against SFT."""
     result = {}
     for first in arms:
@@ -176,6 +176,12 @@ def paired(arms, scores):
             for a in arms[first]:
                 for b in arms[second]:
                     if "SFT" in second or a["seed"] == b["seed"]:
+                        if explicit:
+                            assert all(
+                                a[k] == b[k] for k in ("test_protocol", "test_dataset")
+                            ), (
+                                f"Inconsistent held-out evaluation: {a['run']} and {b['run']}"
+                            )
                         left, right = scores[a["run"]], scores[b["run"]]
                         assert left.keys() == right.keys(), (a["run"], b["run"])
                         by_seed[a["seed"]] = [
@@ -186,50 +192,80 @@ def paired(arms, scores):
     return result
 
 
-def sft_check(runs_dir, model):
+def sft_check(root):
     """Validation-protocol Pass@1 of the unadapted model, intervals by question."""
-    result = {}
-    for which in ("validation", "train373"):
-        root = runs_dir / f"sft-validation-protocol-{model}-gsm8k-{which}-30"
-        records = load(root / "validation")
-        strict = question_means(records, lambda record: record["correct"])
-        result[which] = {"strict": [100 * x for x in ci(list(strict.values()))]}
-        loose = question_means(records, lenient)
-        result[which]["lenient"] = [100 * x for x in ci(list(loose.values()))]
-        result[which]["rounds"] = len(records) // len(strict)
-    return result
+    records = load(root / "validation")
+    strict = question_means(records, lambda record: record["correct"])
+    loose = question_means(records, lenient)
+    return {
+        "strict": [100 * x for x in ci(list(strict.values()))],
+        "lenient": [100 * x for x in ci(list(loose.values()))],
+        "rounds": len(records) // len(strict),
+    }
 
 
-def main(runs_dir, out):
-    runs_dir = Path(runs_dir)
+def main(runs_dir, out, run=None):
+    runs_dir = Path(runs_dir).resolve(strict=True)
+    entries = (
+        run
+        if run is not None
+        else [
+            (task, arm, runs_dir / name)
+            for task, arms in RUNS.items()
+            for arm, names in arms.items()
+            for name in names
+        ]
+    )
     data, scores = {}, {}
-    for task, arms in RUNS.items():
-        data[task] = {}
-        for arm, names in arms.items():
-            described = [describe(runs_dir, task, name) for name in names]
-            data[task][arm] = [record for record, _ in described]
-            scores |= {record["run"]: values for record, values in described}
-    data["paired"] = {task: paired(data[task], scores) for task in RUNS}
-    data["value_replay"] = {
-        label: summarize(
-            [
-                json.loads(line)
-                for line in (
-                    runs_dir / f"value-replay-rho-ppo-{name}-30/value-replay.jsonl"
-                ).open()
-            ]
-        )
-        for label, name in REPLAYS.items()
+    for task, arm, path in entries:
+        assert task in RUNS and arm.strip(), (task, arm)
+        root = Path(path).resolve(strict=True)
+        assert root.is_dir(), root
+        name = str(root) if run is not None else root.name
+        assert name not in scores, f"Repeated run: {root}"
+        record, scores[name] = describe(root, task, name, explicit=run is not None)
+        records = data.setdefault(task, {}).setdefault(arm, [])
+        assert all(r["seed"] != record["seed"] for r in records), (task, arm, root)
+        if run is not None and records:
+            assert all(
+                record[k] == records[0][k] for k in ("test_protocol", "test_dataset")
+            ), f"Inconsistent held-out evaluation within {task} / {arm}: {root}"
+        records.append(record)
+        print(task, arm, record["seed"], record["selected"], f"{record['test'][0]:.4f}")
+
+    data["paired"] = {
+        task: paired(arms, scores, explicit=run is not None)
+        for task, arms in data.items()
     }
-    data["sft_validation_protocol"] = {
-        label: sft_check(runs_dir, model) for label, model in SFT_CHECK.items()
-    }
+    pending = {}
+    data["value_replay"] = replays = {}
+    for name in REPLAY_LABELS:
+        path = runs_dir / f"value-replay-rho-ppo-{name}-30/value-replay.jsonl"
+        if path.exists():
+            with path.open() as stream:
+                replays[name] = summarize([json.loads(line) for line in stream])
+        else:
+            pending[name] = str(path)
+
+    data["sft_validation_protocol"] = sft = {}
+    for label, model in SFT_CHECK.items():
+        for split in ("validation", "train373"):
+            root = runs_dir / f"sft-validation-protocol-{model}-gsm8k-{split}-30"
+            if (root / "validation").exists():
+                sft.setdefault(label, {})[split] = sft_check(root)
+            else:
+                pending[f"sft-{model}-{split}"] = str(root / "validation")
+    data["pending_diagnostics"] = pending
     Path(out).write_text(json.dumps(data, separators=(",", ":")) + "\n")
-    for task in RUNS:
-        for arm, runs in data[task].items():
-            for run in runs:
-                print(task, arm, run["seed"], run["selected"], f"{run['test'][0]:.4f}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "runs_dir", help="Historical runs and optional diagnostic directories"
+    )
+    parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--run", nargs=3, action="append", metavar=("TASK", "ARM", "PATH")
+    )
+    main(**vars(parser.parse_args()))

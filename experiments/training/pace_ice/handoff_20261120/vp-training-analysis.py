@@ -62,8 +62,13 @@ def extract(root):
             validation.insert(0, (0, manifest["baseline"]["accuracy"]))
     by_question = defaultdict(list)
     for round_dir in sorted(result.parent.glob("round-*")):
+        seen = set()
         for row in lines(round_dir / "records.jsonl"):
-            by_question[row["example_id"]].append(int(row["correct"]))
+            example = row["example_id"]
+            assert example not in seen and row["correct"] in (True, False), round_dir
+            seen.add(example)
+            by_question[example].append(int(row["correct"]))
+    assert len(list(result.parent.glob("round-*/records.jsonl"))) == 16, result
     assert len(by_question) == test["num_examples"] and all(len(q) == 16 for q in by_question.values())
     scores = {k: mean(v) for k, v in by_question.items()}
     assert abs(mean(scores.values()) - test["accuracy"]) < 1e-12
@@ -117,6 +122,9 @@ def extract(root):
         slurm.add(read(root / "status.json")["job"])
     rec = {
         "task": test["task"], "test_pass_at_1": ci(scores.values()),
+        "test_protocol": test.get("protocol"), "test_dataset": test.get("dataset"),
+        "test_records_directory": str(result.parent),
+        "training_seed": targets.get("cli", {}).get("seed"),
         "selection_iteration": selected["iteration"] if "selection" in pointer else None,
         "lineage": [r.name for r in lineage],
         "slurm": sorted(slurm), "resume_iterations": resume_points,

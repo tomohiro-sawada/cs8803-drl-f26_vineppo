@@ -126,7 +126,18 @@ per job. Each step has its own documentation; this is the order.
 4. **Figures and tables.** `scripts/figures/collect_results_summary.py` reads
    the run directories into one JSON file and
    `scripts/figures/plot_results_summary.py` draws the figures from it and
-   `scripts/figures/print_results_tables.py` prints the report tables. See
+   `scripts/figures/print_results_tables.py` prints the report tables.
+   To collect the completed run from step 3, run this from the repository root.
+
+   ```sh
+   uv run python -m scripts.figures.collect_results_summary \
+     /abs/path/to results.json --run rhomath-gsm8k "VinePPO 200" /abs/path/to/run-root
+   ```
+
+   The first directory is where optional diagnostics are looked up. Repeat
+   `--run TASK ARM PATH` to add runs. Missing diagnostics appear under
+   `pending_diagnostics` in the JSON. Omit `--run` and pass the historical
+   `training/pace_ice` directory to collect the original report grid. See
    [`scripts/README.md`](scripts/README.md).
 5. **Critic accuracy.** `scripts/diagnostics/value_estimate_replay.py` compares
    a PPO critic with 256-rollout Monte Carlo values, and

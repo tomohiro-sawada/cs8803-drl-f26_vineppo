@@ -12,10 +12,13 @@ export TMPDIR=/tmp
 python=${PYTHON:?Set the absolute learner Python}
 run=$1
 receipt=$2
-verified=$receipt.verified.log
+[[ -f $run/COMPLETE ]]
+verified=$receipt.verified.json
+exec 9>"$receipt.lock"
+flock -x 9
 if [[ ! -e $verified ]]; then
-    "$python" -u scripts/remote_sync/hf_bucket_sync.py push "$run"
-    "$python" -u scripts/remote_sync/hf_bucket_sync.py verify "$run" | tee "$verified.pending"
-    mv "$verified.pending" "$verified"
+    [[ ! -e $receipt && ! -e $receipt.intent.json ]]
+    "$python" -um scripts.remote_sync.hf_bucket_sync push "$run"
+    "$python" -um scripts.remote_sync.hf_bucket_sync verify --manifest "$verified" "$run"
 fi
 "$python" -m scripts.remote_sync.prune_verified "$run" "$verified" "$receipt"

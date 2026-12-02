@@ -204,8 +204,8 @@ def supervise(root, options, env):
             atomic_record(status_path, status | {"state": "failed", "exit_code": rc})
             return rc
     complete = status | {"state": "complete", "iteration": iteration}
-    atomic_record(root / "COMPLETE", complete)
     atomic_record(status_path, complete)
+    atomic_record(root / "COMPLETE", complete)
     subprocess.run(["scancel", child], check=True)
     return 0
 

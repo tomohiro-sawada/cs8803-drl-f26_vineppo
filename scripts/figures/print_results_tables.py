@@ -13,6 +13,11 @@ import sys
 from pathlib import Path
 from statistics import mean, stdev
 
+if __package__:
+    from .replay_ids import REPLAY_LABELS, by_id
+else:
+    from replay_ids import REPLAY_LABELS, by_id
+
 T_975_DF2 = 4.302652729911275
 
 
@@ -85,7 +90,7 @@ def cost_table(title, arms):
                 [
                     arm,
                     str(run["seed"]),
-                    str(run["iterations"]),
+                    str(run.get("iterations", "")),
                     f"{total / 3600:.2f}",
                     f"{run['primary_tokens'] / 1e6:.2f}M",
                     f"{run['mc_tokens'] / 1e6:.1f}M" if run["mc_tokens"] else "",
@@ -104,15 +109,19 @@ def cost_table(title, arms):
 
 
 def critic_table(rho):
-    print("### PPO critics, RhoMath GSM8K, 200 x 128\n")
+    print("### PPO critics, RhoMath GSM8K\n")
     rows = []
-    for arm in ("PPO 200", "PPO rank-16 200", "PPO rank-64 200", "PPO rank-256 200"):
-        for run in rho[arm]:
+    arms = ["PPO 200", "PPO rank-16 200", "PPO rank-64 200", "PPO rank-256 200"]
+    for arm in [*arms, "PPO 650", "PPO rank-16 650"]:
+        for run in rho.get(arm, ()):
+            if "health" not in run:
+                continue
             n, phases = run["iterations"], run["phase_seconds"]
             validation = {i: accuracy for i, accuracy, _ in run["validation"]}
             rows.append(
                 [
-                    "Full FP32" if arm == "PPO 200" else "LoRA " + arm.split()[1][5:],
+                    "LoRA " + arm.split()[1][5:] if "rank" in arm else "Full FP32",
+                    arm.split()[-1],
                     str(run["seed"]),
                     str(run["selected"]),
                     f"{validation[run['selected']]:.2f}%",
@@ -132,6 +141,7 @@ def critic_table(rho):
             )
     header = [
         "Critic",
+        "Iterations",
         "Seed",
         "Selected",
         "Validation",
@@ -139,11 +149,12 @@ def critic_table(rho):
         "Value loss, mean / last 25",
     ]
     header += ["Residual spread, mean / last 25", "s per update", "Critic s", "Actor s"]
-    table(header, rows)
+    if rows:
+        table(header, rows)
 
 
-def replay_tables(replay):
-    print("### Value estimates against 256 rollouts per state\n")
+def replay_tables(title, replay):
+    print(f"### Value estimates against 256 rollouts per state, {title}\n")
     estimators = ("critic", "mc_1", "mc_3", "mc_9")
     names = {
         "critic": "Critic",
@@ -210,37 +221,48 @@ def olmo_table(title, arms, paired, lenient):
     header = ["Arm", "Selected", "Test, strict", "Gain over SFT, strict"]
     header += ["Test, lenient"] if lenient else []
     rows = []
-    for arm, (run,) in arms.items():
-        row = [arm, "" if run["selected"] is None else str(run["selected"])]
-        row += [score(run["test"])]
-        row += [gap(paired[f"{arm} minus SFT"]["42"]) if arm != "SFT" else ""]
-        row += [score(run["test_lenient"])] if lenient else []
-        rows.append(row)
+    for arm, runs in arms.items():
+        for run in runs:
+            selected = run["selected"]
+            row = [
+                arm if len(runs) == 1 else f"{arm} (seed {run['seed']})",
+                "" if selected is None else str(selected),
+                score(run["test"]),
+            ]
+            delta = paired.get(f"{arm} minus SFT", {}).get(str(run["seed"]))
+            row.append(gap(delta) if delta else "")
+            row += [score(run["test_lenient"])] if lenient else []
+            rows.append(row)
     table(header, rows)
     for name, by_seed in paired.items():
         if "SFT" not in name:
-            print(f"- {name}: {gap(by_seed['42'])}")
+            print(
+                f"- {name}: "
+                + ", ".join(f"{seed}: {gap(delta)}" for seed, delta in by_seed.items())
+            )
     print()
 
 
 def sft_table(data):
     print("### SFT models under the validation protocol, GSM8K\n")
     tests = {
-        "RhoMath": data["rhomath-gsm8k"]["SFT"],
-        "OLMo 3": data["olmo-gsm8k"]["SFT"],
+        "RhoMath": data.get("rhomath-gsm8k", {}).get("SFT", ()),
+        "OLMo 3": data.get("olmo-gsm8k", {}).get("SFT", ()),
     }
     rows = []
     for model, result in data["sft_validation_protocol"].items():
-        (test,) = tests[model]
+        test = next(iter(tests[model]), {})
         for reading in ("strict", "lenient"):
             rows.append(
                 [
                     model,
                     reading,
-                    score(result["validation"][reading]),
-                    score(result["train373"][reading]),
+                    score(result["validation"][reading])
+                    if "validation" in result
+                    else "",
+                    score(result["train373"][reading]) if "train373" in result else "",
                     score(test["test" if reading == "strict" else "test_lenient"])
-                    if reading == "strict" or "test_lenient" in test
+                    if ("test" if reading == "strict" else "test_lenient") in test
                     else "",
                 ]
             )
@@ -250,42 +272,79 @@ def sft_table(data):
 
 def main(path):
     data = json.loads(Path(path).read_text())
-    rho, paired = data["rhomath-gsm8k"], data["paired"]
-    short = ["SFT", "RestEM matched", "RLOO 200", "GRPO 200", "PPO 200"]
-    short += ["PPO rank-16 200", "VinePPO 200"]
-    seeds_table(
-        "RhoMath GSM8K, 200 x 128",
-        {arm: rho[arm] for arm in short},
+    rho = data.get("rhomath-gsm8k", {})
+    paired = data.get("paired", {})
+    rho_pairs = paired.get("rhomath-gsm8k", {})
+    short_order = [
+        "SFT",
+        "RestEM matched",
+        "RLOO 200",
+        "GRPO 200",
+        "GRPO full 200",
+        "PPO 200",
+        "PPO rank-16 200",
         "VinePPO 200",
-        paired["rhomath-gsm8k"],
+    ]
+    short = {arm: rho[arm] for arm in short_order if arm in rho}
+    short.update(
+        {
+            arm: runs
+            for arm, runs in rho.items()
+            if arm not in short and not arm.endswith("650")
+        }
     )
-    seeds_table(
-        "RhoMath GSM8K, 650 x 512",
-        {arm: rho[arm] for arm in rho if arm.endswith("650")},
-        "VinePPO 650",
-        paired["rhomath-gsm8k"],
-    )
-    for name in ("PPO rank-16 200 minus PPO 200", "PPO 650 minus GRPO 650"):
-        gaps = paired["rhomath-gsm8k"][name]
-        line = "; ".join(f"{s}: {gap(g)}" for s, g in sorted(gaps.items()))
-        if len(gaps) == 3:
-            line += "; mean, t interval: " + over_seeds([g[0] for g in gaps.values()])
-        print(f"- {name}: {line}")
+    long = {arm: runs for arm, runs in rho.items() if arm.endswith("650")}
+    for budget, arms, reference in (
+        ("200 x 128", short, "VinePPO 200"),
+        ("650 x 512", long, "VinePPO 650"),
+    ):
+        if arms:
+            seeds_table(f"RhoMath GSM8K, {budget}", arms, reference, rho_pairs)
+    for name in (
+        "PPO rank-16 200 minus PPO 200",
+        "GRPO full 200 minus GRPO 200",
+        "PPO 650 minus GRPO 650",
+        "PPO rank-16 650 minus PPO 650",
+    ):
+        if name in rho_pairs:
+            gaps = rho_pairs[name]
+            line = ", ".join(f"{s}: {gap(g)}" for s, g in sorted(gaps.items()))
+            if len(gaps) == 3:
+                line += ", mean, t interval: " + over_seeds(
+                    [g[0] for g in gaps.values()]
+                )
+            print(f"- {name}: {line}")
     print()
-    long = {arm: rho[arm] for arm in rho if arm.endswith("650")}
-    cost_table("RhoMath GSM8K, 650 x 512: time and tokens", long)
-    cost_table(
-        "RhoMath GSM8K, 200 x 128: time and tokens",
-        {arm: rho[arm] for arm in short[2:]},
-    )
-    for task, name in (("olmo-gsm8k", "GSM8K"), ("olmo-math", "MATH")):
-        trained = {arm: runs for arm, runs in data[task].items() if arm != "SFT"}
-        cost_table(f"OLMo 3 on {name}: time and tokens", trained)
-    critic_table(rho)
-    replay_tables(data["value_replay"])
-    olmo_table("OLMo 3 on GSM8K", data["olmo-gsm8k"], paired["olmo-gsm8k"], True)
-    olmo_table("OLMo 3 on MATH", data["olmo-math"], paired["olmo-math"], False)
-    sft_table(data)
+    for title, arms in (
+        ("RhoMath GSM8K, 650 x 512", long),
+        ("RhoMath GSM8K, 200 x 128", short),
+        ("OLMo 3 on GSM8K", data.get("olmo-gsm8k", {})),
+        ("OLMo 3 on MATH", data.get("olmo-math", {})),
+    ):
+        trained = {
+            arm: runs
+            for arm, runs in arms.items()
+            if all(r["phase_seconds"] for r in runs)
+        }
+        if trained:
+            cost_table(f"{title}: time and tokens", trained)
+    if any("health" in run for runs in rho.values() for run in runs):
+        critic_table(rho)
+    replay = by_id(data)
+    for iteration, budget in (("i200", "200 x 128"), ("i650", "650 x 512")):
+        chosen = {
+            REPLAY_LABELS[k]: v for k, v in replay.items() if k.endswith(iteration)
+        }
+        if chosen:
+            replay_tables(budget, chosen)
+    for task, label, lenient in (
+        ("olmo-gsm8k", "GSM8K", True),
+        ("olmo-math", "MATH", False),
+    ):
+        if task in data:
+            olmo_table(f"OLMo 3 on {label}", data[task], paired.get(task, {}), lenient)
+    if data.get("sft_validation_protocol"):
+        sft_table(data)
 
 
 if __name__ == "__main__":

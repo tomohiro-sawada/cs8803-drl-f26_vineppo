@@ -12,9 +12,12 @@
 # Single allocation for compact LoRA runs whose checkpoints exceed scratch quota.
 # Usage: sbatch --constraint=... train_node_local_lora.slurm SCRATCH_RUN [runner options]
 # Publish the validated evaluation records separately from the weight archive.
+# Set ARCHIVE_STAGE_ROOT to shared storage with room for the entire retained run.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the pinned worktree}"
 : "${PYTHON:?Set PYTHON to the cluster training environment}"
+: "${ARCHIVE_STAGE_ROOT:?Set a shared archive staging directory}"
+[[ $ARCHIVE_STAGE_ROOT == /* && -d $ARCHIVE_STAGE_ROOT ]]
 result=$1
 shift
 [[ $result == /*/training/pace_ice/* && ! -e $result ]]
@@ -28,29 +31,4 @@ bash experiments/training/launch.sh pace_ice train "$@" --output "$run/attempt-0
 bash experiments/training/launch.sh pace_ice evaluate "$@" --output "$run" \
     --resume-selection "$run/attempt-0000/selection-frozen.json"
 
-stage=$(mktemp -d "${result%/*}/.${result##*/}-XXXXXX")
-rsync -a --exclude='*.pt' "$run/" "$stage/"
-"$PYTHON" - "$run" "$stage" "$result" <<'PY'
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-source, stage, target = map(Path, sys.argv[1:])
-record = stage / "test-complete.json"
-pointer = json.loads(record.read_text())
-assert pointer["protocol"]["rounds"] == 16
-for key in ("selection", "result"):
-    relative = Path(pointer[key]).relative_to(source)
-    assert hashlib.sha256((stage / relative).read_bytes()).hexdigest() == pointer[f"{key}_sha256"]
-    pointer[key] = str(target / relative)
-record.write_text(json.dumps(pointer, indent=2) + "\n")
-(stage / "COMPLETE").touch(exist_ok=False)
-PY
-mv -T "$stage" "$result"
-
-export HF_HUB_OFFLINE=0
-for action in push verify; do
-    "$PYTHON" scripts/remote_sync/hf_bucket_sync.py "$action" --root "$local" "$run"
-done
-touch "$result/ARCHIVE_VERIFIED"
+"$PYTHON" -m scripts.remote_sync.node_local_archive "$result" "$ARCHIVE_STAGE_ROOT" --source "$run"

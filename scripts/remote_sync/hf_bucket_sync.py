@@ -35,6 +35,11 @@ from tempfile import TemporaryDirectory
 from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[2]
+if __package__ is None:
+    sys.path.insert(0, str(ROOT))
+
+from experiments.training.resume import atomic_record
+
 BUCKET = "tsawada/cs8803-drl-f26_vineppo"
 RUNS = Path("/home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo")
 EXCLUDE = ("wandb/**", "*/wandb/**")
@@ -93,7 +98,9 @@ def local_files(run: Path, *, linked_frozen_base: Path | None = None) -> dict[st
         relative = path.relative_to(run)
         if path.is_file() and "wandb" not in relative.parts[:-1]:
             if linked_frozen_base is not None and path.name == FROZEN_BLOB:
-                assert path.samefile(linked_frozen_base), f"Unlinked frozen base: {path}"
+                assert path.samefile(linked_frozen_base), (
+                    f"Unlinked frozen base: {path}"
+                )
                 found_frozen = True
                 continue
             files[relative.as_posix()] = path.stat().st_size
@@ -140,22 +147,35 @@ def push(args, *, linked_frozen_base: Path | None = None) -> None:
 
 
 def verify(args, *, linked_frozen_base: Path | None = None) -> None:
+    runs = targets(args)
+    manifest = getattr(args, "manifest", None)
+    if manifest is not None:
+        ((run, _),) = runs
+        manifest = manifest.resolve()
+        assert run not in manifest.parents and not manifest.exists(), manifest
     with TemporaryDirectory(dir=node_local_tmpdir(), prefix="bucket-verify-") as tmp:
         copy = Path(tmp) / "download"
-        for run, prefix in targets(args):
+        for run, prefix in runs:
             expected = local_files(run, linked_frozen_base=linked_frozen_base)
             assert remote_files(prefix) == expected, f"Bucket listing differs: {prefix}"
-            for relative in expected:
+            verified = {}
+            for relative, size in expected.items():
                 hf(
                     "buckets",
                     "cp",
                     f"hf://buckets/{BUCKET}/{prefix}/{relative}",
                     str(copy),
                 )
-                assert file_sha256(copy) == file_sha256(run / relative), (
-                    f"Content mismatch: {prefix}/{relative}"
-                )
+                digest = file_sha256(copy)
+                assert copy.stat().st_size == size and digest == file_sha256(
+                    run / relative
+                ), f"Content mismatch: {prefix}/{relative}"
+                verified[relative] = {"bytes": size, "sha256": digest}
                 copy.unlink()
+            if manifest is not None:
+                atomic_record(
+                    manifest, {"bucket": BUCKET, "run": prefix, "files": verified}
+                )
             print(
                 f"verified {prefix}: {len(expected)} files, {sum(expected.values())} bytes",
                 flush=True,
@@ -170,7 +190,12 @@ def main() -> None:
     parser.add_argument("runs", nargs="+", type=Path, help="Run directories")
     parser.add_argument("--root", type=Path, default=RUNS, help="Bucket path origin")
     parser.add_argument("--linked-frozen-base", type=Path)
+    parser.add_argument(
+        "--manifest", type=Path, help="New verification manifest for a single run"
+    )
     args = parser.parse_args()
+    if args.manifest is not None and (args.action != "verify" or len(args.runs) != 1):
+        parser.error("--manifest requires verify with exactly one run")
     {"push": push, "verify": verify}[args.action](
         args, linked_frozen_base=args.linked_frozen_base
     )
