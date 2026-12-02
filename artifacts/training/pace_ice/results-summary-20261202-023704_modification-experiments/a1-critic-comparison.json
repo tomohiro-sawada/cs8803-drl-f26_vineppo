@@ -1,0 +1,924 @@
+{
+  "source": "artifacts/training/pace_ice/results-summary-20261130/results.json",
+  "runs": [
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "PPO",
+      "seed": 42,
+      "run": "handoff-rho-ppo-200-s42-03",
+      "selected": 200,
+      "test": [
+        45.56956027293404,
+        43.25368922550453,
+        47.88543132036355
+      ],
+      "training_hours": 2.339968915317376,
+      "phase_seconds": {
+        "primary_generation_seconds": 211.11039951303974,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 331.58345138211735,
+        "score_cache_seconds": 313.20351375313476,
+        "actor_refresh_seconds": 49.04758936166763,
+        "actor_update_seconds": 1254.2017700746655,
+        "critic_update_seconds": 3844.379412628012,
+        "checkpoint_seconds": 2065.272798663471,
+        "validation_seconds": 349.82459172722884,
+        "iteration_seconds": 8423.888095142553,
+        "other_seconds": 5.264568039216101,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 2.506092164671226,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 3.936228112684896,
+        "score_cache_seconds": 3.718039819804071,
+        "actor_refresh_seconds": 0.5822440755112812,
+        "actor_update_seconds": 14.888632848742056,
+        "critic_update_seconds": 45.636639152943964,
+        "checkpoint_seconds": 24.516859380579433,
+        "validation_seconds": 4.152768742606486,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.06249570245658649,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 2541225,
+      "mc_tokens": 0,
+      "commits": [
+        "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f"
+      ],
+      "slurm": [
+        "7226686"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32"
+      ],
+      "checkpoint_sha256": "7894ff14a952e50913622efd929298397c57cc4281547b10161decccb790c754",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s42-03"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "PPO",
+      "seed": 43,
+      "run": "handoff-rho-ppo-200-s43-07",
+      "selected": 200,
+      "test": [
+        48.53108415466262,
+        46.1912412017331,
+        50.870927107592145
+      ],
+      "training_hours": 2.332823304144598,
+      "phase_seconds": {
+        "primary_generation_seconds": 222.20685580954887,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 345.597346234601,
+        "score_cache_seconds": 310.499136719096,
+        "actor_refresh_seconds": 52.98176559811691,
+        "actor_update_seconds": 1263.2787028254825,
+        "critic_update_seconds": 4140.312826543406,
+        "checkpoint_seconds": 1758.4817917408654,
+        "validation_seconds": 299.375511121063,
+        "iteration_seconds": 8398.163894920552,
+        "other_seconds": 5.4299583283718675,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 2.6458980628366384,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 4.115153628326164,
+        "score_cache_seconds": 3.6972264485918727,
+        "actor_refresh_seconds": 0.6308732034887029,
+        "actor_update_seconds": 15.042320186077212,
+        "critic_update_seconds": 49.300214646294116,
+        "checkpoint_seconds": 20.938883948245465,
+        "validation_seconds": 3.564773382216723,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.06465649392310693,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 2735678,
+      "mc_tokens": 0,
+      "commits": [
+        "6212e457a94411cee65d867e42fb27682ba4d8ee"
+      ],
+      "slurm": [
+        "7226940",
+        "7229011",
+        "7231705"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8"
+      ],
+      "checkpoint_sha256": "81eadf6f9f50c4ce26fe3761e63ab7213d8d8e85b325cd0913c23a9e0342d0c4",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-07"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "PPO",
+      "seed": 44,
+      "run": "handoff-rho-ppo-200-s44-07",
+      "selected": 175,
+      "test": [
+        47.79662623199393,
+        45.44985928102954,
+        50.14339318295832
+      ],
+      "training_hours": 2.4688964169010514,
+      "phase_seconds": {
+        "primary_generation_seconds": 226.74501167371636,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 346.1406368035241,
+        "score_cache_seconds": 333.6843180679716,
+        "actor_refresh_seconds": 59.60051636915887,
+        "actor_update_seconds": 1385.3433337406605,
+        "critic_update_seconds": 4356.341501881892,
+        "checkpoint_seconds": 1851.193761327595,
+        "validation_seconds": 316.2695417673094,
+        "iteration_seconds": 8888.027100843785,
+        "other_seconds": 12.708479211956728,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 2.551128716205088,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 3.894459736409481,
+        "score_cache_seconds": 3.7543125632041927,
+        "actor_refresh_seconds": 0.6705708217687668,
+        "actor_update_seconds": 15.586623645748592,
+        "critic_update_seconds": 49.01359382070655,
+        "checkpoint_seconds": 20.827949108659354,
+        "validation_seconds": 3.5583773336749207,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.14298425362305936,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 2593354,
+      "mc_tokens": 0,
+      "commits": [
+        "6212e457a94411cee65d867e42fb27682ba4d8ee"
+      ],
+      "slurm": [
+        "7227708",
+        "7231706"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712"
+      ],
+      "checkpoint_sha256": "e413e5857dde280e2d19579b12b803a92a0b3e6bdd55b0fc77c335ec332a5e7e",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s44-07"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "PPO rank-16",
+      "seed": 42,
+      "run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30",
+      "selected": 175,
+      "test": [
+        48.84855951478393,
+        46.538173654834516,
+        51.15894537473334
+      ],
+      "training_hours": 1.128159208927795,
+      "phase_seconds": {
+        "primary_generation_seconds": 228.7331709485734,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 270.4270902511198,
+        "score_cache_seconds": 302.6359062169213,
+        "actor_refresh_seconds": 59.60747313895263,
+        "actor_update_seconds": 1407.3797443395015,
+        "critic_update_seconds": 1341.5142676632386,
+        "checkpoint_seconds": 33.77849902654998,
+        "validation_seconds": 401.1816321598599,
+        "iteration_seconds": 4061.3731521400623,
+        "other_seconds": 16.115368395345286,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 5.631917146742521,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 6.658513761746405,
+        "score_cache_seconds": 7.451566129978801,
+        "actor_refresh_seconds": 1.4676679759786075,
+        "actor_update_seconds": 34.65280563047771,
+        "critic_update_seconds": 33.031051750473935,
+        "checkpoint_seconds": 0.8317014408969304,
+        "validation_seconds": 9.877980109965147,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.3967960537399427,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 2693281,
+      "mc_tokens": 0,
+      "commits": [
+        "95de38c55302d3d2d1a59de5635050b2a90a97eb"
+      ],
+      "slurm": [
+        "7293227"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4a6e9bc74810491fab4712c0d2c2cc0e"
+      ],
+      "checkpoint_sha256": "c8a748870cc7e3516ebd82162560b886bc0018e0055d8a6c3090231344c4908d",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s42-30"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "PPO rank-16",
+      "seed": 43,
+      "run": "handoff-rho-ppo-lora-critic-rank16-200-s43-30",
+      "selected": 200,
+      "test": [
+        46.820507960576194,
+        44.52290872485611,
+        49.118107196296286
+      ],
+      "training_hours": 1.1276784389071528,
+      "phase_seconds": {
+        "primary_generation_seconds": 212.33704645000398,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 275.3819388989359,
+        "score_cache_seconds": 311.78796291654,
+        "actor_refresh_seconds": 59.387280457420275,
+        "actor_update_seconds": 1409.3562541906722,
+        "critic_update_seconds": 1353.1004942720756,
+        "checkpoint_seconds": 36.54768914333545,
+        "validation_seconds": 388.58787280414253,
+        "iteration_seconds": 4059.6423800657503,
+        "other_seconds": 13.155840932624415,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 5.230437229955338,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 6.783403884321353,
+        "score_cache_seconds": 7.680182974922294,
+        "actor_refresh_seconds": 1.4628697529869228,
+        "actor_update_seconds": 34.716266169431556,
+        "critic_update_seconds": 33.33053425878761,
+        "checkpoint_seconds": 0.9002686867886998,
+        "validation_seconds": 9.571973007086623,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.324064035719603,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 2611534,
+      "mc_tokens": 0,
+      "commits": [
+        "95de38c55302d3d2d1a59de5635050b2a90a97eb"
+      ],
+      "slurm": [
+        "7298729"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a193cdade8c4c659623e82fcf7b9501"
+      ],
+      "checkpoint_sha256": "e9cf91565a7c804a1144ce9a3f8301a93a2205e2c375986ea30c695dc7087072",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s43-30"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "PPO rank-16",
+      "seed": 44,
+      "run": "handoff-rho-ppo-lora-critic-rank16-200-s44-30",
+      "selected": 175,
+      "test": [
+        48.06197877179682,
+        45.71522824615953,
+        50.40872929743409
+      ],
+      "training_hours": 1.1254628757135814,
+      "phase_seconds": {
+        "primary_generation_seconds": 229.9669282051036,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 268.5326520005474,
+        "score_cache_seconds": 303.8204373525223,
+        "actor_refresh_seconds": 51.51045037352014,
+        "actor_update_seconds": 1414.6392102527898,
+        "critic_update_seconds": 1364.5497159474762,
+        "checkpoint_seconds": 33.96863902930636,
+        "validation_seconds": 374.48443799989764,
+        "iteration_seconds": 4051.6663525688928,
+        "other_seconds": 10.19388140772935,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 5.675860453299587,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 6.627708913649532,
+        "score_cache_seconds": 7.498653909641151,
+        "actor_refresh_seconds": 1.2713398856463287,
+        "actor_update_seconds": 34.914997612176556,
+        "critic_update_seconds": 33.67872863179629,
+        "checkpoint_seconds": 0.8383868777291866,
+        "validation_seconds": 9.242726459015113,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.25159725704625424,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 2702405,
+      "mc_tokens": 0,
+      "commits": [
+        "95de38c55302d3d2d1a59de5635050b2a90a97eb"
+      ],
+      "slurm": [
+        "7298731"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/edf3aa9b370b43bf849a9c3b06995840"
+      ],
+      "checkpoint_sha256": "b32fdfa76f4a37e5ed7e8bcede7b0a3f9794413cc88c9caf6d386a4b7cf1621a",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s44-30"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "VinePPO",
+      "seed": 42,
+      "run": "handoff-rho-vineppo-200-s42-03",
+      "selected": 200,
+      "test": [
+        51.11353297952995,
+        48.75487744765303,
+        53.47218851140687
+      ],
+      "training_hours": 1.3786663800699979,
+      "phase_seconds": {
+        "primary_generation_seconds": 216.47740333003458,
+        "mc_estimation_seconds": 2350.4888925409177,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 319.7040251661092,
+        "actor_refresh_seconds": 45.49913597427076,
+        "actor_update_seconds": 1350.1723827320384,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 109.2237513680011,
+        "validation_seconds": 368.57952261407627,
+        "iteration_seconds": 4963.1989682519925,
+        "other_seconds": 203.05385452654446,
+        "mc_generation_seconds": 2298.4628301531775
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 4.361650715894562,
+        "mc_estimation_seconds": 47.358345042708315,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 6.441491207810816,
+        "actor_refresh_seconds": 0.9167300417596449,
+        "actor_update_seconds": 27.203672296207795,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 2.200672430556799,
+        "validation_seconds": 7.426249178639874,
+        "iteration_seconds": 100.0,
+        "other_seconds": 4.091189086422194,
+        "mc_generation_seconds": 46.31010855812379
+      },
+      "primary_tokens": 2764012,
+      "mc_tokens": 52120683,
+      "commits": [
+        "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f"
+      ],
+      "slurm": [
+        "7226480"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a4f52111cac94f24a6c2f2986452aa34"
+      ],
+      "checkpoint_sha256": "cfe74dd21207a217dd9d3dd0d9f1a60b330fbef6366b0614125870affe65e45d",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-200-s42-03"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "VinePPO",
+      "seed": 43,
+      "run": "handoff-rho-vineppo-200-s43-03",
+      "selected": 200,
+      "test": [
+        51.397839272175894,
+        49.04945530994161,
+        53.74622323441018
+      ],
+      "training_hours": 1.4204328430591138,
+      "phase_seconds": {
+        "primary_generation_seconds": 219.89640355174197,
+        "mc_estimation_seconds": 2481.437647675455,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 319.9595016896492,
+        "actor_refresh_seconds": 53.41159894509474,
+        "actor_update_seconds": 1347.9683092917548,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 127.85757427307544,
+        "validation_seconds": 351.37818218790926,
+        "iteration_seconds": 5113.55823501281,
+        "other_seconds": 211.64901739812922,
+        "mc_generation_seconds": 2428.584294031549
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 4.300262037617943,
+        "mc_estimation_seconds": 48.52663319026891,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 6.257081409552925,
+        "actor_refresh_seconds": 1.0445094490052471,
+        "actor_update_seconds": 26.360671910650062,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 2.5003640986745337,
+        "validation_seconds": 6.871500548913354,
+        "iteration_seconds": 100.0,
+        "other_seconds": 4.138977355317027,
+        "mc_generation_seconds": 47.493040705059364
+      },
+      "primary_tokens": 2818999,
+      "mc_tokens": 56020071,
+      "commits": [
+        "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f"
+      ],
+      "slurm": [
+        "7226481"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/fcdd745e1fd14763a1289ad55c2af64a"
+      ],
+      "checkpoint_sha256": "2633582819657003916efd098609c5a88a8c6753c022be2b8fdbb3e44c044864",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-200-s43-03"
+    },
+    {
+      "iterations": 200,
+      "samples_per_iteration": 128,
+      "algorithm": "VinePPO",
+      "seed": 44,
+      "run": "handoff-rho-vineppo-200-s44-03",
+      "selected": 200,
+      "test": [
+        52.66774071266111,
+        50.30485178281784,
+        55.03062964250437
+      ],
+      "training_hours": 1.3729662913943887,
+      "phase_seconds": {
+        "primary_generation_seconds": 208.88542835082626,
+        "mc_estimation_seconds": 2318.893436744984,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 313.45775422558654,
+        "actor_refresh_seconds": 71.12448823347222,
+        "actor_update_seconds": 1337.0719961275463,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 122.03465128369862,
+        "validation_seconds": 367.00080173800234,
+        "iteration_seconds": 4942.678649019799,
+        "other_seconds": 204.21009231568314,
+        "mc_generation_seconds": 2267.4375989571563
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 4.226158388675564,
+        "mc_estimation_seconds": 46.91572326282738,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 6.341859879718248,
+        "actor_refresh_seconds": 1.4389866969720393,
+        "actor_update_seconds": 27.051566388858923,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 2.4689982891746314,
+        "validation_seconds": 7.425139844177076,
+        "iteration_seconds": 100.0,
+        "other_seconds": 4.131567249596143,
+        "mc_generation_seconds": 45.874671609630546
+      },
+      "primary_tokens": 2750509,
+      "mc_tokens": 48957038,
+      "commits": [
+        "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f"
+      ],
+      "slurm": [
+        "7226482"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1dcfccce20dd463c9ca441c62bc2fae9"
+      ],
+      "checkpoint_sha256": "82d8c001779048c1dbc969cebe1db652b0100a2d315135e7279dd24d7968ceaa",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-200-s44-03"
+    },
+    {
+      "iterations": 650,
+      "samples_per_iteration": 512,
+      "algorithm": "PPO",
+      "seed": 42,
+      "run": "handoff-rho-ppo-650-s42-07",
+      "selected": 575,
+      "test": [
+        53.615428354814256,
+        51.227918660749026,
+        56.00293804887948
+      ],
+      "training_hours": 26.847184127422274,
+      "phase_seconds": {
+        "primary_generation_seconds": 2032.3509923365782,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 4461.122576917696,
+        "score_cache_seconds": 3820.608419359254,
+        "actor_refresh_seconds": 425.3291894493741,
+        "actor_update_seconds": 17436.03018599603,
+        "critic_update_seconds": 63878.65939570358,
+        "checkpoint_seconds": 3273.5163575287443,
+        "validation_seconds": 1237.7260951849166,
+        "iteration_seconds": 96649.86285872018,
+        "other_seconds": 84.51964624400716,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 2.10279759559246,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 4.615756758433097,
+        "score_cache_seconds": 3.9530407042005873,
+        "actor_refresh_seconds": 0.4400722120745348,
+        "actor_update_seconds": 18.040408615461242,
+        "critic_update_seconds": 66.09286087563254,
+        "checkpoint_seconds": 3.3869849999827424,
+        "validation_seconds": 1.2806289202853673,
+        "iteration_seconds": 100.0,
+        "other_seconds": 0.08744931833742527,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 36855940,
+      "mc_tokens": 0,
+      "commits": [
+        "6212e457a94411cee65d867e42fb27682ba4d8ee"
+      ],
+      "slurm": [
+        "7234241",
+        "7236612",
+        "7240833",
+        "7244387"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/09007b7f4184400387c64c821bb606a3",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5e2231e382204650be4df702256edace",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/452051bf71964289b13fb18fbdbbe427",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/116ea5f7d5b54879b0a4ecab61e817ae"
+      ],
+      "checkpoint_sha256": "429e528fa3faade66ad4b9bb5ef9d65cf6e99ea9f5d5debcfa6a456e55a57111",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-650-s42-07"
+    },
+    {
+      "iterations": 650,
+      "samples_per_iteration": 512,
+      "algorithm": "PPO rank-16",
+      "seed": 42,
+      "run": "handoff-rho-ppo-lora-critic-rank16-650-s42-30",
+      "selected": 650,
+      "test": [
+        54.2598559514784,
+        51.85845558237363,
+        56.66125632058316
+      ],
+      "training_hours": 13.112052769380744,
+      "phase_seconds": {
+        "primary_generation_seconds": 1776.177789410809,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 3131.6454868799774,
+        "score_cache_seconds": 3781.7514818191994,
+        "actor_refresh_seconds": 356.23869803803973,
+        "actor_update_seconds": 18567.219769891468,
+        "critic_update_seconds": 17904.205097921076,
+        "checkpoint_seconds": 88.47493266838137,
+        "validation_seconds": 1477.9484220616287,
+        "iteration_seconds": 47203.38996977068,
+        "other_seconds": 119.72829108010046,
+        "mc_generation_seconds": 0.0
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 3.762818286034718,
+        "mc_estimation_seconds": 0.0,
+        "ppo_estimation_seconds": 6.634365643835117,
+        "score_cache_seconds": 8.0116099378478,
+        "actor_refresh_seconds": 0.7546888015165373,
+        "actor_update_seconds": 39.3345049619996,
+        "critic_update_seconds": 37.92991374006619,
+        "checkpoint_seconds": 0.18743342951648434,
+        "validation_seconds": 3.131021782562895,
+        "iteration_seconds": 100.00000000000001,
+        "other_seconds": 0.25364341662066037,
+        "mc_generation_seconds": 0.0
+      },
+      "primary_tokens": 35740103,
+      "mc_tokens": 0,
+      "commits": [
+        "595a382bfb13016b5aa245e1390ac5fdef1e0960"
+      ],
+      "slurm": [
+        "7396898"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/8737ac48cf3741ada61c0cb8a483973f"
+      ],
+      "checkpoint_sha256": "31fd91fafc12b09e2b6970130b40fec0246772096e837fc42e8ecfcded2a6f4f",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30"
+    },
+    {
+      "iterations": 650,
+      "samples_per_iteration": 512,
+      "algorithm": "VinePPO",
+      "seed": 42,
+      "run": "handoff-rho-vineppo-650-s42-11",
+      "selected": 550,
+      "test": [
+        56.8991660348749,
+        54.49761275817949,
+        59.30071931157032
+      ],
+      "training_hours": 15.114080642136283,
+      "phase_seconds": {
+        "primary_generation_seconds": 1707.6005547294044,
+        "mc_estimation_seconds": 27097.42475692177,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 3779.8798452151823,
+        "actor_refresh_seconds": 174.16274636256276,
+        "actor_update_seconds": 17265.17034140264,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 460.4425744015607,
+        "validation_seconds": 1129.5729221530491,
+        "iteration_seconds": 54410.69031169062,
+        "other_seconds": 2796.4365705044474,
+        "mc_generation_seconds": 26359.082610620302
+      },
+      "phase_percent": {
+        "primary_generation_seconds": 3.1383548801668324,
+        "mc_estimation_seconds": 49.80165589095577,
+        "ppo_estimation_seconds": 0.0,
+        "score_cache_seconds": 6.946943373741836,
+        "actor_refresh_seconds": 0.32008920556764625,
+        "actor_update_seconds": 31.73120988265254,
+        "critic_update_seconds": 0.0,
+        "checkpoint_seconds": 0.8462354948336881,
+        "validation_seconds": 2.076012849096955,
+        "iteration_seconds": 100.0,
+        "other_seconds": 5.139498422984735,
+        "mc_generation_seconds": 48.44467596279847
+      },
+      "primary_tokens": 38736542,
+      "mc_tokens": 629448585,
+      "commits": [
+        "6212e457a94411cee65d867e42fb27682ba4d8ee"
+      ],
+      "slurm": [
+        "7226476",
+        "7227188",
+        "7239516"
+      ],
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9be6566131844140908c72116fcbf2ed",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/c6f43e40b1c84ce4b6e2366c1bba22c8",
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1738284b47af4e3390aa8b79494403cd"
+      ],
+      "checkpoint_sha256": "33f0e283607d8dd2097b59a2ed3568b4ac6c2ee1b0da368db9c9b218b9433764",
+      "archive_uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s42-11"
+    }
+  ],
+  "paired": [
+    {
+      "iterations": 200,
+      "left": "PPO rank-16",
+      "right": "PPO",
+      "by_seed": {
+        "42": [
+          3.2789992418498866,
+          1.7935956339559613,
+          4.764402849743812
+        ],
+        "43": [
+          -1.710576194086429,
+          -3.2882782032935363,
+          -0.13287418487932176
+        ],
+        "44": [
+          0.265352539802881,
+          -1.1633760232420531,
+          1.694081102847815
+        ]
+      },
+      "three_seed_t_interval": [
+        0.6112585291887795,
+        -5.6306553981560565,
+        6.853172456533615
+      ]
+    },
+    {
+      "iterations": 200,
+      "left": "VinePPO",
+      "right": "PPO",
+      "by_seed": {
+        "42": [
+          5.5439727065959055,
+          3.8449342852263735,
+          7.2430111279654374
+        ],
+        "43": [
+          2.8667551175132675,
+          1.151452271290851,
+          4.582057963735684
+        ],
+        "44": [
+          4.871114480667172,
+          3.200597971674801,
+          6.541630989659543
+        ]
+      },
+      "three_seed_t_interval": [
+        4.427280768258782,
+        0.9676208498895997,
+        7.886940686627963
+      ]
+    },
+    {
+      "iterations": 200,
+      "left": "VinePPO",
+      "right": "PPO rank-16",
+      "by_seed": {
+        "42": [
+          2.26497346474602,
+          0.704806400162205,
+          3.8251405293298344
+        ],
+        "43": [
+          4.577331311599696,
+          2.854019813119978,
+          6.300642810079415
+        ],
+        "44": [
+          4.605761940864292,
+          2.9680459991003207,
+          6.2434778826282615
+        ]
+      },
+      "three_seed_t_interval": [
+        3.8160222390700027,
+        0.47902326870609757,
+        7.153021209433907
+      ]
+    },
+    {
+      "iterations": 650,
+      "left": "PPO rank-16",
+      "right": "PPO",
+      "by_seed": {
+        "42": [
+          0.6444275966641395,
+          -1.0774670234359982,
+          2.366322216764277
+        ]
+      },
+      "three_seed_t_interval": null
+    },
+    {
+      "iterations": 650,
+      "left": "VinePPO",
+      "right": "PPO",
+      "by_seed": {
+        "42": [
+          3.283737680060652,
+          1.5387640179328803,
+          5.028711342188424
+        ]
+      },
+      "three_seed_t_interval": null
+    },
+    {
+      "iterations": 650,
+      "left": "VinePPO",
+      "right": "PPO rank-16",
+      "by_seed": {
+        "42": [
+          2.6393100833965124,
+          0.8575034269254957,
+          4.4211167398675295
+        ]
+      },
+      "three_seed_t_interval": null
+    }
+  ],
+  "replays": [
+    {
+      "id": "full-s43-i200",
+      "run": "value-replay-rho-ppo-full-s43-i200-30",
+      "slurm_id": 7360492,
+      "archive_slurm_id": 7366410,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1198,
+      "estimator": "critic",
+      "mean_absolute_error": 0.3009597750206498,
+      "explained_variance": 0.24728193909482798
+    },
+    {
+      "id": "full-s43-i200",
+      "run": "value-replay-rho-ppo-full-s43-i200-30",
+      "slurm_id": 7360492,
+      "archive_slurm_id": 7366410,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1198,
+      "estimator": "mc_9",
+      "mean_absolute_error": 0.05589046993580866,
+      "explained_variance": 0.9494387462678675
+    },
+    {
+      "id": "rank16-s43-i200",
+      "run": "value-replay-rho-ppo-rank16-s43-i200-30",
+      "slurm_id": 7360493,
+      "archive_slurm_id": 7366410,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1133,
+      "estimator": "critic",
+      "mean_absolute_error": 0.2787474243715077,
+      "explained_variance": 0.42129145304712357
+    },
+    {
+      "id": "rank16-s43-i200",
+      "run": "value-replay-rho-ppo-rank16-s43-i200-30",
+      "slurm_id": 7360493,
+      "archive_slurm_id": 7366410,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1133,
+      "estimator": "mc_9",
+      "mean_absolute_error": 0.05454495541363196,
+      "explained_variance": 0.9508391766634323
+    },
+    {
+      "id": "rank16-s42-i200",
+      "run": "value-replay-rho-ppo-rank16-s42-i200-30",
+      "slurm_id": 7360494,
+      "archive_slurm_id": 7366410,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1266,
+      "estimator": "critic",
+      "mean_absolute_error": 0.3123296416036514,
+      "explained_variance": 0.26327758926253464
+    },
+    {
+      "id": "rank16-s42-i200",
+      "run": "value-replay-rho-ppo-rank16-s42-i200-30",
+      "slurm_id": 7360494,
+      "archive_slurm_id": 7366410,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1266,
+      "estimator": "mc_9",
+      "mean_absolute_error": 0.05081225971722355,
+      "explained_variance": 0.9558115514051304
+    },
+    {
+      "id": "rank16-s42-i650",
+      "run": "value-replay-rho-ppo-rank16-s42-i650-30",
+      "slurm_id": 7407146,
+      "archive_slurm_id": null,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1233,
+      "estimator": "critic",
+      "mean_absolute_error": 0.1787239164839116,
+      "explained_variance": 0.6459897686473406
+    },
+    {
+      "id": "rank16-s42-i650",
+      "run": "value-replay-rho-ppo-rank16-s42-i650-30",
+      "slurm_id": 7407146,
+      "archive_slurm_id": null,
+      "commit": "49bda9e318ed1398704df534d223ba296dfeb743",
+      "wandb": [],
+      "status": "complete",
+      "reference_continuations": 256,
+      "states": 1233,
+      "estimator": "mc_9",
+      "mean_absolute_error": 0.0418401786694782,
+      "explained_variance": 0.9666611140262478
+    },
+    {
+      "id": "full-s42-i650",
+      "run": "value-replay-rho-ppo-full-s42-i650-30",
+      "slurm_id": 7446497,
+      "archive_slurm_id": null,
+      "status": "pending"
+    }
+  ]
+}

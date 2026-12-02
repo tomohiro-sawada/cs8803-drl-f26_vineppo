@@ -1,0 +1,358 @@
+{
+  "rho": {
+    "iterations": 200,
+    "samples_per_iteration": 128,
+    "ranks": {
+      "4": {
+        "run": "vp37-rho-ppo-actor-r4-critic-r16-s42",
+        "selected": 175,
+        "strict": [
+          46.42721758908264,
+          44.13399319296635,
+          48.720441985198924
+        ],
+        "training_hours": 1.125160348317198,
+        "slurm": [
+          "7446421"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/169113ab97c9498e9962a16af7c3f170"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          -2.421341925701289,
+          -3.6953433625221987,
+          -1.1473404888803795
+        ],
+        "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+        "held_out_rounds": 16,
+        "selection_sha256": "6ce70bf255bdc3140e4ae642d6bc36499778d6648f693ee64bacfdd0bb0647d5",
+        "checkpoint_sha256": "3a39b263331f9617af7dc705fdca0e359846b1b618a103dafb875bc9ec962021",
+        "test_result_sha256": "e49686e050f89a7b4a381245f7c07e423fff3169eb1b61d6061efd934c5d64a9",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-rho-ppo-actor-r4-critic-r16-s42",
+          "files": 205,
+          "bytes": 5973768928,
+          "slurm_id": "7446421",
+          "receipt": "artifacts/training/pace_ice/slurm/vp37-rho-ppo-actor-r4-critic-r16-s42-7446421.out",
+          "marker": true,
+          "frozen_base_separately_archived": false
+        }
+      },
+      "16": {
+        "run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30",
+        "selected": 175,
+        "strict": [
+          48.84855951478393,
+          46.538173654834516,
+          51.15894537473334
+        ],
+        "training_hours": 1.128159208927795,
+        "slurm": [
+          "7293227"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4a6e9bc74810491fab4712c0d2c2cc0e"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "commit": "95de38c55302d3d2d1a59de5635050b2a90a97eb",
+        "held_out_rounds": 16,
+        "selection_sha256": "d6d8ff9ea24954dd3bddd32c9e805752548296d72904951a514b410ac58e96ea",
+        "checkpoint_sha256": "c8a748870cc7e3516ebd82162560b886bc0018e0055d8a6c3090231344c4908d",
+        "test_result_sha256": "1424935cd27cb79a0a1ec4dc87c2366f3b2c2b265fc11115726db7befece8f8e",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s42-30",
+          "files": 208,
+          "bytes": 2520192927,
+          "slurm_id": "7293228",
+          "receipt": "artifacts/training/pace_ice/slurm/vp32-arc-rho-ppo-rank16-s42-7293228.out",
+          "marker": false,
+          "frozen_base_separately_archived": true
+        }
+      },
+      "64": {
+        "run": "vp37-rho-ppo-actor-r64-critic-r16-s42",
+        "selected": 200,
+        "strict": [
+          46.607278241091734,
+          44.28531871286546,
+          48.929237769318014
+        ],
+        "training_hours": 1.050440865328225,
+        "slurm": [
+          "7446309"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d234d3587c3d419fa0630905b5f8fa84"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          -2.241281273692191,
+          -3.8266022858863415,
+          -0.6559602614980404
+        ],
+        "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+        "held_out_rounds": 16,
+        "selection_sha256": "b958f9a7b359bd8eb5526a95cb9cded5958cd9c944ce4c3ee0a6978fe2c29222",
+        "checkpoint_sha256": "5cf1cc6f9e0d4ebe16e7404d9e917bd5179b5019de0983b7aa15fb6340e02616",
+        "test_result_sha256": "8966889f91a06051dae59139c221c38280a4624bf2aaf58ca8c18a617f101ecd",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42",
+          "files": 205,
+          "bytes": 10704752262,
+          "slurm_id": "7446309",
+          "receipt": "artifacts/training/pace_ice/slurm/vp37-rho-ppo-actor-r64-critic-r16-s42-7446309.out",
+          "marker": true,
+          "frozen_base_separately_archived": false
+        }
+      },
+      "256": {
+        "run": "vp37-rho-ppo-actor-r256-critic-r16-s42",
+        "selected": 100,
+        "strict": [
+          37.85538286580743,
+          35.70730966019281,
+          40.00345607142204
+        ],
+        "training_hours": 1.3364285568737735,
+        "slurm": [
+          "7446310"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9977a5130b1341e4824884e064124b2c"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          -10.993176648976497,
+          -12.752153719950693,
+          -9.234199578002302
+        ],
+        "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+        "held_out_rounds": 16,
+        "selection_sha256": "601cfb91b8b4fc7daf0b77649f3ee3ae73592572caeecdb88c7fd72c90e46e35",
+        "checkpoint_sha256": "eb04be774a75ee493353e61807230c6e567e467527dc10c4d1d08caadb0aac95",
+        "test_result_sha256": "0134e0d34d833101c0069b941a0f50f0ce333ccd3d941d47021c5a98b8345de8",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-rho-ppo-actor-r256-critic-r16-s42",
+          "files": 205,
+          "bytes": 25844335096,
+          "slurm_id": "7446310",
+          "receipt": "artifacts/training/pace_ice/slurm/vp37-rho-ppo-actor-r256-critic-r16-s42-7446310.out",
+          "marker": true,
+          "frozen_base_separately_archived": false
+        }
+      }
+    }
+  },
+  "olmo": {
+    "iterations": 50,
+    "samples_per_iteration": 128,
+    "ranks": {
+      "4": {
+        "run": "vp37-olmo-ppo-actor-r4-critic-r16-s42",
+        "selected": 40,
+        "strict": [
+          86.94560272934041,
+          85.46282601079808,
+          88.42837944788273
+        ],
+        "training_hours": 1.6944470323131988,
+        "slurm": [
+          "7446424"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0de72c36c9e94fd3a41208ff53538d6e"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          89.9592494313874,
+          88.67715148186723,
+          91.2413473809076
+        ],
+        "strict_delta_vs_rank16": [
+          -1.8811599696739956,
+          -2.6071270266469346,
+          -1.1551929127010565
+        ],
+        "lenient_delta_vs_rank16": [
+          -0.05212282031842305,
+          -0.4850119912435417,
+          0.3807663506066956
+        ],
+        "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+        "held_out_rounds": 16,
+        "selection_sha256": "6e6c3c98b69741c5852b97205eb04c18b0a6ab75786d12a13fb9faa7449006a2",
+        "checkpoint_sha256": "b6f9aa19da510645430afad1d5bf74127e8d206a22c2f223393960a45d25cbf3",
+        "test_result_sha256": "b2dbc4e5e0416a3c5095688ef7a7eaf191612aeffa6c782cc7836c5cf8c75079",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-olmo-ppo-actor-r4-critic-r16-s42",
+          "files": 154,
+          "bytes": 32287764390,
+          "slurm_id": "7446424",
+          "receipt": "artifacts/training/pace_ice/slurm/vp37-olmo-ppo-actor-r4-critic-r16-s42-7446424.out",
+          "marker": true,
+          "frozen_base_separately_archived": false
+        }
+      },
+      "16": {
+        "run": "handoff-olmo3-gsm8k-ppo-rank16-50-s42-30",
+        "selected": 50,
+        "strict": [
+          88.82676269901441,
+          87.43870174087078,
+          90.21482365715802
+        ],
+        "training_hours": 1.6620476544870892,
+        "slurm": [
+          "7300739"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ed6aa7cae74e4ab2942d7b5db541a179"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          90.01137225170584,
+          88.71767072640348,
+          91.30507377700819
+        ],
+        "strict_delta_vs_rank16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lenient_delta_vs_rank16": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "commit": "95de38c55302d3d2d1a59de5635050b2a90a97eb",
+        "held_out_rounds": 16,
+        "selection_sha256": "810e6c5895e7736d61a767af1ea352e747d1b4106adf0c51460d23b03f5bd677",
+        "checkpoint_sha256": "ca4a7611c6abf8caf6a27e9be0e20b7fbd322c537e2c1a388e5b47ec874cab7d",
+        "test_result_sha256": "a3021c96110d7bccae21d4be523356ddefd12bddcc46ea5e672072ab41aa50ee",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-ppo-rank16-50-s42-30",
+          "files": 157,
+          "bytes": 5013821201,
+          "slurm_id": "7300740",
+          "receipt": "artifacts/training/pace_ice/slurm/vp32-arc-olmo-gsm8k-ppo-rank16-7300740.out",
+          "marker": false,
+          "frozen_base_separately_archived": true
+        }
+      },
+      "64": {
+        "run": "vp37-olmo-ppo-actor-r64-critic-r16-s42",
+        "selected": 30,
+        "strict": [
+          88.83150113722516,
+          87.46126014798222,
+          90.20174212646812
+        ],
+        "training_hours": 1.8190333865864927,
+        "slurm": [
+          "7446422"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0cd3b0492f68425bbd97c5c82ff4a329"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          90.02558756633815,
+          88.74325958147355,
+          91.30791555120273
+        ],
+        "strict_delta_vs_rank16": [
+          0.0047384382107657315,
+          -0.5944320390970911,
+          0.6039089155186225
+        ],
+        "lenient_delta_vs_rank16": [
+          0.014215314632297195,
+          -0.5771239836885295,
+          0.6055546129531238
+        ],
+        "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+        "held_out_rounds": 16,
+        "selection_sha256": "cc0f9aa05b368d8994580761c2f31d9d6589041419d346835d51b8c5f192c57a",
+        "checkpoint_sha256": "62bb5890a64c4a0d8a89fb38d39b53ff66312eeb501ccbd662f49c49872281ae",
+        "test_result_sha256": "d8ff48505f5a99fcf6d5740edf986d32985123050cc228a8d82401510b8e9c46",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-olmo-ppo-actor-r64-critic-r16-s42",
+          "files": 154,
+          "bytes": 41882245503,
+          "slurm_id": "7446422",
+          "receipt": "artifacts/training/pace_ice/slurm/vp37-olmo-ppo-actor-r64-critic-r16-s42-7446422.out",
+          "marker": true,
+          "frozen_base_separately_archived": false
+        }
+      },
+      "256": {
+        "run": "vp37-olmo-ppo-actor-r256-critic-r16-s42",
+        "selected": 10,
+        "strict": [
+          86.8224033358605,
+          85.3490620297828,
+          88.29574464193819
+        ],
+        "training_hours": 2.092995091672961,
+        "slurm": [
+          "7446423"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4cd56685d4f74e3594b3ab7307fca873"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          88.65617892342684,
+          87.29542884471604,
+          90.01692900213764
+        ],
+        "strict_delta_vs_rank16": [
+          -2.0043593631539047,
+          -2.842771201512261,
+          -1.1659475247955475
+        ],
+        "lenient_delta_vs_rank16": [
+          -1.3551933282789994,
+          -2.1241481755355895,
+          -0.5862384810224093
+        ],
+        "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+        "held_out_rounds": 16,
+        "selection_sha256": "ac1aaf64ce0ebddf41eaf384ddb6a1176ca32beec7ff0ec96060d1cdb3fd356a",
+        "checkpoint_sha256": "26746813e92d92518242bdf79bb1bc066727261f529afe1b3c2f4ff22e26115d",
+        "test_result_sha256": "2319b86f74a888faf789d8458761db50b0edbcbd73a3caf8dcd1153b23c0d471",
+        "archive": {
+          "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-olmo-ppo-actor-r256-critic-r16-s42",
+          "files": 154,
+          "bytes": 72582912619,
+          "slurm_id": "7446423",
+          "receipt": "artifacts/training/pace_ice/slurm/vp37-olmo-ppo-actor-r256-critic-r16-s42-7446423.out",
+          "marker": true,
+          "frozen_base_separately_archived": false
+        }
+      }
+    }
+  }
+}
