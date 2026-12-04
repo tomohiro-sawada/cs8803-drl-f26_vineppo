@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 08:23:47
+Job ID:    7446499
+User ID:   tsawada7
+Account:   math
+Job name:  vp37-rho-ppo-actor-full-critic-r16-s42
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127       11T  233G   11T   3% /tmp
+Completed iteration 200; metrics and summary: /tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42
+1576550	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/evaluations/validation-125
+2765783	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/wandb/run-20261202_082433-afc754c3aea74992b2ce9716928990e5/run-afc754c3aea74992b2ce9716928990e5.wandb
+3131897	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/wandb/run-20261202_082433-afc754c3aea74992b2ce9716928990e5
+3132239	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/wandb
+14069852	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/evaluations
+17753073579	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/checkpoints/iteration-200.pt
+17753073617	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42/checkpoints
+17770702194	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42
+17792988799	/tmp/vp-full-XoUwyW/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42
+4402565732	/tmp/vp-full-XoUwyW/model
+pushed training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42: 182 files, 17789440839 bytes
+verified training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42: 182 files, 17789440839 bytes
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 13:17:23
+Job ID:        7446499
+User ID:       tsawada7
+Account:       math
+Job name:      vp37-rho-ppo-actor-full-critic-r16-s42
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=2-10:43:24,vmem=0,walltime=04:53:37,mem=23719560K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------

@@ -1,0 +1,26 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 04:32:04
+Job ID:    7446497
+User ID:   tsawada7
+Account:   math
+Job name:  vp37-full-critic-replay-650
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 650; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/value-replay-rho-ppo-full-s42-i650-30
+pushed training/pace_ice/value-replay-rho-ppo-full-s42-i650-30: 10 files, 55709585 bytes
+pushed training/pace_ice/value-replay-rho-ppo-rank16-s42-i650-30: 9 files, 55745446 bytes
+verified training/pace_ice/value-replay-rho-ppo-full-s42-i650-30: 10 files, 55709585 bytes
+verified training/pace_ice/value-replay-rho-ppo-rank16-s42-i650-30: 9 files, 55745446 bytes
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 04:55:48
+Job ID:        7446497
+User ID:       tsawada7
+Account:       math
+Job name:      vp37-full-critic-replay-650
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=04:44:00,vmem=0,walltime=00:23:40,mem=899400K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------
