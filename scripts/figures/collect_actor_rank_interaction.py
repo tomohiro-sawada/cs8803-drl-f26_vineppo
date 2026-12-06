@@ -35,18 +35,8 @@ def points(values):
     return [100 * value for value in ci(values)]
 
 
-def collect(root, logs, submissions):
+def collect_cells(root, logs, submissions, entries):
     submitted = {job["requested_job"]: job for job in submissions}
-    entries = [
-        (algorithm, rank, seed, lr)
-        for algorithm in ALGORITHMS
-        for rank, seed, lr in (
-            *((rank, 42, FIXED_LR) for rank in RANKS),
-            *((rank, seed, FIXED_LR) for seed in (43, 44) for rank in (1, 16)),
-            (256, 42, 2e-6),
-            (1, 42, 3e-5),
-        )
-    ]
     rows, outcomes = {}, {}
     for algorithm, rank, seed, lr in entries:
         run_name = name(algorithm, rank, seed, lr)
@@ -156,29 +146,49 @@ def collect(root, logs, submissions):
             },
         )
 
-    def paired(*keys):
-        if any(key not in outcomes for key in keys):
-            return None
-        control, protocol, dataset = outcomes[keys[0]]
-        scores = []
-        for key in keys:
-            values, actual_protocol, actual_dataset = outcomes[key]
-            assert values.keys() == control.keys() and (
-                actual_protocol,
-                actual_dataset,
-            ) == (protocol, dataset)
-            scores.append(values)
-        return points(
-            [
-                sum(
-                    sign * values[question]
-                    for sign, values in zip(
-                        (1, -1, -1, 1)[: len(scores)], scores, strict=True
-                    )
+    return rows, outcomes
+
+
+def paired_points(outcomes, *keys):
+    if any(key not in outcomes for key in keys):
+        return None
+    control, protocol, dataset = outcomes[keys[0]]
+    scores = []
+    for key in keys:
+        values, actual_protocol, actual_dataset = outcomes[key]
+        assert values.keys() == control.keys() and (
+            actual_protocol,
+            actual_dataset,
+        ) == (protocol, dataset)
+        scores.append(values)
+    return points(
+        [
+            sum(
+                sign * values[question]
+                for sign, values in zip(
+                    (1, -1, -1, 1)[: len(scores)], scores, strict=True
                 )
-                for question in control
-            ]
+            )
+            for question in control
+        ]
+    )
+
+
+def collect(root, logs, submissions):
+    entries = [
+        (algorithm, rank, seed, lr)
+        for algorithm in ALGORITHMS
+        for rank, seed, lr in (
+            *((rank, 42, FIXED_LR) for rank in RANKS),
+            *((rank, seed, FIXED_LR) for seed in (43, 44) for rank in (1, 16)),
+            (256, 42, 2e-6),
+            (1, 42, 3e-5),
         )
+    ]
+    rows, outcomes = collect_cells(root, logs, submissions, entries)
+
+    def paired(*keys):
+        return paired_points(outcomes, *keys)
 
     for key, row in rows.items():
         algorithm, rank, seed, lr = key
@@ -237,8 +247,8 @@ def collect(root, logs, submissions):
     }
 
 
-def save(data, output):
-    (output / "a2-actor-rank-interaction.json").write_text(
+def save(data, output, stem="a2-actor-rank-interaction"):
+    (output / f"{stem}.json").write_text(
         json.dumps(data, indent=2) + "\n"
     )
     rows = []
@@ -254,7 +264,7 @@ def save(data, output):
                     " ".join(map(str, value)) if isinstance(value, list) else value
                 )
         rows.append(flat)
-    with (output / "a2-actor-rank-interaction.csv").open("w", newline="") as stream:
+    with (output / f"{stem}.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(
             stream,
             fieldnames=list(dict.fromkeys(k for row in rows for k in row)),

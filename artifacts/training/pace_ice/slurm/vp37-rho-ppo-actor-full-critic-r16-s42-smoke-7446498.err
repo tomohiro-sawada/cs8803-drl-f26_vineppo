@@ -1,0 +1,86 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   0%|          | 1/201 [00:06<20:10,  6.05s/it]Loading weights:  11%|█▏        | 23/201 [00:06<00:35,  4.98it/s]Loading weights:  15%|█▌        | 31/201 [00:07<00:27,  6.19it/s]Loading weights:  17%|█▋        | 34/201 [00:07<00:24,  6.84it/s]Loading weights:  20%|█▉        | 40/201 [00:07<00:19,  8.27it/s]Loading weights:  24%|██▍       | 49/201 [00:08<00:14, 10.51it/s]Loading weights:  29%|██▉       | 58/201 [00:08<00:12, 11.81it/s]Loading weights:  33%|███▎      | 67/201 [00:09<00:09, 13.44it/s]Loading weights:  38%|███▊      | 76/201 [00:09<00:08, 14.44it/s]Loading weights:  42%|████▏     | 85/201 [00:10<00:07, 15.01it/s]Loading weights:  47%|████▋     | 94/201 [00:11<00:08, 12.57it/s]Loading weights:  51%|█████     | 103/201 [00:12<00:10,  9.48it/s]Loading weights:  56%|█████▌    | 112/201 [00:13<00:08, 10.21it/s]Loading weights:  60%|██████    | 121/201 [00:13<00:06, 11.55it/s]Loading weights:  65%|██████▍   | 130/201 [00:14<00:06, 11.69it/s]Loading weights:  69%|██████▉   | 139/201 [00:15<00:04, 12.97it/s]Loading weights:  74%|███████▎  | 148/201 [00:15<00:03, 14.18it/s]Loading weights:  75%|███████▍  | 150/201 [00:15<00:03, 14.40it/s]Loading weights:  78%|███████▊  | 157/201 [00:16<00:02, 14.99it/s]Loading weights:  83%|████████▎ | 166/201 [00:16<00:02, 14.73it/s]Loading weights:  87%|████████▋ | 175/201 [00:17<00:01, 16.12it/s]Loading weights:  92%|█████████▏| 184/201 [00:17<00:01, 16.08it/s]Loading weights:  96%|█████████▌| 193/201 [00:18<00:00, 16.61it/s]Loading weights: 100%|██████████| 201/201 [00:18<00:00, 10.90it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/201 [00:00<00:01, 139.48it/s]Loading weights:  25%|██▌       | 51/201 [00:00<00:00, 264.46it/s]Loading weights:  47%|████▋     | 94/201 [00:00<00:00, 327.88it/s]Loading weights:  69%|██████▉   | 139/201 [00:00<00:00, 356.81it/s]Loading weights:  90%|█████████ | 181/201 [00:00<00:00, 361.89it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 350.27it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 23/200 [00:00<00:00, 195.98it/s]Loading weights:  38%|███▊      | 75/200 [00:00<00:00, 332.25it/s]Loading weights:  58%|█████▊    | 116/200 [00:00<00:00, 355.90it/s]Loading weights:  80%|████████  | 161/200 [00:00<00:00, 388.91it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 370.86it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /tmp/vp-full-bWyeb1/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42-smoke/wandb/run-20261202_062355-ac6b702a28124e71b40dfc6c0f4b7b71
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run vp37-rho-ppo-actor-full-critic-r16-s42-smoke
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ac6b702a28124e71b40dfc6c0f4b7b71
+[transformers] Both `min_new_tokens` (=0) and `min_length`(=0) seem to have been set. `min_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `min_new_tokens` (=0) and `min_length`(=0) seem to have been set. `min_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+wandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁
+wandb:        actor_refresh_seconds █▁
+wandb:         actor_update_seconds █▁
+wandb:          allocated_bytes_end ▁▁
+wandb:                    approx_kl █▁
+wandb:     budget/iteration_seconds ▁█
+wandb:      budget/mc_continuations ▁▁
+wandb:         budget/mc_expansions ▁▁
+wandb:             budget/mc_tokens ▁▁
+wandb: budget/primary_continuations ▁█
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 0.0
+wandb:        actor_refresh_seconds 1e-05
+wandb:         actor_update_seconds 19.12135
+wandb:          allocated_bytes_end 21901687296
+wandb:                    approx_kl 0.00398
+wandb:     budget/iteration_seconds 521.74045
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 256
+wandb:                          +67 ...
+wandb: 
+wandb: 🚀 View run vp37-rho-ppo-actor-full-critic-r16-s42-smoke at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ac6b702a28124e71b40dfc6c0f4b7b71
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /tmp/vp-full-bWyeb1/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42-smoke/wandb/run-20261202_062355-ac6b702a28124e71b40dfc6c0f4b7b71/logs
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /tmp/vp-full-bWyeb1/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42-smoke/exported-test/test/wandb/run-20261202_064332-57113f4677fe4240b54f8a2a55688544
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run vp37-rho-ppo-actor-full-critic-r16-s42-smoke-test
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/57113f4677fe4240b54f8a2a55688544
+wandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:         eval/test/num_examples ▁
+wandb:            eval/test/pass_at_1 ▁
+wandb: eval/test/round_std_population ▁
+wandb:     eval/test/rounds_completed ▁
+wandb:          eval/test/total_count ▁
+wandb:                      iteration ▁
+wandb: 
+wandb: Run summary:
+wandb:         eval/test/num_examples 1319
+wandb:            eval/test/pass_at_1 0.40082
+wandb: eval/test/round_std_population 0.00657
+wandb:     eval/test/rounds_completed 16
+wandb:          eval/test/total_count 21104
+wandb:                      iteration 0
+wandb: 
+wandb: 🚀 View run vp37-rho-ppo-actor-full-critic-r16-s42-smoke-test at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/57113f4677fe4240b54f8a2a55688544
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /tmp/vp-full-bWyeb1/training/pace_ice/vp37-rho-ppo-actor-full-critic-r16-s42-smoke/exported-test/test/wandb/run-20261202_064332-57113f4677fe4240b54f8a2a55688544/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-28-0: task 0: Killed

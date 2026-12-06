@@ -60,6 +60,38 @@ def apply_lora(
     return wrapped
 
 
+def active_lora_factors(model):
+    """Return the trainable A/B pairs of a standard, single-adapter PEFT model."""
+    factors = []
+    for layer in model.modules():
+        if isinstance(layer, LoraLayer):
+            (name,) = layer.active_adapters
+            assert not layer.disable_adapters and not layer.merged
+            assert not layer.use_dora[name]
+            a, b = layer.lora_A[name].weight, layer.lora_B[name].weight
+            assert 1 < a.shape[0] == b.shape[1]
+            assert a.requires_grad and b.requires_grad
+            factors.append((a, b))
+    assert factors, "Rényi-2 regularization requires active LoRA adapters"
+    return factors
+
+
+def renyi2_penalty(factors):
+    """Mean negative log effective rank of the LoRA updates."""
+    with torch.autocast(device_type=factors[0][0].device.type, enabled=False):
+        terms = []
+        for a, b in factors:
+            a, b = a.float(), b.float()
+            gram = (b.T @ b) @ (a @ a.T)
+            energy = gram.trace()
+            energy_squared = (gram * gram.T).sum()
+            terms.append(
+                energy_squared.clamp_min(1e-12).log()
+                - 2 * energy.clamp_min(1e-12).log()
+            )
+        return torch.stack(terms).mean()
+
+
 def _primitive(value):
     """Normalize configs deterministically; reject opaque checkpoint objects."""
     if isinstance(value, Enum):

@@ -6,7 +6,9 @@ from pathlib import Path
 
 from algorithms.base import AlgorithmConfig
 from algorithms.grpo import GRPOConfig
+from algorithms.ppo import PPOConfig
 from algorithms.rloo import RLOOConfig
+from algorithms.vineppo import VinePPOConfig
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -55,6 +57,7 @@ class PPOTrainerConfig:
     truncation_reward: float = -1.0
     seed: int = 0
     checkpoint_every: int = 1
+    renyi2_coef: float | None = None
 
     def __post_init__(self) -> None:
         for name in (
@@ -93,3 +96,6 @@ class PPOTrainerConfig:
             raise ValueError("kl_coef must be nonnegative")
         if self.max_grad_norm <= 0:
             raise ValueError("max_grad_norm must be positive")
+        if self.renyi2_coef is not None:
+            assert isinstance(self.algorithm_config, (PPOConfig, VinePPOConfig))
+            assert isfinite(self.renyi2_coef) and self.renyi2_coef >= 0

@@ -18,3 +18,39 @@ wandb: Run `wandb offline` to turn off syncing.
 wandb: Syncing run vp37-olmo-ppo-actor-r4-critic-r16-s42
 wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
 wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0de72c36c9e94fd3a41208ff53538d6e
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ██▂▂▂▁▁▄▁▁▂▁▁▁▂▁▁▁▁▁▆▁▂▁▁▁▁▁▁▃▁▁▁▁▁▁▁▁▁▁
+wandb:         actor_update_seconds ▅▁▆▂▇▁▇▃▂▁▃▂▂▂▇▂▂▂▂▇▂▅▂▂▃█▅▂▆▂▂▂▇▇▂▄▂▁▁▁
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▄▂▄▃▅▆▇▆▃█▄▂▆▄▃▅▂▄▇▅▆▁▁▄▆▂▄▂▃▄▅▃▅▄▂▄▄▂▄▄
+wandb:     budget/iteration_seconds ▁▁▁▁▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇▇██
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▁▁▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇▇███
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.15809
+wandb:         actor_update_seconds 35.55288
+wandb:          allocated_bytes_end 43569331712
+wandb:                    approx_kl 0.00023
+wandb:     budget/iteration_seconds 6100.00932
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 6400
+wandb:                          +72 ...
+wandb: 
+wandb: 🚀 View run vp37-olmo-ppo-actor-r4-critic-r16-s42 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0de72c36c9e94fd3a41208ff53538d6e
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /tmp/vineppo-lora-7446424-4mHTY4/training/pace_ice/vp37-olmo-ppo-actor-r4-critic-r16-s42/attempt-0000/wandb/run-20261201_232918-0de72c36c9e94fd3a41208ff53538d6e/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-017-30-0: task 0: Killed

@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▌         | 11/201 [00:00<00:02, 74.18it/s]Loading weights:  12%|█▏        | 25/201 [00:00<00:01, 98.19it/s]Loading weights:  18%|█▊        | 36/201 [00:00<00:01, 85.93it/s]Loading weights:  27%|██▋       | 55/201 [00:00<00:01, 114.09it/s]Loading weights:  34%|███▍      | 68/201 [00:00<00:01, 112.74it/s]Loading weights:  43%|████▎     | 87/201 [00:00<00:00, 115.47it/s]Loading weights:  49%|████▉     | 99/201 [00:00<00:00, 112.58it/s]Loading weights:  56%|█████▌    | 112/201 [00:01<00:00, 104.34it/s]Loading weights:  61%|██████    | 123/201 [00:01<00:00, 88.38it/s] Loading weights:  66%|██████▌   | 133/201 [00:01<00:00, 83.57it/s]Loading weights:  73%|███████▎  | 147/201 [00:01<00:00, 94.77it/s]Loading weights:  78%|███████▊  | 157/201 [00:01<00:00, 79.95it/s]Loading weights:  84%|████████▍ | 169/201 [00:01<00:00, 87.69it/s]Loading weights:  91%|█████████ | 182/201 [00:01<00:00, 92.84it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 101.84it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13478.75it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 23/200 [00:00<00:00, 219.99it/s]Loading weights:  40%|████      | 80/200 [00:00<00:00, 405.48it/s]Loading weights:  64%|██████▍   | 129/200 [00:00<00:00, 429.95it/s]Loading weights:  87%|████████▋ | 174/200 [00:00<00:00, 416.43it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 418.44it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 7b0e7ec4792f4b7c8c9e10591812869f
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/value-replay-rho-ppo-full-s42-i650-30/wandb/run-20261202_045501-7b0e7ec4792f4b7c8c9e10591812869f
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run value-replay-rho-ppo-full-s42-i650-30
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/7b0e7ec4792f4b7c8c9e10591812869f
+wandb: updating run metadata; uploading summary
+wandb: updating run metadata
+wandb: uploading summary
+wandb: 
+wandb: Run summary:
+wandb:        completed_iteration 650
+wandb:    iteration_seconds_total 0
+wandb:        iterations_executed 0
+wandb:        iterations_measured 0
+wandb:                       mode train
+wandb:       peak_allocated_bytes 0
+wandb:        peak_reserved_bytes 0
+wandb:             sampled_tokens 0
+wandb:             schema_version 1
+wandb: warmup_iterations_excluded 0
+wandb: 
+wandb: 🚀 View run value-replay-rho-ppo-full-s42-i650-30 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/7b0e7ec4792f4b7c8c9e10591812869f
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/value-replay-rho-ppo-full-s42-i650-30/wandb/run-20261202_045501-7b0e7ec4792f4b7c8c9e10591812869f/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-18-0: task 0: Killed

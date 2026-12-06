@@ -13,6 +13,7 @@ from algorithms.grpo import grpo_loss
 from algorithms.rloo import rloo_loss
 from core.data import EpisodeWithAdvantages, collate
 from core.inference import token_logprobs
+from core.lora import apply_lora
 
 
 def test_clipping_values_and_gradients_for_both_advantage_signs():
@@ -216,6 +217,38 @@ def local_batch():
         yield actor, reference, batch
     finally:
         torch.set_num_threads(threads)
+
+
+def test_renyi2_calibration_preserves_updates_and_positive_weight_changes_them(
+    local_batch,
+):
+    base, _, batch = local_batch
+    initial = apply_lora(base, rank=2)
+    states = []
+    for coefficient in (None, 0.0, 0.01):
+        actor = deepcopy(initial)
+        optimizer = torch.optim.SGD(
+            (p for p in actor.parameters() if p.requires_grad), lr=0.01
+        )
+        history = update_actor(
+            actor,
+            optimizer,
+            batch,
+            epochs=2,
+            minibatch_size=5,
+            microbatch_size=2,
+            generator=torch.Generator().manual_seed(42),
+            renyi2_coef=coefficient,
+        )
+        states.append([p.detach() for p in actor.parameters() if p.requires_grad])
+        if coefficient is not None:
+            assert history[-1]["renyi2_grad_norm"] > 0
+            assert history[-1]["renyi2_weighted_grad_norm"] == pytest.approx(
+                coefficient * history[-1]["renyi2_grad_norm"]
+            )
+    for baseline, calibration in zip(*states[:2], strict=True):
+        torch.testing.assert_close(baseline, calibration, rtol=0, atol=0)
+    assert any(not torch.equal(a, b) for a, b in zip(states[0], states[2], strict=True))
 
 
 def test_variable_length_causal_alignment_and_loss_mask(local_batch):

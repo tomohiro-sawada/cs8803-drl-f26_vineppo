@@ -175,6 +175,11 @@ def parse_args(argv=None):
     )
     parser.add_argument("--kl-coef", type=float)
     parser.add_argument(
+        "--renyi2-coef",
+        type=float,
+        help="Actor LoRA penalty weight from iteration 2 (zero measures gradients only)",
+    )
+    parser.add_argument(
         "--lr-schedule", choices=("constant", POLYNOMIAL), default="constant"
     )
     parser.add_argument("--math-grader-workers", type=positive_int, default=1)
@@ -288,6 +293,16 @@ def parse_args(argv=None):
         parser.error("--critic-lora-rank requires --algorithm ppo")
     if args.warmup_iterations < 0 or not 0 <= args.seed < 2**64:
         parser.error("warmup must be nonnegative; seed must be in [0, 2**64)")
+    if args.renyi2_coef is not None and (
+        not math.isfinite(args.renyi2_coef)
+        or args.renyi2_coef < 0
+        or args.algorithm not in ("ppo", "vineppo")
+        or args.finetuning != "lora"
+        or args.lora_rank <= 1
+    ):
+        parser.error(
+            "--renyi2-coef requires a finite nonnegative weight and a PPO or VinePPO LoRA actor with rank > 1"
+        )
     if args.kl_coef is not None and (
         not math.isfinite(args.kl_coef) or args.kl_coef < 0
     ):
@@ -717,6 +732,7 @@ def trainer_config(args):
                 "max_sequence_length",
                 "max_new_tokens",
                 "kl_coef",
+                "renyi2_coef",
                 "seed",
             )
         },

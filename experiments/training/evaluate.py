@@ -40,6 +40,7 @@ from core.vllm_inference import (
     retire_adapter,
     stream_seed,
 )
+from experiments.training.equal_h100_cutoff import verify_winner
 from experiments.training.tracking import WandBTracker
 from runtime.checkpoint_actor import load_checkpoint_actor
 from runtime.checkpoints import file_identity, file_sha256
@@ -173,6 +174,7 @@ def parse_args(argv=None):
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
     parser.add_argument("--selection", type=Path)
+    parser.add_argument("--cutoff-selection", type=Path)
     parser.add_argument("--checkpoint-source", type=Path)
     parser.add_argument("--checkpoint-source-sha256")
     parser.add_argument("--rounds", type=positive_int, default=16)
@@ -190,6 +192,11 @@ def parse_args(argv=None):
     for name in ("entity", "group", "name"):
         parser.add_argument(f"--wandb-{name}")
     args = parser.parse_args(argv)
+    if args.cutoff_selection is not None and (
+        args.split != "test" or args.selection is not None or args.baseline
+        or (args.backend, args.num_workers, args.expected_gpu) != ("vllm", 1, "H100")
+    ):
+        parser.error("--cutoff-selection requires a single H100 vLLM test and is exclusive")
     if args.split == "validation" and (
         (args.checkpoint is None) != args.baseline or args.selection is not None
     ):
@@ -205,7 +212,7 @@ def parse_args(argv=None):
             "--backend vllm requires --num-workers and --worker-dir, hf neither"
         )
     if args.split == "test" and (
-        (args.selection is None) != args.baseline
+        (args.selection is None and args.cutoff_selection is None) != args.baseline
         or args.checkpoint is not None
         or args.rounds != 16
     ):
@@ -470,20 +477,35 @@ def main(argv=None):
             "seed": args.seed,
             "batch_size": args.batch_size,
         }
-        selection = None
-        if args.selection is not None:
+        selection = candidate = cutoff = None
+        if args.cutoff_selection is not None:
+            selection, candidate = verify_winner(args.cutoff_selection)
+            assert selection["training_output"] == str(args.training_output)
+            assert task == "gsm8k" and profile.key == RHOMATH
+            validate_validation(candidate, task, args.training_output)
+            checkpoint = Path(candidate["checkpoint"]["path"]).resolve(strict=True)
+            cutoff = {
+                "path": str(args.cutoff_selection.resolve(strict=True)),
+                "sha256": file_sha256(args.cutoff_selection),
+            }
+        elif args.selection is not None:
             selection = json.loads(args.selection.read_text())
             assert selection["test_protocol"] == protocol, (
                 "Test CLI protocol differs from frozen selection"
             )
+            candidate = selection["best"]
             checkpoint = selected_checkpoint(
                 selection, task, args.training_output, verify_digest=False
             )
         elif not args.baseline:
             checkpoint = args.checkpoint.expanduser().resolve(strict=True)
+        if cutoff is not None:
+            assert selection["test_protocol"] == protocol, (
+                "Test CLI protocol differs from frozen selection"
+            )
         source = (
-            selection["best"]["checkpoint_source"]
-            if selection is not None
+            candidate["checkpoint_source"]
+            if candidate is not None
             else {
                 "path": str(args.training_output),
                 "metadata_sha256": file_sha256(args.training_output / "metadata.json"),
@@ -511,6 +533,8 @@ def main(argv=None):
                 model_path=model_path,
             )
             gpu = [worker["gpu"] for worker in workers]
+            if cutoff is not None:
+                assert all("H100" in device["name"] for device in gpu), "Expected H100"
         else:
             assert torch.cuda.is_available(), "CUDA required; no CPU fallback"
             assert torch.cuda.device_count() == 1, "Expose exactly one CUDA device"
@@ -550,8 +574,8 @@ def main(argv=None):
         else:
             checkpoint_identity = file_identity(checkpoint)
             expected_digest = (
-                selection["best"]["checkpoint"]["sha256"]
-                if selection is not None
+                candidate["checkpoint"]["sha256"]
+                if candidate is not None
                 else args.checkpoint_sha256
             )
             model, tokenizer, info = load_checkpoint_actor(
@@ -630,7 +654,7 @@ def main(argv=None):
                 return PaperGenerator(model, tokenizer, profile)
 
         if selection is not None:
-            assert checkpoint_info == selection["best"]["checkpoint"], (
+            assert checkpoint_info == candidate["checkpoint"], (
                 "Selected checkpoint identity mismatch"
             )
         examples, dataset = load_examples(dataset_path, task, args.split)
@@ -653,6 +677,8 @@ def main(argv=None):
             "training_run": training_run,
             "checkpoint_source": source,
         } | identity
+        if cutoff is not None:
+            base["cutoff_selection"] = cutoff
         deviations = [
             "Sequential seeded rounds of one sample per question",
             "No bitwise parity claim",
@@ -716,7 +742,7 @@ def main(argv=None):
                     identity,
                     formatter=partial(profile.format, tokenizer),
                 )
-            tracker.log_evaluation(result, selection=selection)
+            tracker.log_evaluation(result, selection=selection if cutoff is None else None)
         write_json(args.output / "result.json", result)
         return result
     except BaseException as error:

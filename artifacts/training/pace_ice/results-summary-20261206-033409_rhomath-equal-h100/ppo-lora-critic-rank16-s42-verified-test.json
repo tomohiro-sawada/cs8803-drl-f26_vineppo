@@ -1,0 +1,68 @@
+{
+  "result": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/result.json",
+  "result_sha256": "239512e5f89d726446f7c197494ea0e90be94ed855dbdcf1d64d8df129b0ce73",
+  "cutoff_selection": "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/artifacts/training/pace_ice/results-summary-20261206-033409_rhomath-equal-h100/ppo-lora-critic-rank16-s42-cutoff.json",
+  "cutoff_selection_sha256": "620991f137df20cd30fbb7450747d12eb40ee878af5906f27486315414e83a19",
+  "provenance_sha256": "cb0b51b0ade413f529a35c290bc6aaa4de3d69c2f753ebf284db349a49755652",
+  "rounds_sha256": {
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-00/records.jsonl": "4e6232b269052f10c0bb7f55bab19d692bad8540396ef5833c5ec1160a57445d",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-01/records.jsonl": "1c4a6b8d8b2c5bbcef7f3ef203a48e98e63e01db68beb8ba8643d2393703f660",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-02/records.jsonl": "a8b792324459fa4860388ce06ed0dd4d8e1a067b92ab288fd855668bf6e7f8e3",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-03/records.jsonl": "09cfd9f9664b320a361d7c82791b6258fff83770eda9362e9869a82d0a86d722",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-04/records.jsonl": "df5cc70951029304eaeaf774c5e584fea29af718b947fd45ca788456dc388d1a",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-05/records.jsonl": "1c72b3b9ab56acb87f65e98f7c58653d2e79e368bb3deccbfaf43cfbcc376923",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-06/records.jsonl": "ff8dc70493ab52f41a78ab5649b4b86fecf8e5d2639fefaa808ce2bfcfd56a2b",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-07/records.jsonl": "b5d57d6d9abe4462c5a3eeee31dc33329cd7febf218447f841c117a6185bd919",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-08/records.jsonl": "85c5f74453b52c57d615cf3a99c0bdb1b71f0314d0fe06665740fe47a008ade2",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-09/records.jsonl": "5f046b080030d618ac01215149519d49fae10ba3f6e792486e69338c85bbbc89",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-10/records.jsonl": "d6a3dc3a592ceac84ba04ddac88f62b3d714af88bd291ec92fbf338f28706a73",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-11/records.jsonl": "b988d0637872fcfddf7cc492b5cefca87bb44b88ba61a8915f2f5547b1e02eb2",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-12/records.jsonl": "42024df6ee5db725613cb7bfd195964202eb42f6e6a9fe956039d30f7888110a",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-13/records.jsonl": "82eb079df43b84c10d85ec61ce12f73e7e00244c8ddbec3a0faf17e366895bb7",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-14/records.jsonl": "e4b66adfc6845d7c6b61132ce711d2f470142d70e30b33da35e59ad4ef47c1e1",
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/evaluations/test-selected/round-15/records.jsonl": "d9db8ebb7157cb1748074d0a80c4ca26aed6bb117b43607b452faab92c432b12"
+  },
+  "strict_pass_at_1": 0.542598559514784,
+  "checkpoint": {
+    "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/attempt-0000/checkpoints/iteration-650.pt",
+    "sha256": "31fd91fafc12b09e2b6970130b40fec0246772096e837fc42e8ecfcded2a6f4f",
+    "iteration": 650
+  },
+  "protocol": {
+    "temperature": 0.35,
+    "top_p": 0.9,
+    "top_k": 0,
+    "max_new_tokens": 1024,
+    "context_size": 2047,
+    "num_samples": 1,
+    "prompt": "[MATH_TASK] Problem:\n{question}\n\nSolution:",
+    "stop": "\n\n\nProblem:",
+    "stop_policy": "server-side stop string",
+    "seed_policy": "sha256(seed, question counter across rounds) per request",
+    "accuracy_policy": "mean Pass@1; no truncation penalty",
+    "backend": "vllm",
+    "rounds": 16,
+    "seed": 42,
+    "batch_size": 256
+  },
+  "dataset": {
+    "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/datasets/gsm8k",
+    "fingerprint": "23d99c6f5f132d12",
+    "rows": 1319,
+    "examples_sha256": "2757a9cc87870fb8ac52150e08b6022471bc47614f4ab4da7b1a85e4b9e85d1e"
+  },
+  "gpu": [
+    {
+      "name": "NVIDIA H100 80GB HBM3",
+      "uuid": "GPU-0e8378a4-83ff-18b9-6c97-9c5dc2cfad8a",
+      "total_memory": 85064286208,
+      "driver": "615.71.09"
+    }
+  ],
+  "strict_pass_at_1_ci_pp": [
+    54.2598559514784,
+    51.85845558237363,
+    56.66125632058316
+  ],
+  "historical_receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-650-s42-30/test-complete.json"
+}

@@ -25,6 +25,7 @@ from algorithms.restem import restem_loss
 from algorithms.rloo import rloo_loss
 from core.data import PolicyGradientBatch, TrainBatch
 from core.inference import token_logprobs
+from core.lora import active_lora_factors, renyi2_penalty
 from core.optimization import assert_fp32_optimizer_state, trainable_fp32_parameters
 
 
@@ -122,6 +123,7 @@ def update_actor(
     max_grad_norm: float = 1.0,
     generator: torch.Generator | None = None,
     objective: Literal["ppo", "grpo", "rloo", "restem"] = "ppo",
+    renyi2_coef: float | None = None,
 ) -> list[dict[str, float]]:
     """Shuffle fixed data each epoch; return pre-step diagnostics per optimizer step.
 
@@ -173,6 +175,11 @@ def update_actor(
     assert parameters and {id(p) for p in owned} == {id(p) for p in parameters}, (
         "Optimizer must own exactly the trainable actor parameters"
     )
+    if renyi2_coef is not None:
+        assert objective == "ppo" and isfinite(renyi2_coef) and renyi2_coef >= 0
+        factors = active_lora_factors(actor)
+        adapter_parameters = [p for pair in factors for p in pair]
+        assert {id(p) for p in adapter_parameters} == {id(p) for p in parameters}
     assert_fp32_optimizer_state(optimizer.state)
     device = parameters[0].device
     assert all(p.device == device for p in parameters), "Single-device update only"
@@ -220,6 +227,27 @@ def update_actor(
                 assert supervised or metrics["ratio_mean"] <= 10, (
                     "Mean policy ratio exceeds upstream safety threshold 10"
                 )
+                if renyi2_coef is not None:
+                    penalty = renyi2_penalty(factors)
+                    gradients = torch.autograd.grad(penalty, adapter_parameters)
+                    actor_norm = torch.stack(
+                        [p.grad.norm() for p in adapter_parameters]
+                    ).norm()
+                    penalty_norm = torch.stack(
+                        [grad.norm() for grad in gradients]
+                    ).norm()
+                    assert torch.isfinite(penalty) and torch.isfinite(penalty_norm)
+                    metrics["renyi2_penalty"] = penalty.item()
+                    metrics["renyi2_actor_grad_norm"] = actor_norm.item()
+                    metrics["renyi2_grad_norm"] = penalty_norm.item()
+                    metrics["renyi2_weighted_grad_norm"] = (
+                        renyi2_coef * penalty_norm.item()
+                    )
+                    if renyi2_coef:
+                        for parameter, gradient in zip(
+                            adapter_parameters, gradients, strict=True
+                        ):
+                            parameter.grad.add_(gradient, alpha=renyi2_coef)
                 norm = torch.nn.utils.clip_grad_norm_(
                     parameters, max_grad_norm, error_if_nonfinite=True
                 )

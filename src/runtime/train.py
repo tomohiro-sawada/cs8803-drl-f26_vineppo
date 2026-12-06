@@ -856,6 +856,8 @@ class PPOTrainer:
             max_grad_norm=self.config.max_grad_norm,
             generator=self._generator,
             objective=objective,
+            # Use the first rollout iteration to move away from zero initialization.
+            renyi2_coef=self.config.renyi2_coef if self.iteration >= 1 else None,
         )
 
     def update_value(self, batch: CriticBatch) -> list[dict[str, float]]:
@@ -877,6 +879,8 @@ class PPOTrainer:
 
     def _config_state(self) -> dict:
         state = asdict(self.config)
+        if self.config.renyi2_coef is None:
+            del state["renyi2_coef"]
         state["checkpoint_dir"] = str(self.config.checkpoint_dir)
         algorithm = type(self.config.algorithm_config)
         if (
