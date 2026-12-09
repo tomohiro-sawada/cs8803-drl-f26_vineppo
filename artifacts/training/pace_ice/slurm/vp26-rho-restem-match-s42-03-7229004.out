@@ -1,0 +1,34 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 16:18:13
+Job ID:    7229004
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-rho-restem-match-s42-03
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/frozen-lora.pt: 4400347131 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-1.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-2.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-3.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-4.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-5.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-6.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-7.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-8.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-9.pt: 202459344 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000/checkpoints/iteration-10.pt: 202459344 bytes (checkpoint history)
+Completed iteration 10; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-restem-match-s42-03/attempt-0000
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 17:16:15
+Job ID:        7229004
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-rho-restem-match-s42-03
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=11:36:36,vmem=0,walltime=00:58:03,mem=497356K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------

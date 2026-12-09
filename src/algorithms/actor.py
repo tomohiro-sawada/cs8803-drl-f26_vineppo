@@ -21,9 +21,11 @@ from torch import Tensor
 from transformers import PreTrainedModel
 
 from algorithms.grpo import grpo_loss
+from algorithms.restem import restem_loss
 from algorithms.rloo import rloo_loss
-from core.data import PolicyGradientBatch
+from core.data import PolicyGradientBatch, TrainBatch
 from core.inference import token_logprobs
+from core.lora import active_lora_factors, renyi2_penalty
 from core.optimization import assert_fp32_optimizer_state, trainable_fp32_parameters
 
 
@@ -111,7 +113,7 @@ def actor_loss(
 def update_actor(
     actor: PreTrainedModel,
     optimizer: torch.optim.Optimizer,
-    batch: PolicyGradientBatch,
+    batch: TrainBatch,
     *,
     epochs: int,
     minibatch_size: int,
@@ -120,7 +122,8 @@ def update_actor(
     kl_coef: float = 1e-4,
     max_grad_norm: float = 1.0,
     generator: torch.Generator | None = None,
-    objective: Literal["ppo", "grpo", "rloo"] = "ppo",
+    objective: Literal["ppo", "grpo", "rloo", "restem"] = "ppo",
+    renyi2_coef: float | None = None,
 ) -> list[dict[str, float]]:
     """Shuffle fixed data each epoch; return pre-step diagnostics per optimizer step.
 
@@ -137,8 +140,10 @@ def update_actor(
     Scoring leaves the actor in eval mode (dropout off, autograd on).
     No DDP, AMP scaler, scheduler, reference model, or reward shaping lives here.
     """
-    assert objective in ("ppo", "grpo", "rloo"), "Unknown actor objective"
-    loss_fn = {"ppo": actor_loss, "grpo": grpo_loss, "rloo": rloo_loss}[objective]
+    assert objective in ("ppo", "grpo", "rloo", "restem"), "Unknown actor objective"
+    supervised = objective == "restem"
+    assert isinstance(batch, PolicyGradientBatch) != supervised
+    loss_fn = {"ppo": actor_loss, "grpo": grpo_loss, "rloo": rloo_loss}.get(objective)
     assert all(
         type(n) is int and n > 0 for n in (epochs, minibatch_size, microbatch_size)
     )
@@ -161,14 +166,20 @@ def update_actor(
         batch.response_mask
         & ~(batch.attention_mask[:, :-1] & batch.attention_mask[:, 1:])
     ).any()
-    for value in (batch.old_logprobs, batch.ref_logprobs, batch.advantages):
-        assert torch.isfinite(value[batch.response_mask]).all()
+    if not supervised:
+        for value in (batch.old_logprobs, batch.ref_logprobs, batch.advantages):
+            assert torch.isfinite(value[batch.response_mask]).all()
     parameters = trainable_fp32_parameters(actor)
     owned = [p for group in optimizer.param_groups for p in group["params"]]
     assert len(owned) == len({id(p) for p in owned}), "Duplicate optimizer parameters"
     assert parameters and {id(p) for p in owned} == {id(p) for p in parameters}, (
         "Optimizer must own exactly the trainable actor parameters"
     )
+    if renyi2_coef is not None:
+        assert objective == "ppo" and isfinite(renyi2_coef) and renyi2_coef >= 0
+        factors = active_lora_factors(actor)
+        adapter_parameters = [p for pair in factors for p in pair]
+        assert {id(p) for p in adapter_parameters} == {id(p) for p in parameters}
     assert_fp32_optimizer_state(optimizer.state)
     device = parameters[0].device
     assert all(p.device == device for p in parameters), "Single-device update only"
@@ -179,11 +190,12 @@ def update_actor(
             order = torch.randperm(size, generator=generator).to(batch.input_ids.device)
             for indices in order.split(minibatch_size):
                 mask = batch.response_mask[indices]
-                advantages = (
-                    normalize_advantages(batch.advantages[indices], mask)
-                    if objective == "ppo"
-                    else batch.advantages[indices].detach()
-                )
+                if not supervised:
+                    advantages = (
+                        normalize_advantages(batch.advantages[indices], mask)
+                        if objective == "ppo"
+                        else batch.advantages[indices].detach()
+                    )
                 tokens = int(mask.sum())
                 sequences = len(indices)
                 metrics: dict[str, float] = {}
@@ -194,23 +206,48 @@ def update_actor(
                         batch.input_ids[rows].to(device),
                         batch.attention_mask[rows].to(device),
                     )
-                    loss, info = loss_fn(
-                        current,
-                        batch.old_logprobs[rows].to(device),
-                        batch.ref_logprobs[rows].to(device),
-                        advantages[start : start + microbatch_size].to(device),
-                        batch.response_mask[rows].to(device),
-                        clip_eps=clip_eps,
-                        kl_coef=kl_coef,
-                        num_tokens=tokens,
-                        num_sequences=sequences,
-                    )
+                    response = batch.response_mask[rows].to(device)
+                    if supervised:
+                        loss, info = restem_loss(current, response, tokens)
+                    else:
+                        loss, info = loss_fn(
+                            current,
+                            batch.old_logprobs[rows].to(device),
+                            batch.ref_logprobs[rows].to(device),
+                            advantages[start : start + microbatch_size].to(device),
+                            response,
+                            clip_eps=clip_eps,
+                            kl_coef=kl_coef,
+                            num_tokens=tokens,
+                            num_sequences=sequences,
+                        )
                     loss.backward()
                     for key, value in info.items():
                         metrics[key] = metrics.get(key, 0.0) + value.item()
-                assert metrics["ratio_mean"] <= 10, (
+                assert supervised or metrics["ratio_mean"] <= 10, (
                     "Mean policy ratio exceeds upstream safety threshold 10"
                 )
+                if renyi2_coef is not None:
+                    penalty = renyi2_penalty(factors)
+                    gradients = torch.autograd.grad(penalty, adapter_parameters)
+                    actor_norm = torch.stack(
+                        [p.grad.norm() for p in adapter_parameters]
+                    ).norm()
+                    penalty_norm = torch.stack(
+                        [grad.norm() for grad in gradients]
+                    ).norm()
+                    assert torch.isfinite(penalty) and torch.isfinite(penalty_norm)
+                    metrics["renyi2_penalty"] = penalty.item()
+                    metrics["renyi2_actor_grad_norm"] = actor_norm.item()
+                    metrics["renyi2_grad_norm"] = penalty_norm.item()
+                    metrics["renyi2_weighted_grad_norm"] = (
+                        renyi2_coef * penalty_norm.item()
+                    )
+                    if renyi2_coef:
+                        for parameter, gradient in zip(
+                            adapter_parameters, gradients, strict=True
+                        ):
+                            parameter.grad.add_(gradient, alpha=renyi2_coef)
                 norm = torch.nn.utils.clip_grad_norm_(
                     parameters, max_grad_norm, error_if_nonfinite=True
                 )

@@ -1,0 +1,979 @@
+{
+  "runs": [
+    {
+      "algorithm": "ppo",
+      "rank": 1,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-ppo-actor-r1-critic-r16-s42",
+      "status": "complete",
+      "slurm": [
+        "7475783"
+      ],
+      "selected": 200,
+      "strict": [
+        44.89196360879454,
+        42.63015941412368,
+        47.153767803465406
+      ],
+      "training_hours": 1.145989416766032,
+      "checkpoint_seconds": 22.737228272482753,
+      "primary_tokens": 2645151,
+      "mc_tokens": 0,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a81a67cf6dab452c97e9100daed02fa1"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ed8b2a29649942108fb06a12e73e69cf",
+      "checkpoint_sha256": "e0428e8eedefe67c229c1b3adb4b0845c194596880af2d18598e62e47c84c6ea",
+      "selection_sha256": "e6965a71486368f6223625a6858f7bd64b4f015b6ae972d03fa4c8784df8dd9b",
+      "test_result_sha256": "9eda11c19af9c7fffdd4558f712033a61d8ea14e9aede1896ebd8063423eff61",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-ppo-actor-r1-critic-r16-s42",
+        "bytes": 5736917213,
+        "files": 205,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-ppo-actor-r1-critic-r16-s42-7475783.out",
+        "slurm_id": "7475783"
+      },
+      "strict_delta_vs_rank16": [
+        -3.956595905989386,
+        -5.316061948572353,
+        -2.597129863406419
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 4,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp37-rho-ppo-actor-r4-critic-r16-s42",
+      "status": "complete",
+      "slurm": [
+        "7446421"
+      ],
+      "selected": 175,
+      "strict": [
+        46.42721758908264,
+        44.13399319296635,
+        48.720441985198924
+      ],
+      "training_hours": 1.125160348317198,
+      "checkpoint_seconds": 23.698506048880517,
+      "primary_tokens": 2605017,
+      "mc_tokens": 0,
+      "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/169113ab97c9498e9962a16af7c3f170"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/56116fb2eac8410fbe69488567f55c57",
+      "checkpoint_sha256": "3a39b263331f9617af7dc705fdca0e359846b1b618a103dafb875bc9ec962021",
+      "selection_sha256": "6ce70bf255bdc3140e4ae642d6bc36499778d6648f693ee64bacfdd0bb0647d5",
+      "test_result_sha256": "e49686e050f89a7b4a381245f7c07e423fff3169eb1b61d6061efd934c5d64a9",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-rho-ppo-actor-r4-critic-r16-s42",
+        "bytes": 5973768928,
+        "files": 205,
+        "receipt": "artifacts/training/pace_ice/slurm/vp37-rho-ppo-actor-r4-critic-r16-s42-7446421.out",
+        "slurm_id": "7446421"
+      },
+      "strict_delta_vs_rank16": [
+        -2.421341925701289,
+        -3.6953433625221987,
+        -1.1473404888803795
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 16,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30",
+      "status": "complete",
+      "slurm": [
+        "7293227"
+      ],
+      "selected": 175,
+      "strict": [
+        48.84855951478393,
+        46.538173654834516,
+        51.15894537473334
+      ],
+      "training_hours": 1.128159208927795,
+      "checkpoint_seconds": 33.77849902654998,
+      "primary_tokens": 2693281,
+      "mc_tokens": 0,
+      "commit": "95de38c55302d3d2d1a59de5635050b2a90a97eb",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4a6e9bc74810491fab4712c0d2c2cc0e"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ab36960b3b354df8b48378e31f0e16c5",
+      "checkpoint_sha256": "c8a748870cc7e3516ebd82162560b886bc0018e0055d8a6c3090231344c4908d",
+      "selection_sha256": "d6d8ff9ea24954dd3bddd32c9e805752548296d72904951a514b410ac58e96ea",
+      "test_result_sha256": "1424935cd27cb79a0a1ec4dc87c2366f3b2c2b265fc11115726db7befece8f8e",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s42-30",
+        "bytes": 2520192927,
+        "files": 208,
+        "receipt": "artifacts/training/pace_ice/slurm/vp32-arc-rho-ppo-rank16-s42-7293228.out",
+        "slurm_id": "7293228"
+      },
+      "strict_delta_vs_rank16": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 64,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp37-rho-ppo-actor-r64-critic-r16-s42",
+      "status": "complete",
+      "slurm": [
+        "7446309"
+      ],
+      "selected": 200,
+      "strict": [
+        46.607278241091734,
+        44.28531871286546,
+        48.929237769318014
+      ],
+      "training_hours": 1.050440865328225,
+      "checkpoint_seconds": 41.08013934083283,
+      "primary_tokens": 2523687,
+      "mc_tokens": 0,
+      "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d234d3587c3d419fa0630905b5f8fa84"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a8e6d848406d42efb1f08e58a13c5272",
+      "checkpoint_sha256": "5cf1cc6f9e0d4ebe16e7404d9e917bd5179b5019de0983b7aa15fb6340e02616",
+      "selection_sha256": "b958f9a7b359bd8eb5526a95cb9cded5958cd9c944ce4c3ee0a6978fe2c29222",
+      "test_result_sha256": "8966889f91a06051dae59139c221c38280a4624bf2aaf58ca8c18a617f101ecd",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42",
+        "bytes": 10704752262,
+        "files": 205,
+        "receipt": "artifacts/training/pace_ice/slurm/vp37-rho-ppo-actor-r64-critic-r16-s42-7446309.out",
+        "slurm_id": "7446309"
+      },
+      "strict_delta_vs_rank16": [
+        -2.241281273692191,
+        -3.8266022858863415,
+        -0.6559602614980404
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 256,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp37-rho-ppo-actor-r256-critic-r16-s42",
+      "status": "complete",
+      "slurm": [
+        "7446310"
+      ],
+      "selected": 100,
+      "strict": [
+        37.85538286580743,
+        35.70730966019281,
+        40.00345607142204
+      ],
+      "training_hours": 1.3364285568737735,
+      "checkpoint_seconds": 96.15186524181627,
+      "primary_tokens": 2842923,
+      "mc_tokens": 0,
+      "commit": "c075665c0051f8a6cd2e97c797e55466c34993fb",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9977a5130b1341e4824884e064124b2c"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/c94fb87379a848a480a53b68689a33ff",
+      "checkpoint_sha256": "eb04be774a75ee493353e61807230c6e567e467527dc10c4d1d08caadb0aac95",
+      "selection_sha256": "601cfb91b8b4fc7daf0b77649f3ee3ae73592572caeecdb88c7fd72c90e46e35",
+      "test_result_sha256": "0134e0d34d833101c0069b941a0f50f0ce333ccd3d941d47021c5a98b8345de8",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp37-rho-ppo-actor-r256-critic-r16-s42",
+        "bytes": 25844335096,
+        "files": 205,
+        "receipt": "artifacts/training/pace_ice/slurm/vp37-rho-ppo-actor-r256-critic-r16-s42-7446310.out",
+        "slurm_id": "7446310"
+      },
+      "strict_delta_vs_rank16": [
+        -10.993176648976497,
+        -12.752153719950693,
+        -9.234199578002302
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 1,
+      "seed": 43,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-ppo-actor-r1-critic-r16-s43",
+      "status": "complete",
+      "slurm": [
+        "7475811"
+      ],
+      "selected": 200,
+      "strict": [
+        45.19996209249431,
+        42.948484987833986,
+        47.451439197154635
+      ],
+      "training_hours": 1.1370596455576985,
+      "checkpoint_seconds": 23.517528906464577,
+      "primary_tokens": 2665923,
+      "mc_tokens": 0,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ce6dba04d7e24febb68304162ff4218b"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/33d3e9f99be74ffb8d573388f752975c",
+      "checkpoint_sha256": "3a5a364acb012644d1bc4ab555258928f0b8b210172a7913ad34361354b2fb0d",
+      "selection_sha256": "0f03caef13b954d9ae8e5e58e5d126b1de904005720526049a2960775d779ad0",
+      "test_result_sha256": "ad60adcf134ce89e159b6d03263602f4e368dea6f41a43956fbfde447060de83",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-ppo-actor-r1-critic-r16-s43",
+        "bytes": 5737177385,
+        "files": 205,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-ppo-actor-r1-critic-r16-s43-7475811.out",
+        "slurm_id": "7475811"
+      },
+      "strict_delta_vs_rank16": [
+        -1.6205458680818803,
+        -3.049748668176884,
+        -0.1913430679868766
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 16,
+      "seed": 43,
+      "learning_rate": 1e-05,
+      "run": "handoff-rho-ppo-lora-critic-rank16-200-s43-30",
+      "status": "complete",
+      "slurm": [
+        "7298729"
+      ],
+      "selected": 200,
+      "strict": [
+        46.820507960576194,
+        44.52290872485611,
+        49.118107196296286
+      ],
+      "training_hours": 1.1276784389071528,
+      "checkpoint_seconds": 36.54768914333545,
+      "primary_tokens": 2611534,
+      "mc_tokens": 0,
+      "commit": "95de38c55302d3d2d1a59de5635050b2a90a97eb",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a193cdade8c4c659623e82fcf7b9501"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/2d4f7ef953ab482caecbb3e1dd89e426",
+      "checkpoint_sha256": "e9cf91565a7c804a1144ce9a3f8301a93a2205e2c375986ea30c695dc7087072",
+      "selection_sha256": "e651379e363f088ff0faabd1deaa318dd894664325197d3885fc5c20740b3c68",
+      "test_result_sha256": "5be37ad6185f0fe37c03a0eebd40c1ef0fd80bd65f2ae5aa2b4e0fcdf07f1c28",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s43-30",
+        "bytes": 2519713991,
+        "files": 208,
+        "receipt": "artifacts/training/pace_ice/slurm/vp32-arc-rho-ppo-rank16-s43-7298730.out",
+        "slurm_id": "7298730"
+      },
+      "strict_delta_vs_rank16": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 1,
+      "seed": 44,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-ppo-actor-r1-critic-r16-s44",
+      "status": "complete",
+      "slurm": [
+        "7475813"
+      ],
+      "selected": 175,
+      "strict": [
+        44.14802880970432,
+        41.93238428641486,
+        46.363673332993784
+      ],
+      "training_hours": 1.1052064065441825,
+      "checkpoint_seconds": 21.418562103062868,
+      "primary_tokens": 2684001,
+      "mc_tokens": 0,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/6d5a1b6ea8354c28b850cce1046341af"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/264aab06a45f4b218d7b02ac0d9c10cd",
+      "checkpoint_sha256": "3b3f4020f4d3682b0c895511aec7274ff5fa8ec20f49513e92c84acdd5e78df5",
+      "selection_sha256": "a2be5947faf8db2ede2402643687effccf2d01734bedb789322bf04abd92e2dc",
+      "test_result_sha256": "e9d3284d550ec2879d4cb3eae840a03a708b8a5c544bc458c37fe5967bdc6e06",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-ppo-actor-r1-critic-r16-s44",
+        "bytes": 5737178450,
+        "files": 205,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-ppo-actor-r1-critic-r16-s44-7475813.out",
+        "slurm_id": "7475813"
+      },
+      "strict_delta_vs_rank16": [
+        -3.9139499620924942,
+        -5.3929410837243115,
+        -2.434958840460678
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 16,
+      "seed": 44,
+      "learning_rate": 1e-05,
+      "run": "handoff-rho-ppo-lora-critic-rank16-200-s44-30",
+      "status": "complete",
+      "slurm": [
+        "7298731"
+      ],
+      "selected": 175,
+      "strict": [
+        48.06197877179682,
+        45.71522824615953,
+        50.40872929743409
+      ],
+      "training_hours": 1.1254628757135814,
+      "checkpoint_seconds": 33.96863902930636,
+      "primary_tokens": 2702405,
+      "mc_tokens": 0,
+      "commit": "95de38c55302d3d2d1a59de5635050b2a90a97eb",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/edf3aa9b370b43bf849a9c3b06995840"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ec083295e1954e5fa0ff01ce24b17019",
+      "checkpoint_sha256": "b32fdfa76f4a37e5ed7e8bcede7b0a3f9794413cc88c9caf6d386a4b7cf1621a",
+      "selection_sha256": "79b2f9353d0002bc70e270a75d8cf202177f7d14480befa7e91916402e59c870",
+      "test_result_sha256": "8a306e820a7d4c72723d24a169f89ec8716cf153b76bc42c17a262de06cbb7a9",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-lora-critic-rank16-200-s44-30",
+        "bytes": 2519932387,
+        "files": 208,
+        "receipt": "artifacts/training/pace_ice/slurm/vp32-arc-rho-ppo-rank16-s44-7298732.out",
+        "slurm_id": "7298732"
+      },
+      "strict_delta_vs_rank16": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 256,
+      "seed": 42,
+      "learning_rate": 2e-06,
+      "run": "vp38-rho-ppo-actor-r256-lr2e6-critic-r16-s42",
+      "status": "complete",
+      "slurm": [
+        "7475810"
+      ],
+      "selected": 200,
+      "strict": [
+        44.01535253980288,
+        41.68392710314821,
+        46.34677797645756
+      ],
+      "training_hours": 1.348669148095004,
+      "checkpoint_seconds": 102.17605425138026,
+      "primary_tokens": 2504935,
+      "mc_tokens": 0,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/7979a7ccc9f645ef98650ac5ed6f4259"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/b5b5fafdf2224c728b1300cb3dbb606a",
+      "checkpoint_sha256": "f25a559f10840d3d466c559ea164d96eeaf7897fe8e68facd2fe71a3a12d6e90",
+      "selection_sha256": "83f4350a4dd25bb89374ebac12d048241f4b415968134f09030d4cde9f0e8a60",
+      "test_result_sha256": "b2fd88483a520e8f97055bd6a962da0510b94786e335a7e8602b4da13971ea1d",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-ppo-actor-r256-lr2e6-critic-r16-s42",
+        "bytes": 10395334685,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-ppo-actor-r256-lr2e6-critic-r16-s42-7475810.out",
+        "slurm_id": "7475810"
+      },
+      "strict_delta_vs_rank16": [
+        -4.833206974981046,
+        -6.4660007643173145,
+        -3.200413185644778
+      ],
+      "strict_delta_vs_fixed_lr": [
+        6.159969673995451,
+        4.38702774524609,
+        7.932911602744812
+      ]
+    },
+    {
+      "algorithm": "ppo",
+      "rank": 1,
+      "seed": 42,
+      "learning_rate": 3e-05,
+      "run": "vp38-rho-ppo-actor-r1-lr3e5-critic-r16-s42",
+      "status": "complete",
+      "slurm": [
+        "7475922"
+      ],
+      "selected": 175,
+      "strict": [
+        45.81122062168309,
+        43.5143374010691,
+        48.10810384229708
+      ],
+      "training_hours": 1.0665007353411702,
+      "checkpoint_seconds": 22.513614655938,
+      "primary_tokens": 2584951,
+      "mc_tokens": 0,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/bae8302002944d698145228b712d9744"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a6d9af03b0064e178ccd2c3a7752d5f7",
+      "checkpoint_sha256": "6d5350e0b2e5e1219e8d2f27d68b63dfefdb42ab82578f89d1a5f890b42fc62f",
+      "selection_sha256": "1ffaa04e48fdba4d3ce8841b006c139a355e9472977fd9ab8edbc7e60ead71d4",
+      "test_result_sha256": "781e9f9cad6deccd4d223ae9529d5b6760003abbf9d3828f8490345aa352341f",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-ppo-actor-r1-lr3e5-critic-r16-s42",
+        "bytes": 5737354678,
+        "files": 205,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-ppo-actor-r1-lr3e5-critic-r16-s42-7475922.out",
+        "slurm_id": "7475922"
+      },
+      "strict_delta_vs_rank16": [
+        -3.0373388931008343,
+        -4.5346813687181085,
+        -1.5399964174835599
+      ],
+      "strict_delta_vs_fixed_lr": [
+        0.9192570128885519,
+        -0.502258952529412,
+        2.3407729783065157
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 1,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-vineppo-actor-r1-s42",
+      "status": "complete",
+      "slurm": [
+        "7475784"
+      ],
+      "selected": 200,
+      "strict": [
+        45.89177407126611,
+        43.56840644248703,
+        48.21514170004519
+      ],
+      "training_hours": 1.3801042330996522,
+      "checkpoint_seconds": 11.015631554182619,
+      "primary_tokens": 2582212,
+      "mc_tokens": 58482333,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f70849c3197147dabafa48a68c730c4c"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/931af4cd40d04c53ae93aba5ced495c6",
+      "checkpoint_sha256": "75d729050f99bc00cd99fa99a9600dd5e02999ce35f0585b574c3afb8e3ef8ef",
+      "selection_sha256": "71bb7a62415dd855eaec4a68532a88cda5277591ce7e313172bde4024d52f46c",
+      "test_result_sha256": "50e314ac8874fbbbf7dba847de0d42f9c99a8aa7b10b6b11b9a08ec56cd26ed5",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r1-s42",
+        "bytes": 4461903387,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r1-s42-7475784.out",
+        "slurm_id": "7475784"
+      },
+      "strict_delta_vs_rank16": [
+        -5.221758908263836,
+        -6.882805397774113,
+        -3.5607124187535604
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 4,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-vineppo-actor-r4-s42",
+      "status": "complete",
+      "slurm": [
+        "7475807"
+      ],
+      "selected": 200,
+      "strict": [
+        49.30344958301744,
+        46.93366756503452,
+        51.67323160100036
+      ],
+      "training_hours": 1.3825091292983982,
+      "checkpoint_seconds": 12.268116036662832,
+      "primary_tokens": 2677398,
+      "mc_tokens": 51839517,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4cc149889fa94b18888a1c1a6e7f7b23"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/81a90b14504e41258fac2ab3eafe511e",
+      "checkpoint_sha256": "53ca71cf8501182e82797163b6dc2332dd4fcc9f4e2660ba3102dcb06f70af5b",
+      "selection_sha256": "e07c8cc9247f4c756f809942212f50ee0634ef7f2a060ed5a09fd044173b8a12",
+      "test_result_sha256": "f69b850e6245ca03680d4382349f583e6235db807245a34261b7b28c1ca36964",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r4-s42",
+        "bytes": 4528911649,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r4-s42-7475807.out",
+        "slurm_id": "7475807"
+      },
+      "strict_delta_vs_rank16": [
+        -1.8100833965125094,
+        -3.3977980541416355,
+        -0.22236873888338352
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 16,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "handoff-rho-vineppo-200-s42-03",
+      "status": "complete",
+      "slurm": [
+        "7226480"
+      ],
+      "selected": 200,
+      "strict": [
+        51.11353297952995,
+        48.75487744765303,
+        53.47218851140687
+      ],
+      "training_hours": 1.3786663800699979,
+      "checkpoint_seconds": 109.2237513680011,
+      "primary_tokens": 2764012,
+      "mc_tokens": 52120683,
+      "commit": "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a4f52111cac94f24a6c2f2986452aa34"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a0b5f26f3c4c4bcd9f06880196fbb03f",
+      "checkpoint_sha256": "cfe74dd21207a217dd9d3dd0d9f1a60b330fbef6366b0614125870affe65e45d",
+      "selection_sha256": "1468855181c42a65d12fc611696e27a779ec7488715d3580ecd11637ad8348ec",
+      "test_result_sha256": "1784686d599cdd1b5605dd8c42da672be8ec880f5240f44b9f73764910a78d9a",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-200-s42-03",
+        "bytes": 4794602172,
+        "files": 212,
+        "receipt": "artifacts/training/pace_ice/slurm/vp26-arc-rho-vineppo-200-s42-03-7230112.out",
+        "slurm_id": "7230112"
+      },
+      "strict_delta_vs_rank16": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 64,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-vineppo-actor-r64-s42",
+      "status": "complete",
+      "slurm": [
+        "7475808"
+      ],
+      "selected": 200,
+      "strict": [
+        51.047194844579224,
+        48.71258101587132,
+        53.381808673287125
+      ],
+      "training_hours": 1.4363162163236283,
+      "checkpoint_seconds": 32.24206772260368,
+      "primary_tokens": 2776685,
+      "mc_tokens": 53830101,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/43f09ab3203b403a92ef8d14d8dc7d5a"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/f3e98082aaec4eefb45f61d89afa9560",
+      "checkpoint_sha256": "da5783661f70d141669bc3e35c17b9e9a83b6ae509ccb522643094fef70bfbd8",
+      "selection_sha256": "0152ac6a50b96fda0d14d6b466ee07f61cf4526f60c69e3acc94512fef9af864",
+      "test_result_sha256": "532b5e209e0e919492b9fb0a2165e63810eb6b73e6393683fded94c460f9216e",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r64-s42",
+        "bytes": 5854614440,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r64-s42-7475808.out",
+        "slurm_id": "7475808"
+      },
+      "strict_delta_vs_rank16": [
+        -0.06633813495072025,
+        -1.6674922063300581,
+        1.5348159364286178
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 256,
+      "seed": 42,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-vineppo-actor-r256-s42",
+      "status": "complete",
+      "slurm": [
+        "7475809"
+      ],
+      "selected": 200,
+      "strict": [
+        49.05231235784686,
+        46.71663201980239,
+        51.38799269589133
+      ],
+      "training_hours": 2.0781373123159734,
+      "checkpoint_seconds": 87.51742152730003,
+      "primary_tokens": 2870463,
+      "mc_tokens": 74018076,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a78da65f479a4780815bd046ce8a7e7e"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1f51e6f05faf4130b91d45cd3956c05b",
+      "checkpoint_sha256": "a83cb1878939f949a969cca3a68eadbc3ba3b5061b39c69aadca7d398181e6de",
+      "selection_sha256": "b790a80efe7d360567ca55cd2e24062317ec393ea2aa3a2f46ed540f54c11d1a",
+      "test_result_sha256": "224dfab58c3b948ff0ba9c559bbd8d8a936ebbf0f4ed7343c52ef7cccc9aa19d",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r256-s42",
+        "bytes": 10093715068,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r256-s42-7475809.out",
+        "slurm_id": "7475809"
+      },
+      "strict_delta_vs_rank16": [
+        -2.061220621683093,
+        -3.7686054273189913,
+        -0.3538358160471954
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 1,
+      "seed": 43,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-vineppo-actor-r1-s43",
+      "status": "complete",
+      "slurm": [
+        "7475812"
+      ],
+      "selected": 200,
+      "strict": [
+        46.59306292645944,
+        44.303302525944275,
+        48.8828233269746
+      ],
+      "training_hours": 1.3312377571308753,
+      "checkpoint_seconds": 11.120450225425884,
+      "primary_tokens": 2595620,
+      "mc_tokens": 48958957,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/aa3a51e9ec194c6a8bd84ec3a1038780"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/bc0908ec83a64cfba6dc7919e126db10",
+      "checkpoint_sha256": "7dbd866cbcd1d6ccd09f2f30b2d57afbbdf262c5ab7c1ebe26a0f9ca09feeb9d",
+      "selection_sha256": "76eacfb2f36965d8e897236f1a7b8de151a75bd3cad6e366606d667b25f6ff15",
+      "test_result_sha256": "387d59f8e89a58611d681ad0a923ff15a7c53614eb0879cfaee33ddccf8b0967",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r1-s43",
+        "bytes": 4462199346,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r1-s43-7475812.out",
+        "slurm_id": "7475812"
+      },
+      "strict_delta_vs_rank16": [
+        -4.804776345716452,
+        -6.467151980875865,
+        -3.142400710557039
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 16,
+      "seed": 43,
+      "learning_rate": 1e-05,
+      "run": "handoff-rho-vineppo-200-s43-03",
+      "status": "complete",
+      "slurm": [
+        "7226481"
+      ],
+      "selected": 200,
+      "strict": [
+        51.397839272175894,
+        49.04945530994161,
+        53.74622323441018
+      ],
+      "training_hours": 1.4204328430591138,
+      "checkpoint_seconds": 127.85757427307544,
+      "primary_tokens": 2818999,
+      "mc_tokens": 56020071,
+      "commit": "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/fcdd745e1fd14763a1289ad55c2af64a"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/56fd000649d84cc5a46eb95f7f6f955f",
+      "checkpoint_sha256": "2633582819657003916efd098609c5a88a8c6753c022be2b8fdbb3e44c044864",
+      "selection_sha256": "a5b85ca02d1e829b9ccb1307e376b00b7857b83d5fb8118d0dd8f8b38dd3e30f",
+      "test_result_sha256": "0096a287e231e5e3ccc40ec150c323a128c92385ebcc2095df1ea755d3ce664d",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-200-s43-03",
+        "bytes": 4795087980,
+        "files": 212,
+        "receipt": "artifacts/training/pace_ice/slurm/vp26-arc-rho-vineppo-200-s43-03-7230164.out",
+        "slurm_id": "7230164"
+      },
+      "strict_delta_vs_rank16": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 1,
+      "seed": 44,
+      "learning_rate": 1e-05,
+      "run": "vp38-rho-vineppo-actor-r1-s44",
+      "status": "complete",
+      "slurm": [
+        "7475814"
+      ],
+      "selected": 200,
+      "strict": [
+        46.668877937831695,
+        44.373972795563645,
+        48.963783080099745
+      ],
+      "training_hours": 1.334281322910942,
+      "checkpoint_seconds": 11.969157146289945,
+      "primary_tokens": 2653683,
+      "mc_tokens": 52991822,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/c59ca9f6f0064a83b035a57e1922a53c"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1712289851964c1998845b193159f9b0",
+      "checkpoint_sha256": "7eb6c36a46ff2c88e547cba72ca60770e1193ddf78ca924fadc0fd74d43c66a6",
+      "selection_sha256": "f5d08d4d06f6bbf0008ee7f68722ac1e36c1af8da62805d5ce1759aae3f79708",
+      "test_result_sha256": "fc356dc30d1097f74f7f14013d5f0bce7e7422dd5dd72c7e333f12aad8be7f51",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r1-s44",
+        "bytes": 4462456910,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r1-s44-7475814.out",
+        "slurm_id": "7475814"
+      },
+      "strict_delta_vs_rank16": [
+        -5.9988627748294165,
+        -7.516344343736576,
+        -4.481381205922257
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 16,
+      "seed": 44,
+      "learning_rate": 1e-05,
+      "run": "handoff-rho-vineppo-200-s44-03",
+      "status": "complete",
+      "slurm": [
+        "7226482"
+      ],
+      "selected": 200,
+      "strict": [
+        52.66774071266111,
+        50.30485178281784,
+        55.03062964250437
+      ],
+      "training_hours": 1.3729662913943887,
+      "checkpoint_seconds": 122.03465128369862,
+      "primary_tokens": 2750509,
+      "mc_tokens": 48957038,
+      "commit": "1c7ea5d8f758fdfd4fd6210fcd5914c56d4b871f",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1dcfccce20dd463c9ca441c62bc2fae9"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5ad189d6e1ae4af5bd82f7a8f5038e06",
+      "checkpoint_sha256": "82d8c001779048c1dbc969cebe1db652b0100a2d315135e7279dd24d7968ceaa",
+      "selection_sha256": "5b0f30954554df95e2ebddbf3f8adff159269958e415c342772f0dcde157bd5c",
+      "test_result_sha256": "fe875fc2847ba7b79bcd8f1240945eee30f4ae155135816363b2940bc56ff07c",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-200-s44-03",
+        "bytes": 4794794274,
+        "files": 212,
+        "receipt": "artifacts/training/pace_ice/slurm/vp26-arc-rho-vineppo-200-s44-03-7230236.out",
+        "slurm_id": "7230236"
+      },
+      "strict_delta_vs_rank16": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 256,
+      "seed": 42,
+      "learning_rate": 2e-06,
+      "run": "vp38-rho-vineppo-actor-r256-lr2e6-s42",
+      "status": "complete",
+      "slurm": [
+        "7475924"
+      ],
+      "selected": 175,
+      "strict": [
+        49.09969673995451,
+        46.75440961741425,
+        51.44498386249477
+      ],
+      "training_hours": 1.710755746347778,
+      "checkpoint_seconds": 87.0064880521968,
+      "primary_tokens": 2679556,
+      "mc_tokens": 52791451,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/211f49377e3d48479991e659a71d54e9"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/3337cbd7c9b245bab387cfbc1885dd10",
+      "checkpoint_sha256": "620b76bab95e63c94dd021f0f6d1a1b3c30d92c23f02bee5c20486da59329894",
+      "selection_sha256": "213f5c1e07285b57545788cd86755f823413d758e0da6337392acb43464294ab",
+      "test_result_sha256": "9b5dab6242cf64fe28248d5a249290f547c7ecfd6635f418830d0b2896082077",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r256-lr2e6-s42",
+        "bytes": 10092514888,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r256-lr2e6-s42-7475924.out",
+        "slurm_id": "7475924"
+      },
+      "strict_delta_vs_rank16": [
+        -2.013836239575436,
+        -3.658399010337938,
+        -0.3692734688129341
+      ],
+      "strict_delta_vs_fixed_lr": [
+        0.047384382107657316,
+        -1.7539870204093335,
+        1.848755784624648
+      ]
+    },
+    {
+      "algorithm": "vineppo",
+      "rank": 1,
+      "seed": 42,
+      "learning_rate": 3e-05,
+      "run": "vp38-rho-vineppo-actor-r1-lr3e5-s42",
+      "status": "complete",
+      "slurm": [
+        "7475923"
+      ],
+      "selected": 200,
+      "strict": [
+        51.5068233510235,
+        49.17052112837409,
+        53.843125573672914
+      ],
+      "training_hours": 1.3266461793099167,
+      "checkpoint_seconds": 12.312380091752857,
+      "primary_tokens": 2790855,
+      "mc_tokens": 49928644,
+      "commit": "5498ed295cdf1fafaf25f8ee028f78d098560797",
+      "wandb": [
+        "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/7ab154efd0544d07aa748068b3ad06ee"
+      ],
+      "test_wandb": "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/c95b3c533c694c28b7ee5bc8073da86b",
+      "checkpoint_sha256": "88adab885b8b5dcd97a3e50d28dfe3c6a6bcf7f5b71c49e4ae98af61e623f381",
+      "selection_sha256": "3694eb35da2ed9f566dc826fb61e8f9d0f0f74dd5ea2e7db9a2253bc33d309d9",
+      "test_result_sha256": "64ba1b65f81d84d8cf6d01f94c1cfccb432d16baf17508119b1cb65214b6e4e5",
+      "archive": {
+        "uri": "hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/vp38-rho-vineppo-actor-r1-lr3e5-s42",
+        "bytes": 4464213967,
+        "files": 199,
+        "receipt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/logs/vp38-rho-vineppo-actor-r1-lr3e5-s42-7475923.out",
+        "slurm_id": "7475923"
+      },
+      "strict_delta_vs_rank16": [
+        0.3932903714935558,
+        -1.2699497070267733,
+        2.056530450013885
+      ],
+      "strict_delta_vs_fixed_lr": [
+        5.615049279757392,
+        3.905874494086767,
+        7.324224065428017
+      ]
+    }
+  ],
+  "seed42_vineppo_minus_ppo": {
+    "1": [
+      0.9998104624715694,
+      -0.19229238371579888,
+      2.1919133086589375
+    ],
+    "4": [
+      2.876231993934799,
+      1.5474224528445115,
+      4.205041535025086
+    ],
+    "16": [
+      2.26497346474602,
+      0.704806400162205,
+      3.8251405293298344
+    ],
+    "64": [
+      4.43991660348749,
+      2.6825588654228225,
+      6.197274341552158
+    ],
+    "256": [
+      11.196929492039425,
+      9.348359373733166,
+      13.045499610345685
+    ]
+  },
+  "interaction_by_seed": {
+    "42": [
+      -1.2651630022744502,
+      -3.195717106818162,
+      0.6653911022692616
+    ],
+    "43": [
+      -3.184230477634572,
+      -5.156950405190644,
+      -1.2115105500784995
+    ],
+    "44": [
+      -2.0849128127369223,
+      -4.057229930013355,
+      -0.1125956954604889
+    ]
+  },
+  "interaction_three_seed_t_interval": [
+    -2.1781020975486483,
+    -4.570132174492327,
+    0.21392797939503128
+  ],
+  "lr_control_triggers": {
+    "both_rank1_lr3e5": true,
+    "vineppo_rank256_lr2e6": true
+  }
+}

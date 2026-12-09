@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 976, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/fa78a89/experiments/training/run.py", line 652, in main
+    args.expected_gpu is None or args.expected_gpu.casefold() in gpu.name.casefold()
+AssertionError: Expected GPU 'A40', found 'NVIDIA H100 80GB HBM3'
+srun: error: atl1-1-03-012-28-0: task 0: Exited with exit code 1

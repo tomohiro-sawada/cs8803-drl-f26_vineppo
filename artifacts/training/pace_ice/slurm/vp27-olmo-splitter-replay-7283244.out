@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 07:33:24
+Job ID:    7283244
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-olmo-splitter-replay
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+4c924f8
+dccc4945e551a62988916d0735c6be6588bd788cb236c4491293137b87e125d2  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/handoff-20261120/control-20/olmo-splitter-replay.py
+{"all_special_ids": [100257, 100277], "proxy_special_ids": [100257, 100258, 100259, 100260, 100264, 100265, 100276, 100277]}
+{"task": "math", "policy": "production", "samples": 512, "outcomes": {"stop: success": 498, "length: success": 7, "stop: AssertionError": 7}, "steps_mean": 22.3, "steps_median": 21, "steps_max": 108, "tokens_mean": 366.6, "mc_tokens_per_primary_token_estimate": 120.0}
+{"task": "gsm8k", "policy": "production", "samples": 512, "outcomes": {"stop: Step boundary at character N falls inside a sampled token": 411, "stop: success": 98, "length: Step boundary at character N falls inside a sampled token": 3}, "steps_mean": 1.1, "steps_median": 1.0, "steps_max": 6, "tokens_mean": 30.3, "mc_tokens_per_primary_token_estimate": 2.3}
+{"task": "gsm8k", "policy": "round-forward", "samples": 512, "outcomes": {"stop: success": 509, "length: success": 3}, "steps_mean": 9.4, "steps_median": 6.0, "steps_max": 134, "tokens_mean": 124.2, "mc_tokens_per_primary_token_estimate": 69.5}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 07:34:12
+Job ID:        7283244
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-olmo-splitter-replay
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:01:38,vmem=0,walltime=00:00:49,mem=396240K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

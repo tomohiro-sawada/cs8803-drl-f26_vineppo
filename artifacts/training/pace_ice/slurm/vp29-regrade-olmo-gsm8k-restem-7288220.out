@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 11:55:25
+Job ID:    7288220
+User ID:   tsawada7
+Account:   math
+Job name:  vp29-regrade-olmo-gsm8k-restem
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+0389489
+dfa1114fc92dfca2be7804046af23465637819ccec79f3ad7d5da4b97b5b057c  scripts/diagnostics/regrade_evaluation.py
+RestEM-vs-SFT
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-restem-match-s42-20/attempt-0000/evaluations/test-selected", "records": 21104, "stored_correct": 17830, "regraded_correct": 17830, "grades_changed": 0, "truncated": 78, "extracted": 20990, "lenient_correct": 18847, "unextracted_boxed": 26, "unextracted_lenient_correct": 30, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 187}}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-sft-10/test", "records": 21104, "stored_correct": 13010, "regraded_correct": 13010, "grades_changed": 0, "truncated": 69, "extracted": 17319, "lenient_correct": 17578, "unextracted_boxed": 3650, "unextracted_lenient_correct": 3134, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 165}}
+{"first_minus_second_points": {"stored": [22.84, 21.31, 24.37], "regraded": [22.84, 21.31, 24.37], "lenient": [6.01, 5.0, 7.02]}}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 11:55:31
+Job ID:        7288220
+User ID:       tsawada7
+Account:       math
+Job name:      vp29-regrade-olmo-gsm8k-restem
+Resources:     cpu=8,mem=24G,node=1
+Rsrc Used:     cput=00:00:48,vmem=0,walltime=00:00:06,mem=263324K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------

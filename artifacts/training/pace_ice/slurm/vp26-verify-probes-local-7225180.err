@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/9637623/scripts/remote_sync/hf_bucket_sync.py", line 160, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/9637623/scripts/remote_sync/hf_bucket_sync.py", line 156, in main
+    {"push": push, "verify": verify}[args.action](args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/9637623/scripts/remote_sync/hf_bucket_sync.py", line 126, in verify
+    with TemporaryDirectory(dir=node_local_tmpdir(), prefix="bucket-verify-") as tmp:
+                                ~~~~~~~~~~~~~~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/9637623/scripts/remote_sync/hf_bucket_sync.py", line 54, in node_local_tmpdir
+    assert fs in {"xfs", "ext4", "tmpfs", "ramfs", "btrfs", "overlay"}, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Verification requires node-local TMPDIR, got xfs
+xfs at /tmp

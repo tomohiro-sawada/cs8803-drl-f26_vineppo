@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 11:50:53
+Job ID:    7284132
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-arc-olmo3-gsm8k-restem-match-s42-20
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-olmo3-gsm8k-restem-match-s42-20: 242 files, 6625830127 bytes
+verified training/pace_ice/handoff-olmo3-gsm8k-restem-match-s42-20: 242 files, 6625830127 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 11:56:40
+Job ID:        7284132
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-arc-olmo3-gsm8k-restem-match-s42-20
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:17:18,vmem=0,walltime=00:05:46,mem=8230308K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:47:12
+Job ID:    7226702
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-archive-old-halts
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-frozen-test-defer-01: 73 files, 4620741545 bytes
+verified training/pace_ice/handoff-frozen-test-defer-01: 73 files, 4620741545 bytes
+pushed training/pace_ice/chain-smoke-vineppo-dedup-03: 35 files, 4755906623 bytes
+verified training/pace_ice/chain-smoke-vineppo-dedup-03: 35 files, 4755906623 bytes
+pushed training/pace_ice/chain-smoke-rloo-kl3e3-03: 35 files, 4755903878 bytes
+verified training/pace_ice/chain-smoke-rloo-kl3e3-03: 35 files, 4755903878 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:52:13
+Job ID:        7226702
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-archive-old-halts
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:15:03,vmem=0,walltime=00:05:01,mem=9000872K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-2
+---------------------------------------

@@ -24,6 +24,7 @@ class Tokenizer:
     bos_token_id = 1
     eos_token_id = 2
     all_special_ids = (1, 2, 3)
+    added_tokens_decoder = {}
 
     def __init__(self, *, prefixes=None):
         self.prefixes = prefixes
@@ -145,12 +146,11 @@ def test_assess_success_keeps_exact_ids(task, eos):
 @pytest.mark.parametrize(
     "ids,tokenizer,task,category,exception",
     [
-        ([4], Tokenizer(), "gsm8k", "inside_token", "AssertionError"),
         ([3, 5], Tokenizer(), "gsm8k", "special", "AssertionError"),
         ([2, 2], Tokenizer(), "gsm8k", "special", "AssertionError"),
         ([2], Tokenizer(), "gsm8k", "empty", "AssertionError"),
         ([], Tokenizer(), "gsm8k", "empty", "AssertionError"),
-        (tokens("x"), Tokenizer(), "math", "upstream_or_span", "AssertionError"),
+        (tokens("x"), Tokenizer(), "math", "upstream_or_span", "SplitterRejection"),
         (tokens("\n\n"), Tokenizer(), "gsm8k", "upstream_or_span", "AssertionError"),
     ],
 )
@@ -169,7 +169,12 @@ def test_only_production_assertion_and_valueerror_are_caught(monkeypatch):
     with pytest.raises(RuntimeError, match="infrastructure"):
         sampler.assess([2], Tokenizer(), task="gsm8k", eos_token_ids=[2])
     production.assert_called_once_with(
-        [2], ANY, dataset="gsm8k", eos_token_ids=[2], context_ids=()
+        [2],
+        ANY,
+        dataset="gsm8k",
+        eos_token_ids=[2],
+        context_ids=(),
+        context_special_ids=(),
     )
 
 
@@ -225,10 +230,10 @@ def test_batches_budgets_all_samples_and_metrics(tmp_path):
         assert record["token_ids"] == (tokens("ok") + [2] if index % 2 == 0 else [4])
         assert record["text"] == ("ok<eos>" if index % 2 == 0 else "a\nb")
     assert metrics["complete"] and metrics["total_samples"] == 8
-    assert metrics["success"] == metrics["failure"] == 4
-    assert metrics["rejection_frequency"] == 0.5
+    assert metrics["success"] == 8 and metrics["failure"] == 0
+    assert metrics["rejection_frequency"] == 0
     assert metrics["by_finish_reason"]["stop"]["success"] == 4
-    assert metrics["by_finish_reason"]["length"]["by_category"]["inside_token"] == 4
+    assert metrics["by_finish_reason"]["length"]["success"] == 4
     assert json.loads((tmp_path / "metrics.json").read_text()) == metrics
     assert not (tmp_path / "metrics.tmp").exists()
 

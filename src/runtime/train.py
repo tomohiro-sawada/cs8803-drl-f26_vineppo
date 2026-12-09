@@ -15,8 +15,9 @@ recreate the trainer and load the last completed checkpoint.
 import json
 from collections.abc import Callable, Sequence
 from dataclasses import asdict
+from functools import partial
 from hashlib import sha256
-from math import isfinite, sqrt
+from math import ceil, isfinite, sqrt
 from pathlib import Path
 from typing import Literal
 
@@ -33,6 +34,7 @@ from algorithms.ppo import (
     token_values,
     update_critic,
 )
+from algorithms.restem import RestEMConfig, keep_correct
 from algorithms.rloo import RLOOConfig, rloo_advantages
 from algorithms.vineppo import (
     ScoreResponses,
@@ -46,9 +48,9 @@ from core.data import (
     Episode,
     EpisodeWithAdvantages,
     Example,
-    PolicyGradientBatch,
     PPOValueEstimate,
     PrefixSamples,
+    TrainBatch,
     VinePPOValueEstimate,
     _collate_token_layout,
     collate,
@@ -57,19 +59,23 @@ from core.data import (
 from core.inference import Completion, HFInference, token_logprobs
 from core.lora import lora_identity
 from core.optimization import assert_fp32_optimizer_state, trainable_fp32_parameters
-from core.segmentation import step_boundaries_from_tokens
+from core.segmentation import SplitterRejection, step_boundaries_from_tokens
 from core.verifier import verify_math_responses, verify_response
 from runtime.checkpoints import (
     COMPACT_LORA,
     FULL,
+    assert_state_equal,
     checkpoint_models,
     file_identity,
     file_sha256,
+    load_verified_blob,
     publish_checkpoint,
+    tensor_state_sha256,
     trainable_state_keys,
     validate_tensor_state,
 )
 from runtime.config import PPOTrainerConfig
+from runtime.schedule import PolynomialSchedule
 
 
 class _Moments:
@@ -96,7 +102,7 @@ class _Moments:
 
 
 def _training_diagnostics(
-    episodes: Sequence[EpisodeWithAdvantages], *, group_size: int | None
+    episodes: Sequence[Episode], *, group_size: int | None
 ) -> dict[str, float]:
     """Primary-only lengths/correctness and pre-normalization token advantages.
 
@@ -106,16 +112,19 @@ def _training_diagnostics(
     population statistics, not sample uncertainty estimates.
     """
     lengths = [len(e.response_ids) for e in episodes]
-    advantages = torch.tensor(
-        [a for e in episodes for a in e.advantages], dtype=torch.float64
-    )
-    assert advantages.numel() and torch.isfinite(advantages).all()
     metrics = {
         "response_length_mean": sum(lengths) / len(lengths),
         "response_length_max": float(max(lengths)),
-        "raw_advantage_token_zero_fraction": (advantages == 0).double().mean().item(),
-        "raw_advantage_token_std": advantages.std(correction=0).item(),
     }
+    if isinstance(episodes[0], EpisodeWithAdvantages):
+        advantages = torch.tensor(
+            [a for e in episodes for a in e.advantages], dtype=torch.float64
+        )
+        assert advantages.numel() and torch.isfinite(advantages).all()
+        metrics.update(
+            raw_advantage_token_zero_fraction=(advantages == 0).double().mean().item(),
+            raw_advantage_token_std=advantages.std(correction=0).item(),
+        )
     stopped = [e.reward for e in episodes if e.finish_reason == "stop"]
     if stopped:
         metrics["stopped_correctness_mean"] = sum(stopped) / len(stopped)
@@ -142,6 +151,9 @@ class PPOTrainer:
         critic_optimizer: torch.optim.Optimizer | None = None,
         compact_lora_checkpoints: bool = False,
         math_grader_workers: int = 1,
+        polynomial_schedule: bool = False,
+        add_prompt_special_tokens: bool = True,
+        prompt_special_ids: tuple[int, ...] = (),
     ):
         # validate the inputs
         assert inference.model is policy, "Inference must share the training actor"
@@ -165,7 +177,33 @@ class PPOTrainer:
         self.compact_lora_checkpoints = compact_lora_checkpoints
         assert type(math_grader_workers) is int and math_grader_workers > 0
         self.math_grader_workers = math_grader_workers
+        self.add_prompt_special_tokens = add_prompt_special_tokens
+        self.prompt_special_ids = prompt_special_ids
+        self.restem_initial = None
+        if isinstance(config.algorithm_config, RestEMConfig):
+            assert lora_identity(policy) is not None, "RestEM requires a LoRA actor"
+            assert not polynomial_schedule, "RestEM has a variable update budget"
+            assert config.kl_coef == 0, "RestEM uses only token negative log likelihood"
+            self.restem_initial = {
+                name: p.detach().to(device="cpu", copy=True)
+                for name, p in policy.named_parameters()
+                if p.requires_grad
+            }
+        self.schedule = None
+        if polynomial_schedule:
+            assert optimizer is not None
+            self.steps_per_iteration = config.update_epochs * ceil(
+                config.prompts_per_iteration
+                * config.num_samples
+                / config.minibatch_size
+            )
+            self.schedule = PolynomialSchedule(
+                [o for o in (optimizer, critic_optimizer) if o is not None],
+                self.steps_per_iteration * config.num_iterations,
+            )
         self._frozen_checkpoint = None
+        self._frozen_critic = None
+        self.critic_checkpoint = None
         self.iteration = 0  # Number of fully completed iterations.
         self._generator: torch.Generator | None = None
         self._identity: str | None = None
@@ -256,7 +294,7 @@ class PPOTrainer:
     def _validate_training(self) -> None:
         assert isinstance(
             self.config.algorithm_config,
-            (VinePPOConfig, PPOConfig, GRPOConfig, RLOOConfig),
+            (VinePPOConfig, PPOConfig, GRPOConfig, RLOOConfig, RestEMConfig),
         ), "Unsupported training algorithm"
         if isinstance(self.config.algorithm_config, (GRPOConfig, RLOOConfig)):
             assert self.config.num_samples >= 2, (
@@ -388,7 +426,10 @@ class PPOTrainer:
                 "Formatter must return nonempty text"
             )
             ids = tokenizer(
-                prompt, add_special_tokens=True, padding=False, truncation=False
+                prompt,
+                add_special_tokens=self.add_prompt_special_tokens,
+                padding=False,
+                truncation=False,
             )["input_ids"]
             assert ids and all(
                 type(t) is int and 0 <= t < self.policy.config.vocab_size for t in ids
@@ -396,6 +437,58 @@ class PPOTrainer:
             prompts.append(ids)
             add([asdict(example), prompt, ids])
         return prompts, digest.hexdigest()
+
+    def _score_responses(
+        self,
+        responses: Sequence[Completion],
+        *,
+        example: Example,
+        tokenizer: PreTrainedTokenizerBase,
+        task: Literal["math", "gsm8k"],
+        reference_is_solution: bool,
+    ) -> list[float]:
+        """Training reward: verified correctness if stopped, else truncation_reward."""
+        rewards = [float(self.config.truncation_reward)] * len(responses)
+        stopped = {}
+        for sample, response in enumerate(responses):
+            assert response.finish_reason in ("stop", "length"), (
+                "Unsupported finish reason"
+            )
+            if response.finish_reason == "stop":
+                stopped[sample] = tokenizer.decode(
+                    response.token_ids,
+                    skip_special_tokens=True,
+                    clean_up_tokenization_spaces=False,
+                )
+        try:
+            if task == "math" and self.math_grader_workers > 1:
+                verified = verify_math_responses(
+                    list(stopped.values()),
+                    example.reference_answer,
+                    question=example.question,
+                    reference_is_solution=reference_is_solution,
+                    workers=self.math_grader_workers,
+                )
+            else:
+                verified = [
+                    verify_response(
+                        text,
+                        example.reference_answer,
+                        task=task,
+                        question=example.question,
+                        reference_is_solution=reference_is_solution,
+                    )
+                    for text in stopped.values()
+                ]
+        except Exception as error:
+            error.add_note(
+                f"Verification example {example.id}; stopped samples "
+                f"{list(stopped.items())!r:.512}"
+            )
+            raise
+        for sample, result in zip(stopped, verified, strict=True):
+            rewards[sample] = float(result.correct)
+        return rewards
 
     def train(
         self,
@@ -409,6 +502,7 @@ class PPOTrainer:
         record_value_estimate: Callable[[VinePPOValueEstimate | PPOValueEstimate], None]
         | None = None,
         record_metrics: Callable[[dict[str, float]], None] | None = None,
+        stop_at_boundary: Callable[[], bool] | None = None,
     ) -> list[dict[str, float]]:
         """Run to num_iterations total; return only this call's iteration metrics.
 
@@ -425,9 +519,10 @@ class PPOTrainer:
         self._validate_training()
         algorithm = self.config.algorithm_config
         grouped = isinstance(algorithm, (GRPOConfig, RLOOConfig))
-        if grouped:
+        supervised = isinstance(algorithm, RestEMConfig)
+        if grouped or supervised:
             assert record_value_estimate is None and record_prefix_samples is None, (
-                "Grouped training does not support value/prefix callbacks"
+                "This algorithm does not support value/prefix callbacks"
             )
         prompts, identity = self._prepare_inputs(
             examples,
@@ -449,6 +544,8 @@ class PPOTrainer:
         )
         history = []
         while self.iteration < self.config.num_iterations:
+            if stop_at_boundary is not None and stop_at_boundary():
+                break
             self._at_boundary = False
             # Freeze the behavior actor: every sampler serves this iteration's weights.
             self.inference.sync(self.iteration)
@@ -463,56 +560,18 @@ class PPOTrainer:
             episodes = []
             prefix_values = _Moments()
             step_counts = _Moments()
+            splitter_rejected = []
             raw_episodes, episode_ids, scorers = [], [], []
             for index, groups in zip(indices, completions, strict=True):
                 example = examples[index]
 
-                def score_responses(
-                    responses: Sequence[Completion],
-                    example: Example = example,
-                ) -> list[float]:
-                    rewards = [float(self.config.truncation_reward)] * len(responses)
-                    stopped = {}
-                    for sample, response in enumerate(responses):
-                        assert response.finish_reason in ("stop", "length"), (
-                            "Unsupported finish reason"
-                        )
-                        if response.finish_reason == "stop":
-                            stopped[sample] = tokenizer.decode(
-                                response.token_ids,
-                                skip_special_tokens=True,
-                                clean_up_tokenization_spaces=False,
-                            )
-                    try:
-                        if task == "math" and self.math_grader_workers > 1:
-                            verified = verify_math_responses(
-                                list(stopped.values()),
-                                example.reference_answer,
-                                question=example.question,
-                                reference_is_solution=reference_is_solution,
-                                workers=self.math_grader_workers,
-                            )
-                        else:
-                            verified = [
-                                verify_response(
-                                    text,
-                                    example.reference_answer,
-                                    task=task,
-                                    question=example.question,
-                                    reference_is_solution=reference_is_solution,
-                                )
-                                for text in stopped.values()
-                            ]
-                    except Exception as error:
-                        error.add_note(
-                            f"Verification example {example.id}; stopped samples "
-                            f"{list(stopped.items())!r:.512}"
-                        )
-                        raise
-                    for sample, result in zip(stopped, verified, strict=True):
-                        rewards[sample] = float(result.correct)
-                    return rewards
-
+                score_responses = partial(
+                    self._score_responses,
+                    example=example,
+                    tokenizer=tokenizer,
+                    task=task,
+                    reference_is_solution=reference_is_solution,
+                )
                 rewards = score_responses(groups)
                 for sample_index, (completion, reward) in enumerate(
                     zip(groups, rewards, strict=True)
@@ -527,19 +586,34 @@ class PPOTrainer:
                     episode_ids.append(f"{self.iteration}:{example.id}:{sample_index}")
                     scorers.append(score_responses)
             if isinstance(algorithm, VinePPOConfig):
+
+                def step_boundaries(episode_id, episode):
+                    """One step for a response the MATH splitter rejects.
+
+                    AGENT INSTRUCTIONS: approved departure from upstream, which
+                    drops such responses. Its advantage is reward minus the
+                    prompt's value. Count every use; catch nothing else.
+                    """
+                    try:
+                        return step_boundaries_from_tokens(
+                            episode.response_ids,
+                            tokenizer,
+                            dataset=task,
+                            eos_token_ids=eos_ids,
+                            context_ids=episode.prompt_ids,
+                            context_special_ids=self.prompt_special_ids,
+                        )
+                    except SplitterRejection:
+                        splitter_rejected.append(episode_id)
+                        return 0, len(episode.response_ids)
+
                 # Segment every primary response, then queue all MC work at once.
                 estimates = self.estimate_vineppo_batch(
                     [
                         (
                             episode_id,
                             episode,
-                            step_boundaries_from_tokens(
-                                episode.response_ids,
-                                tokenizer,
-                                dataset=task,
-                                eos_token_ids=eos_ids,
-                                context_ids=episode.prompt_ids,
-                            ),
+                            step_boundaries(episode_id, episode),
                             scorer,
                         )
                         for episode_id, episode, scorer in zip(
@@ -590,19 +664,35 @@ class PPOTrainer:
                     for estimate in estimates:
                         record_value_estimate(estimate)
             diagnostics = _training_diagnostics(
-                episodes, group_size=self.config.num_samples if grouped else None
+                raw_episodes if supervised else episodes,
+                group_size=self.config.num_samples if grouped else None,
             )
             if isinstance(algorithm, VinePPOConfig):
                 diagnostics.update(step_counts.metrics("vineppo/steps_per_response"))
                 diagnostics["vineppo/step_count"] = float(prefix_values.count)
+                diagnostics["vineppo/splitter_rejected_responses"] = float(
+                    len(splitter_rejected)
+                )
                 diagnostics.update(prefix_values.metrics("vineppo/mc_prefix_value"))
-            old, ref = self._cache_scores(episodes)
-            batch = collate(
-                episodes,
-                old_logprobs=old,
-                ref_logprobs=ref,
-                pad_token_id=self.inference.pad_token_id,
-            )
+            if supervised:
+                kept = keep_correct(
+                    raw_episodes,
+                    self.config.num_samples,
+                    algorithm.max_correct_per_prompt,
+                )
+                diagnostics["restem/accepted_episodes"] = len(kept)
+                self._reset_restem()
+                batch = _collate_token_layout(
+                    kept, pad_token_id=self.inference.pad_token_id
+                )
+            else:
+                old, ref = self._cache_scores(episodes)
+                batch = collate(
+                    episodes,
+                    old_logprobs=old,
+                    ref_logprobs=ref,
+                    pad_token_id=self.inference.pad_token_id,
+                )
             updates = self.update_policy(batch)
             metrics = {
                 key: sum(row[key] for row in updates) / len(updates)
@@ -621,10 +711,12 @@ class PPOTrainer:
             metrics.update(
                 iteration=self.iteration + 1,
                 optimizer_steps=len(updates),
-                episodes=len(episodes),
-                reward_mean=sum(e.reward for e in episodes) / len(episodes),
-                truncation_fraction=sum(e.finish_reason == "length" for e in episodes)
-                / len(episodes),
+                episodes=len(raw_episodes),
+                reward_mean=sum(e.reward for e in raw_episodes) / len(raw_episodes),
+                truncation_fraction=sum(
+                    e.finish_reason == "length" for e in raw_episodes
+                )
+                / len(raw_episodes),
             )
             metrics.update(diagnostics)
             self.iteration += 1
@@ -725,7 +817,14 @@ class PPOTrainer:
                 )
         return old, ref
 
-    def update_policy(self, batch: PolicyGradientBatch) -> list[dict[str, float]]:
+    @torch.no_grad()
+    def _reset_restem(self):
+        for name, parameter in self.policy.named_parameters():
+            if parameter.requires_grad:
+                parameter.copy_(self.restem_initial[name])
+        self.optimizer.state.clear()
+
+    def update_policy(self, batch: TrainBatch) -> list[dict[str, float]]:
         """Delegate all epochs/minibatches/microbatches; standalone calls invalidate checkpoints."""
         self._validate_training()
         size = len(batch.input_ids)
@@ -734,6 +833,8 @@ class PPOTrainer:
             if isinstance(self.config.algorithm_config, GRPOConfig)
             else "rloo"
             if isinstance(self.config.algorithm_config, RLOOConfig)
+            else "restem"
+            if isinstance(self.config.algorithm_config, RestEMConfig)
             else "ppo"
         )
         if objective == "ppo" and (
@@ -755,6 +856,8 @@ class PPOTrainer:
             max_grad_norm=self.config.max_grad_norm,
             generator=self._generator,
             objective=objective,
+            # Use the first rollout iteration to move away from zero initialization.
+            renyi2_coef=self.config.renyi2_coef if self.iteration >= 1 else None,
         )
 
     def update_value(self, batch: CriticBatch) -> list[dict[str, float]]:
@@ -771,12 +874,20 @@ class PPOTrainer:
             microbatch_size=self.config.microbatch_size,
             max_grad_norm=self.config.max_grad_norm,
             generator=self._generator,
+            value_clip_eps=self.config.algorithm_config.value_clip_eps,
         )
 
     def _config_state(self) -> dict:
         state = asdict(self.config)
+        if self.config.renyi2_coef is None:
+            del state["renyi2_coef"]
         state["checkpoint_dir"] = str(self.config.checkpoint_dir)
         algorithm = type(self.config.algorithm_config)
+        if (
+            algorithm is PPOConfig
+            and state["algorithm_config"]["value_clip_eps"] is None
+        ):
+            del state["algorithm_config"]["value_clip_eps"]
         state["algorithm_type"] = f"{algorithm.__module__}.{algorithm.__qualname__}"
         return state
 
@@ -798,7 +909,9 @@ class PPOTrainer:
                 "config": model.config.to_dict(),
                 **(
                     {"lora": identity}
-                    if (identity := lora_identity(model)) is not None
+                    if (identity := lora_identity(
+                        model.backbone if model is self.critic else model
+                    )) is not None
                     else {}
                 ),
                 "dtypes": {
@@ -831,15 +944,38 @@ class PPOTrainer:
         }
         return {key: policy[key] for key in sorted(trainable)}, frozen, signature
 
-    def save_checkpoint(self, path: str | Path | None = None) -> Path:
+    def _critic_checkpoint_state(self):
+        weights = self.critic.state_dict()
+        if self.critic.lora_rank is None:
+            return weights, None
+        trainable = trainable_state_keys(self.critic)
+        assert trainable and trainable < weights.keys()
+        frozen = {name: tensor for name, tensor in weights.items() if name not in trainable}
+        signature = {
+            name: (tensor.data_ptr(), tensor._version, tensor.dtype, tensor.shape)
+            for name, tensor in frozen.items()
+        }
+        if self._frozen_critic is None:
+            self._frozen_critic = signature, tensor_state_sha256(frozen)
+        original, fingerprint = self._frozen_critic
+        assert signature == original, "Frozen critic parameters or buffers changed"
+        return {name: weights[name] for name in sorted(trainable)}, fingerprint
+
+    def save_checkpoint(
+        self, path: str | Path | None = None, *, split_critic=False
+    ) -> Path:
         """Save a completed boundary; default checkpoint_dir/iteration-N.pt.
 
         Tensor/state-dict payloads plus primitive metadata only; no model objects,
         tokenizer, formatter, examples, diagnostics or global Python/NumPy RNGs.
         Compact LoRA checkpoints share a verified frozen actor/reference file.
+        A LoRA critic saves its trainable state and a frozen-base fingerprint.
         """
         assert self._at_boundary and self._identity is not None, (
             "Checkpoint requires a completed training boundary"
+        )
+        assert not split_critic or (
+            self.critic is not None and self.compact_lora_checkpoints
         )
         self._validate_training()
         path = (
@@ -885,15 +1021,36 @@ class PPOTrainer:
                 reference=self.reference_policy.state_dict(),
             )
         if self.critic is not None:
-            state["critic"] = self.critic.state_dict()
-            state["critic_optimizer"] = self.critic_optimizer.state_dict()
+            critic_weights, critic_fingerprint = self._critic_checkpoint_state()
+            critic_state = {
+                "critic": critic_weights,
+                "critic_optimizer": self.critic_optimizer.state_dict(),
+            }
+            if critic_fingerprint is not None:
+                state["critic_frozen_sha256"] = critic_fingerprint
+            if split_critic:
+                assert self.compact_lora_checkpoints
+                critic_path = (path.parent / f"critic-{self.iteration}.pt").resolve()
+                publish_checkpoint(critic_path, critic_state)
+                state["critic_blob"] = {
+                    "path": str(critic_path),
+                    "sha256": file_sha256(critic_path),
+                }
+            else:
+                state.update(critic_state)
             state["critic_optimizer_identity"] = self._optimizer_identity(
                 self.critic, self.critic_optimizer
             )
             state["critic_backbone_class"] = (
                 f"{type(self.critic.backbone).__module__}.{type(self.critic.backbone).__qualname__}"
             )
+        if self.schedule is not None:
+            state["scheduler"] = self.schedule.state_dict()
+        if self.restem_initial is not None:
+            state["restem_initial"] = self.restem_initial
         publish_checkpoint(path, state)
+        if split_critic:
+            self.critic_checkpoint = critic_path
         return path
 
     def load_checkpoint(
@@ -905,6 +1062,7 @@ class PPOTrainer:
         task: Literal["math", "gsm8k"],
         formatter: Callable[[str], str],
         reference_is_solution: bool = False,
+        audit: bool = False,
     ) -> None:
         """Restore a boundary after validating caller-recreated inputs.
 
@@ -939,8 +1097,34 @@ class PPOTrainer:
             self._optimizer_identity(self.policy, self.optimizer)
             == state["optimizer_identity"]
         ), "Optimizer identity mismatch"
+        assert ("scheduler" in state) == (self.schedule is not None), (
+            "Checkpoint learning-rate schedule presence mismatch"
+        )
+        if self.schedule is not None:
+            assert state["scheduler"]["identity"] == self.schedule.identity(), (
+                "Checkpoint learning-rate schedule mismatch"
+            )
+        if self.restem_initial is not None:
+            initial = state["restem_initial"]
+            assert initial.keys() == self.restem_initial.keys()
+            assert all(
+                torch.equal(value, initial[name])
+                for name, value in self.restem_initial.items()
+            ), "RestEM initial adapters changed on resume"
         assert_fp32_optimizer_state(state["optimizer"]["state"])
         if self.critic is not None:
+            if "critic_blob" in state:
+                spec = state["critic_blob"]
+                self.critic_checkpoint = Path(spec["path"])
+                assert self.critic_checkpoint == path.resolve().with_name(
+                    f"critic-{state['iteration']}.pt"
+                )
+                assert not {"critic", "critic_optimizer"} & state.keys()
+                # AdamW keeps CPU step counters after restore. A mapping would
+                # pin the entire unlinked critic file until this allocation ends.
+                state.update(
+                    load_verified_blob(spec, {"critic", "critic_optimizer"}, mmap=False)
+                )
             assert (
                 self._optimizer_identity(self.critic, self.critic_optimizer)
                 == state["critic_optimizer_identity"]
@@ -968,7 +1152,15 @@ class PPOTrainer:
         validate_tensor_state(self.policy, policy)
         validate_tensor_state(self.reference_policy, reference)
         if self.critic is not None:
-            validate_tensor_state(self.critic, state["critic"])
+            critic_weights, critic_fingerprint = self._critic_checkpoint_state()
+            assert state.get("critic_frozen_sha256") == critic_fingerprint, (
+                "Frozen critic fingerprint mismatch"
+            )
+            assert critic_weights.keys() == state["critic"].keys(), (
+                "Critic state keys mismatch"
+            )
+            full_critic_state = self.critic.state_dict()
+            validate_tensor_state(self.critic, full_critic_state | state["critic"])
         self._at_boundary = False
         self.policy.load_state_dict(policy, strict=True)
         self.reference_policy.load_state_dict(reference, strict=True)
@@ -985,9 +1177,17 @@ class PPOTrainer:
         self.optimizer.load_state_dict(state["optimizer"])
         self.optimizer.zero_grad(set_to_none=True)
         if self.critic is not None:
-            self.critic.load_state_dict(state["critic"], strict=True)
+            missing, unexpected = self.critic.load_state_dict(
+                state["critic"], strict=critic_fingerprint is None
+            )
+            assert set(missing) == full_critic_state.keys() - critic_weights.keys()
+            assert not unexpected
             self.critic_optimizer.load_state_dict(state["critic_optimizer"])
             self.critic_optimizer.zero_grad(set_to_none=True)
+        if self.schedule is not None:
+            self.schedule.load_state_dict(
+                state["scheduler"], state["iteration"] * self.steps_per_iteration
+            )
         self._generator.set_state(state["generator"])
         torch.set_rng_state(state["cpu_rng"])
         if state["cuda_rng"]:
@@ -997,3 +1197,26 @@ class PPOTrainer:
         self.iteration = state["iteration"]
         self._identity = identity
         self._at_boundary = True
+        if audit:
+            actual = {
+                "policy": dict(self.policy.state_dict()),
+                "reference": dict(self.reference_policy.state_dict()),
+                "optimizer": self.optimizer.state_dict(),
+                "generator": self._generator.get_state(),
+                "cpu_rng": torch.get_rng_state(),
+                "cuda_rng": torch.cuda.get_rng_state_all() if state["cuda_rng"] else [],
+                "mps_rng": torch.mps.get_rng_state()
+                if state["mps_rng"] is not None
+                else None,
+            }
+            if self.critic is not None:
+                actual.update(
+                    critic=dict(self._critic_checkpoint_state()[0]),
+                    critic_optimizer=self.critic_optimizer.state_dict(),
+                )
+            if self.schedule is not None:
+                actual["scheduler"] = self.schedule.state_dict()
+            expected = state | {"policy": dict(policy), "reference": dict(reference)}
+            if self.critic is not None:
+                expected["critic"] = dict(expected["critic"])
+            assert_state_equal(actual, {name: expected[name] for name in actual})

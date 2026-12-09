@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 24/201 [00:00<00:00, 229.35it/s]Loading weights:  23%|██▎       | 47/201 [00:00<00:01, 85.46it/s] Loading weights:  30%|██▉       | 60/201 [00:00<00:01, 93.37it/s]Loading weights:  41%|████▏     | 83/201 [00:00<00:01, 104.52it/s]Loading weights:  48%|████▊     | 96/201 [00:01<00:01, 87.45it/s] Loading weights:  53%|█████▎    | 107/201 [00:01<00:01, 83.50it/s]Loading weights:  60%|█████▉    | 120/201 [00:01<00:00, 91.97it/s]Loading weights:  65%|██████▌   | 131/201 [00:01<00:00, 91.98it/s]Loading weights:  70%|███████   | 141/201 [00:01<00:00, 73.46it/s]Loading weights:  75%|███████▍  | 150/201 [00:01<00:00, 69.81it/s]Loading weights:  81%|████████  | 163/201 [00:01<00:00, 81.54it/s]Loading weights:  86%|████████▌ | 173/201 [00:01<00:00, 83.03it/s]Loading weights:  91%|█████████ | 182/201 [00:02<00:00, 68.49it/s]Loading weights: 100%|██████████| 201/201 [00:02<00:00, 92.46it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13688.18it/s]
+srun: error: atl1-1-03-017-30-0: task 0: Killed
+srun: Force Terminated StepId=7210781.0
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-11-20T23:36:26.660] error: *** STEP 7210781.1 ON atl1-1-03-017-30-0 CANCELLED AT 2026-11-20T23:36:26 DUE to SIGNAL Killed ***
+srun: error: atl1-1-03-017-30-0: task 0: Killed

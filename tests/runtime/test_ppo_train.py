@@ -14,6 +14,7 @@ import runtime.train as train_module
 from algorithms.ppo import PPOConfig, TokenCritic
 from core.data import Episode, EpisodeWithAdvantages, Example, PPOValueEstimate
 from core.inference import Completion, HFInference
+from core.lora import apply_lora
 from runtime.config import PPOTrainerConfig
 from runtime.train import PPOTrainer
 
@@ -70,7 +71,14 @@ def ppo_case(tmp_path, monkeypatch):
         "formatter": str,
     }
 
-    def make(name="run", **overrides):
+    def make(
+        name="run",
+        *,
+        polynomial_schedule=False,
+        compact_lora=False,
+        critic_lora_rank=None,
+        **overrides,
+    ):
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(17)
             config = GPT2Config(
@@ -87,7 +95,13 @@ def ppo_case(tmp_path, monkeypatch):
                 attn_implementation="eager",
             )
             actor = GPT2LMHeadModel(deepcopy(config)).cpu()
-            critic = TokenCritic(GPT2Model(deepcopy(config))).cpu()
+            backbone = GPT2Model(deepcopy(config))
+            if critic_lora_rank is not None:
+                backbone.to(dtype=torch.bfloat16)
+            critic = TokenCritic(backbone, lora_rank=critic_lora_rank)
+            reference = deepcopy(actor)
+            if compact_lora:
+                actor = apply_lora(actor, rank=2, alpha=4)
         settings = {
             "checkpoint_dir": tmp_path / name,
             "algorithm_config": PPOConfig(gamma=1, lam=0.95),
@@ -107,10 +121,16 @@ def ppo_case(tmp_path, monkeypatch):
             PPOTrainerConfig(**settings),
             actor,
             HFInference(actor, pad_token_id=tokenizer.pad_token_id),
-            optimizer=torch.optim.AdamW(actor.parameters(), lr=0.003),
-            reference_policy=deepcopy(actor),
+            optimizer=torch.optim.AdamW(
+                [p for p in actor.parameters() if p.requires_grad], lr=0.003
+            ),
+            reference_policy=reference,
             critic=critic,
-            critic_optimizer=torch.optim.AdamW(critic.parameters(), lr=0.003),
+            critic_optimizer=torch.optim.AdamW(
+                [p for p in critic.parameters() if p.requires_grad], lr=0.003
+            ),
+            polynomial_schedule=polynomial_schedule,
+            compact_lora_checkpoints=compact_lora,
         )
 
         def generate(prefixes, *, num_samples, max_new_tokens, temperature):
@@ -324,33 +344,103 @@ def test_real_updates_reuse_fixed_targets_after_all_actor_epochs(ppo_case, monke
     )
 
 
-def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(ppo_case):
+@pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+@pytest.mark.parametrize("polynomial", [False, True])
+def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+    ppo_case, cuts, polynomial
+):
     make, inputs = ppo_case
-    full, split = make("full", num_iterations=3), make("split")
+    settings = {
+        "num_iterations": 3,
+        "checkpoint_every": 3,
+        "polynomial_schedule": polynomial,
+        "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+    }
+    full, split = make("full", **settings), make("split", **settings)
     torch.manual_seed(101)
     expected_metrics = full.train(**inputs)
     expected = torch.load(
         full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
     )
     torch.manual_seed(101)
-    first_metrics = split.train(**inputs)
-    path = split.config.checkpoint_dir / "iteration-1.pt"
-    saved = torch.load(path, weights_only=True)
-    assert_exact(saved["critic"], split.critic.state_dict())
-    assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
-    assert len(saved["model_identity"]) == 3
-    resumed = make("resumed", num_iterations=3)
-    torch.rand(31)
-    resumed.load_checkpoint(path, **inputs)
-    assert_exact(states(resumed), states(split))
-    assert_exact(torch.get_rng_state(), saved["cpu_rng"])
-    assert_exact(resumed._generator.get_state(), saved["generator"])
-    assert_exact(first_metrics + resumed.train(**inputs), expected_metrics)
+    metrics = []
+    for cut in cuts:
+        metrics.extend(
+            split.train(
+                **inputs,
+                stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+            )
+        )
+        path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+        saved = torch.load(path, weights_only=True)
+        assert_exact(saved["critic"], split.critic.state_dict())
+        assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+        assert len(saved["model_identity"]) == 3
+        resumed = make(f"resumed-{cut}", **settings)
+        torch.rand(31)
+        resumed.load_checkpoint(path, **inputs, audit=True)
+        assert_exact(states(resumed), states(split))
+        assert_exact(torch.get_rng_state(), saved["cpu_rng"])
+        assert_exact(resumed._generator.get_state(), saved["generator"])
+        split = resumed
+    assert_exact(metrics + split.train(**inputs), expected_metrics)
     actual = torch.load(
-        resumed.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        split.config.checkpoint_dir / "iteration-3.pt", weights_only=True
     )
     for key in expected.keys() - {"config"}:
         assert_exact(actual[key], expected[key])
+
+
+def test_split_critic_round_trip(ppo_case):
+    make, inputs = ppo_case
+    settings = {"compact_lora": True, "num_iterations": 2, "checkpoint_every": 2}
+    source = make(**settings)
+    source.train(**inputs, stop_at_boundary=lambda: source.iteration == 1)
+    path = source.save_checkpoint(
+        source.config.checkpoint_dir / "resume-1.pt", split_critic=True
+    )
+    saved = torch.load(path, weights_only=True)
+    assert {"critic", "critic_optimizer"}.isdisjoint(saved)
+    resumed = make("resumed", **settings)
+    resumed.load_checkpoint(path, **inputs, audit=True)
+    assert_exact(states(resumed), states(source))
+    assert resumed.critic_checkpoint == source.critic_checkpoint
+
+
+def test_lora_critic_trains_and_resumes_with_its_frozen_base(ppo_case):
+    make, inputs = ppo_case
+    opts = {"compact_lora": True, "num_iterations": 2, "checkpoint_every": 2}
+    source = make(critic_lora_rank=2, **opts)
+    parameters = dict(source.critic.named_parameters())
+    trainable = {
+        name for name in parameters if "lora_" in name or name.startswith("value_head.")
+    }
+    assert trainable == {name for name, p in parameters.items() if p.requires_grad}
+    assert all(
+        p.dtype == (torch.float32 if name in trainable else torch.bfloat16)
+        for name, p in parameters.items()
+    )
+    initial = {name: p.detach().clone() for name, p in parameters.items()}
+    source.train(**inputs, stop_at_boundary=lambda: source.iteration == 1)
+    changes = {name for name, p in parameters.items() if not torch.equal(initial[name], p)}
+    assert changes <= trainable
+    assert {"value_head.weight", "value_head.bias"} <= changes
+    assert any("lora_B" in name for name in changes)
+    path = source.save_checkpoint()
+    saved = torch.load(path, weights_only=True)
+    assert saved["critic"].keys() == trainable
+    assert len(saved["critic_frozen_sha256"]) == 64
+    resumed = make("resumed", critic_lora_rank=2, **opts)
+    resumed.load_checkpoint(path, **inputs, audit=True)
+    assert_exact(states(resumed), states(source))
+    wrong_base = make("wrong-base", critic_lora_rank=2, **opts)
+    frozen = next(p for p in wrong_base.critic.parameters() if not p.requires_grad)
+    frozen.add_(1)
+    with pytest.raises(AssertionError, match="Frozen critic fingerprint mismatch"):
+        wrong_base.load_checkpoint(path, **inputs)
+    wrong_rank = make("wrong-rank", critic_lora_rank=4, **opts)
+    with pytest.raises(AssertionError, match="Model execution identity mismatch"):
+        wrong_rank.load_checkpoint(path, **inputs)
 
 
 @pytest.mark.parametrize(

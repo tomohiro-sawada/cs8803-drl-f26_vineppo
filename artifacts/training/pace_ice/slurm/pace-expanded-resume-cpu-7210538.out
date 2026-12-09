@@ -1,0 +1,103 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 22:50:21
+Job ID:    7210538
+User ID:   tsawada7
+Account:   math
+Job name:  pace-expanded-resume-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+...FFFFFF...................................                             [100%]
+=================================== FAILURES ===================================
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts0] _
+tests/runtime/test_ppo_train.py:362: in test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics
+    resumed.load_checkpoint(path, **inputs, audit=True)
+src/runtime/train.py:1114: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:92: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+src/runtime/checkpoints.py:85: in assert_state_equal
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Type mismatch: state.critic
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts1] _
+tests/runtime/test_ppo_train.py:362: in test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics
+    resumed.load_checkpoint(path, **inputs, audit=True)
+src/runtime/train.py:1114: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:92: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+src/runtime/checkpoints.py:85: in assert_state_equal
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Type mismatch: state.critic
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts2] _
+tests/runtime/test_ppo_train.py:362: in test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics
+    resumed.load_checkpoint(path, **inputs, audit=True)
+src/runtime/train.py:1114: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:92: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+src/runtime/checkpoints.py:85: in assert_state_equal
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Type mismatch: state.critic
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts0] _
+tests/runtime/test_ppo_train.py:362: in test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics
+    resumed.load_checkpoint(path, **inputs, audit=True)
+src/runtime/train.py:1114: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:92: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+src/runtime/checkpoints.py:85: in assert_state_equal
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Type mismatch: state.critic
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts1] _
+tests/runtime/test_ppo_train.py:362: in test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics
+    resumed.load_checkpoint(path, **inputs, audit=True)
+src/runtime/train.py:1114: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:92: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+src/runtime/checkpoints.py:85: in assert_state_equal
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Type mismatch: state.critic
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts2] _
+tests/runtime/test_ppo_train.py:362: in test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics
+    resumed.load_checkpoint(path, **inputs, audit=True)
+src/runtime/train.py:1114: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:92: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+src/runtime/checkpoints.py:85: in assert_state_equal
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Type mismatch: state.critic
+=============================== warnings summary ===============================
+tests/runtime/test_lora_train.py: 17 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts0]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts1]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts2]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts0]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts1]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts2]
+6 failed, 38 passed, 17 warnings in 34.28s
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 22:50:58
+Job ID:        7210538
+User ID:       tsawada7
+Account:       math
+Job name:      pace-expanded-resume-cpu
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:01:16,vmem=0,walltime=00:00:38,mem=578500K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 15:55:06
+Job ID:    7360491
+User ID:   tsawada7
+Account:   math
+Job name:  vp35-olmo-math-vineppo-50
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Stopping at completed iteration 16 for the allocation deadline
+Completed iteration 16; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-vineppo-50-s42-30/attempt-0000
+---------------------------------------
+Begin Slurm Epilog: Nov-27-2026 06:31:18
+Job ID:        7360491
+User ID:       tsawada7
+Account:       math
+Job name:      vp35-olmo-math-vineppo-50
+Resources:     cpu=12,gres/gpu:h200=1,mem=96G,node=1
+Rsrc Used:     cput=7-07:14:12,vmem=0,walltime=14:36:11,mem=24800K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-018-2-0
+---------------------------------------

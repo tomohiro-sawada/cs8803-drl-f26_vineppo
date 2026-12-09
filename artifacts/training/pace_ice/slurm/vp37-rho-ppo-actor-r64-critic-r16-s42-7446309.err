@@ -1,0 +1,57 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/ppo-actor-rank-local-20261130/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/ppo-actor-rank-local-20261130/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/201 [00:00<00:04, 47.24it/s]Loading weights:   5%|▍         | 10/201 [00:00<00:04, 38.84it/s]Loading weights:  12%|█▏        | 24/201 [00:00<00:02, 75.81it/s]Loading weights:  23%|██▎       | 46/201 [00:00<00:01, 103.25it/s]Loading weights:  30%|███       | 61/201 [00:00<00:01, 111.63it/s]Loading weights:  41%|████▏     | 83/201 [00:00<00:00, 141.89it/s]Loading weights:  49%|████▉     | 98/201 [00:00<00:00, 130.46it/s]Loading weights:  56%|█████▌    | 112/201 [00:01<00:00, 115.94it/s]Loading weights:  62%|██████▏   | 125/201 [00:01<00:00, 97.68it/s] Loading weights:  69%|██████▉   | 139/201 [00:01<00:00, 98.26it/s]Loading weights:  75%|███████▍  | 150/201 [00:01<00:00, 95.87it/s]Loading weights:  82%|████████▏ | 164/201 [00:01<00:00, 102.31it/s]Loading weights:  88%|████████▊ | 177/201 [00:01<00:00, 104.92it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 111.56it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16674.35it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 16783.59it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /tmp/vineppo-lora-7446309-K0cUYr/training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42/attempt-0000/wandb/run-20261201_061240-d234d3587c3d419fa0630905b5f8fa84
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run vp37-rho-ppo-actor-r64-critic-r16-s42
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d234d3587c3d419fa0630905b5f8fa84
+wandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ▂▂▃▂▂▂▂▂▂█▂▂▁▁▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▁▁▁▄▁▂▂▁▂
+wandb:         actor_update_seconds ▁▁▁▁▁▇▁▁▁▁█▁▁▁▇▁▁▁▁▁▁▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▁▁▁▂▁▂▂▂▂▂▂▃▂▃▃▂▂▃▃█▂▂▂▂▃▃▂▂▃▂▃▂▃▃▃▂▂▂▃▃
+wandb:     budget/iteration_seconds ▁▁▁▁▁▁▁▂▂▂▂▃▃▃▃▄▄▅▅▅▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇▇▇███
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▁▁▂▂▂▂▂▂▂▃▃▃▃▄▄▄▄▄▄▄▄▄▄▅▅▅▅▅▆▆▆▆▇▇▇▇▇█
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.4148
+wandb:         actor_update_seconds 5.91704
+wandb:          allocated_bytes_end 7232061952
+wandb:                    approx_kl 0.00187
+wandb:     budget/iteration_seconds 3781.58712
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 25600
+wandb:                          +72 ...
+wandb: 
+wandb: 🚀 View run vp37-rho-ppo-actor-r64-critic-r16-s42 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d234d3587c3d419fa0630905b5f8fa84
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /tmp/vineppo-lora-7446309-K0cUYr/training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42/attempt-0000/wandb/run-20261201_061240-d234d3587c3d419fa0630905b5f8fa84/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-23-0: task 0: Killed

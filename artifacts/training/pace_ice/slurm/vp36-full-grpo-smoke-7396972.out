@@ -1,0 +1,35 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 03:22:06
+Job ID:    7396972
+User ID:   tsawada7
+Account:   math
+Job name:  vp36-full-grpo-smoke
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127       11T  143G   11T   2% /tmp
+Completed iteration 2; metrics and summary: /tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40
+383259	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/evaluations/validation-2/round-00
+1506135	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/evaluations/validation-0
+1517122	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/evaluations/validation-1
+1517961	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/evaluations/validation-2
+4566824	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/evaluations
+17601167139	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/checkpoints/iteration-2.pt
+17601167175	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40/checkpoints
+17605776995	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40
+17605776995	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40
+22201154	/tmp/vp-full-CFbI6W/training/pace_ice/smoke-rho-grpo-full-2-s42-40-test
+4402565632	/tmp/vp-full-CFbI6W/model
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 03:47:32
+Job ID:        7396972
+User ID:       tsawada7
+Account:       math
+Job name:      vp36-full-grpo-smoke
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=05:05:24,vmem=0,walltime=00:25:27,mem=9105196K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

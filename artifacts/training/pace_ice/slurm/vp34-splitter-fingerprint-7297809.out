@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 19:38:01
+Job ID:    7297809
+User ID:   tsawada7
+Account:   math
+Job name:  vp34-splitter-fingerprint
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+FINGERPRINT ec9cccbb0926653797f386cae74797a60e17cdcd1c6c03cb09ea74c30144ab6c
+NESTED ['ok', [0, 133]]
+ERRORS 304
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 19:38:03
+Job ID:        7297809
+User ID:       tsawada7
+Account:       math
+Job name:      vp34-splitter-fingerprint
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:00:04,vmem=0,walltime=00:00:02,mem=24436K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-20-1
+---------------------------------------

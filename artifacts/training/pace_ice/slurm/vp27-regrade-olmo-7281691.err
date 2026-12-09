@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/scripts/diagnostics/regrade_evaluation.py", line 116, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/scripts/diagnostics/regrade_evaluation.py", line 106, in main
+    print(json.dumps({"directory": directory} | report(records)), flush=True)
+                                                ~~~~~~^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/scripts/diagnostics/regrade_evaluation.py", line 76, in report
+    "lenient_correct": sum(map(lenient, records)),
+                       ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/scripts/diagnostics/regrade_evaluation.py", line 39, in lenient
+    return bool(found) and number(found[-1]) == number(record["reference_answer"])
+                           ~~~~~~^^^^^^^^^^^
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/scripts/diagnostics/regrade_evaluation.py", line 34, in number
+    return int(value) if value == int(value) else value
+                                  ~~~^^^^^^^
+OverflowError: cannot convert float infinity to integer

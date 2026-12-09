@@ -1,0 +1,101 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 15:14:00
+Job ID:    7291940
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-olmo-segmentation-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+.......................................................F................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+............................................                             [100%]
+=================================== FAILURES ===================================
+_________________ test_batches_budgets_all_samples_and_metrics _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_batches_budgets_all_sampl0')
+
+    def test_batches_budgets_all_samples_and_metrics(tmp_path):
+        config = sampler.Config(
+            "gsm8k", tmp_path, num_prompts=4, num_samples=2, batch_size=3
+        )
+        prefixes = [[1] + tokens("p") * (length - 1) for length in (3, 1500, 3, 3)]
+        tokenizer = Tokenizer(prefixes=prefixes)
+    
+        def generate(prefixes, **kwargs):
+            assert kwargs["temperature"] == 1.0 and kwargs["num_samples"] == 2
+            return [
+                [Completion(tokens("ok") + [2], "stop"), Completion([4], "length")]
+                for _ in prefixes
+            ]
+    
+        inference = Mock(generate=Mock(side_effect=generate))
+        metrics = sampler.run_samples(config, prompts(4), tokenizer, inference, [2])
+        assert [
+            call.kwargs["max_new_tokens"] for call in inference.generate.call_args_list
+        ] == [1024, 548, 1024, 1024]
+        records = read_records(tmp_path)
+        assert len(records) == 8
+        for index, record in enumerate(records):
+            assert record["index"] == index // 2 and record["sample_index"] == index % 2
+            assert record["prompt_ids"] == prefixes[index // 2]
+            assert record["token_ids"] == (tokens("ok") + [2] if index % 2 == 0 else [4])
+            assert record["text"] == ("ok<eos>" if index % 2 == 0 else "a\nb")
+        assert metrics["complete"] and metrics["total_samples"] == 8
+>       assert metrics["success"] == metrics["failure"] == 4
+E       assert 8 == 0
+
+tests/test_sample_segmentation.py:233: AssertionError
+=============================== warnings summary ===============================
+src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/8f2c355/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/8f2c355/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 17 warnings
+tests/runtime/test_ppo_train.py: 1 warning
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sample_segmentation.py::test_batches_budgets_all_samples_and_metrics
+1 failed, 1627 passed, 50 warnings in 130.16s (0:02:10)
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 15:16:16
+Job ID:        7291940
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-olmo-segmentation-cpu
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:09:00,vmem=0,walltime=00:02:15,mem=1471604K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-2
+---------------------------------------

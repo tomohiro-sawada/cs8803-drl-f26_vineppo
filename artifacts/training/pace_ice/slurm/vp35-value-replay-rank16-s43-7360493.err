@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   7%|▋         | 15/201 [00:00<00:01, 127.88it/s]Loading weights:  14%|█▍        | 28/201 [00:00<00:01, 95.73it/s] Loading weights:  24%|██▍       | 49/201 [00:00<00:01, 112.05it/s]Loading weights:  30%|███       | 61/201 [00:00<00:01, 113.96it/s]Loading weights:  36%|███▋      | 73/201 [00:00<00:01, 111.20it/s]Loading weights:  44%|████▍     | 88/201 [00:00<00:01, 112.64it/s]Loading weights:  50%|█████     | 101/201 [00:00<00:00, 116.17it/s]Loading weights:  58%|█████▊    | 116/201 [00:01<00:00, 120.21it/s]Loading weights:  64%|██████▍   | 129/201 [00:01<00:00, 122.29it/s]Loading weights:  71%|███████   | 142/201 [00:01<00:00, 98.66it/s] Loading weights:  76%|███████▌  | 153/201 [00:01<00:00, 92.64it/s]Loading weights:  81%|████████  | 163/201 [00:01<00:00, 89.84it/s]Loading weights:  89%|████████▊ | 178/201 [00:01<00:00, 99.90it/s]Loading weights:  95%|█████████▌| 191/201 [00:01<00:00, 104.25it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 111.95it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17026.60it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 17421.10it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed

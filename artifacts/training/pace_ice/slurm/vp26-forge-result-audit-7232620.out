@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 19:32:43
+Job ID:    7232620
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-forge-result-audit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+handoff-olmo3-math-sft-04 e4ccb98121eb4d9b86842ea569828660 finished 0.7058749999999999 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/e4ccb98121eb4d9b86842ea569828660
+handoff-rho-grpo-200-s42-03 154b72d1fa604d5d8df0a0df1bd6e82b finished 0.4737016679302502 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/154b72d1fa604d5d8df0a0df1bd6e82b
+handoff-rho-grpo-200-s43-03 15e2401a8c204478a9472e9302060331 finished 0.48531084154662624 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/15e2401a8c204478a9472e9302060331
+handoff-rho-grpo-200-s44-03 a00706756a784e42931bb8e42f747640 finished 0.46886846095526913 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a00706756a784e42931bb8e42f747640
+handoff-rho-ppo-200-s42-03 9a3d956d3eaa479f90624a25c7653d32 finished 0.4556956027293404 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32
+handoff-rho-ppo-200-s43-07 a02dde927f9344e59ac17ff2666f9cc8 finished 0.48531084154662624 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8
+handoff-rho-ppo-200-s44-07 0544e7b723c94354bb42cdb237942712 finished 0.47796626231993933 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712
+handoff-rho-restem-match-s42-03 75607342034443738694f6863678b0ee finished 0.4037149355572403 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/75607342034443738694f6863678b0ee
+handoff-rho-rloo-200-s42-03 031c6a4410204436ab23d5ddca785050 finished 0.46455648218347234 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/031c6a4410204436ab23d5ddca785050
+handoff-rho-rloo-200-s43-03 a47fa97417624902ba00cf5f6ec21f13 finished 0.46768385140257773 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a47fa97417624902ba00cf5f6ec21f13
+handoff-rho-rloo-200-s44-03 2da621a5f42c41d08705eafde3721f40 finished 0.45398976497346477 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/2da621a5f42c41d08705eafde3721f40
+handoff-rho-vineppo-200-s42-03 a4f52111cac94f24a6c2f2986452aa34 finished 0.5111353297952995 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a4f52111cac94f24a6c2f2986452aa34
+handoff-rho-vineppo-200-s43-03 fcdd745e1fd14763a1289ad55c2af64a finished 0.5139783927217589 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/fcdd745e1fd14763a1289ad55c2af64a
+handoff-rho-vineppo-200-s44-03 1dcfccce20dd463c9ca441c62bc2fae9 finished 0.526677407126611 https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1dcfccce20dd463c9ca441c62bc2fae9
+Verified online tests for 14 required runs.
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 19:32:55
+Job ID:        7232620
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-forge-result-audit
+Resources:     cpu=1,mem=2G,node=1
+Rsrc Used:     cput=00:00:12,vmem=0,walltime=00:00:12,mem=86840K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

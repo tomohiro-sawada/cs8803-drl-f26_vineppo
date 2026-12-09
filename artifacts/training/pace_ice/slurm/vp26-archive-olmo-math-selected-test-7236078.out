@@ -1,0 +1,26 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 00:27:31
+Job ID:    7236078
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-archive-olmo-math-selected-test
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/checkpoints/iteration-50.pt: 480460948 bytes (checkpoint history)
+verified training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/selection-frozen.json: 124822 bytes (checkpoint history)
+verified training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/test-complete.json: 1188 bytes (checkpoint history)
+pushed training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/evaluations/test-selected: 38 files, 23290546 bytes
+verified training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/evaluations/test-selected: 38 files, 23290546 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 00:29:09
+Job ID:        7236078
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-archive-olmo-math-selected-test
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:03:18,vmem=0,walltime=00:01:39,mem=1739788K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

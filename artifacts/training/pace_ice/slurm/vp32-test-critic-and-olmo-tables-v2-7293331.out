@@ -1,0 +1,87 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:19:36
+Job ID:    7293331
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-test-critic-and-olmo-tables-v2
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"run": "handoff-rho-ppo-200-s42-03", "rank": null, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6112600536193029, "test_pass_at_1": [0.4556956027293404, 0.43253689225504527, 0.47885431320363553], "critic_loss": 0.09740766811016784, "mean_iteration_seconds": 42.119440475712764, "mean_critic_update_seconds": 19.22189706314006, "mean_actor_update_seconds": 6.2710088503733274, "checkpoint_seconds": 2065.272798663471, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 8914, "primary_tokens": 2541225, "jobs": ["7226686"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32"]}
+{"run": "handoff-rho-ppo-200-s43-07", "rank": null, "seed": 43, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 200, "validation_pass_at_1": 0.6474530831099196, "test_pass_at_1": [0.48531084154662624, 0.46191241201733096, 0.5087092710759215], "critic_loss": 0.09576229026359342, "mean_iteration_seconds": 42.20182861769121, "mean_critic_update_seconds": 20.805592093182945, "mean_actor_update_seconds": 6.348134185052675, "checkpoint_seconds": 1758.4817917408654, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9287, "primary_tokens": 2735678, "jobs": ["7226940", "7229011", "7231705"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8"]}
+{"run": "handoff-rho-ppo-200-s44-07", "rank": null, "seed": 44, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 175, "validation_pass_at_1": 0.6119302949061662, "test_pass_at_1": [0.47796626231993933, 0.4544985928102954, 0.5014339318295832], "critic_loss": 0.09459482465823114, "mean_iteration_seconds": 44.66345276805922, "mean_critic_update_seconds": 21.89116332603966, "mean_actor_update_seconds": 6.961524290154073, "checkpoint_seconds": 1851.193761327595, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9777, "primary_tokens": 2593354, "jobs": ["7227708", "7231706"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712"]}
+
+### MATH: 500 questions
+| Arm | Selected | Validation | Pass@1, strict [95% CI] | Gain over SFT, strict | Samples | Sampled tokens | GPU wall | W&B |
+|---|---|---|---|---|---|---|---|---|
+| SFT | SFT | — | 70.59% [67.32, 73.85] | — | — | — | 0:33:31 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/e4ccb98121eb4d9b86842ea569828660) |
+| GRPO | 50 | 67.90% | 71.86% [68.57, 75.16] | +1.27 [+0.38, +2.17] | 6,400 | 2,789,254 | 3:16:15 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/64370195038c4e568bc0f69f97ffae3f) |
+| RLOO | 40 | 68.00% | 71.41% [68.11, 74.72] | +0.83 [-0.04, +1.69] | 6,400 | 2,733,705 | 3:04:06 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1b3716b7dedc4571826d0dfaeb0bb423) |
+| RestEM | 6 | 68.00% | 71.00% [67.69, 74.31] | +0.41 [-0.31, +1.14] | 6,400 | 2,809,220 | 5:13:42 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5ccdddee1775458b8c0a7bd2322e6713) |
+
+Paired differences between trained arms, MATH:
+
+| Comparison | strict |
+|---|---|
+| GRPO minus RLOO | +0.45 [-0.31, +1.21] |
+| GRPO minus RestEM | +0.86 [+0.05, +1.67] |
+| RLOO minus RestEM | +0.41 [-0.40, +1.22] |
+
+Training health, MATH (mean over all iterations):
+
+| Arm | Iterations | Reward | Clip (%) | Grad norm | Truncated (%) | Length | Accepted per round | Validation by iteration |
+|---|---|---|---|---|---|---|---|---|
+| GRPO | 50 | 0.627 | 0.026 | 0.034 | 1.891 | 435.821 | — | 10 → 66.25, 20 → 66.90, 30 → 67.30, 40 → 67.05, 50 → 67.90 |
+| RLOO | 50 | 0.632 | 49.453 | 5.742 | 1.594 | 427.141 | — | 10 → 66.05, 20 → 66.30, 30 → 66.10, 40 → 68.00, 50 → 67.60 |
+| RestEM | 10 | 0.622 | — | 0.031 | 2.156 | 438.941 | 412.200 | 1 → 67.35, 2 → 66.90, 3 → 66.30, 4 → 67.25, 5 → 67.50, 6 → 68.00, 7 → 67.85, 8 → 66.85, 9 → 67.25, 10 → 67.50 |
+
+### GSM8K: 1319 questions
+| Arm | Selected | Validation | Pass@1, strict [95% CI] | Gain over SFT, strict | Pass@1, lenient [95% CI] | Gain over SFT, lenient | Samples | Sampled tokens | GPU wall | W&B |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SFT | SFT | — | 61.65% [59.80, 63.50] | — | 83.29% [81.78, 84.80] | — | — | — | 0:17:55 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5755e93304ba4608935fa20e210084c0) |
+| GRPO | 50 | 93.83% | 87.87% [86.45, 89.30] | +26.23 [+24.61, +27.84] | 89.77% [88.47, 91.07] | +6.48 [+5.39, +7.56] | 6,400 | 1,017,333 | 1:28:20 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0ddc996b3b4d428691c0613f72eed7f7) |
+| RLOO | 40 | 94.84% | 88.01% [86.59, 89.43] | +26.36 [+24.74, +27.98] | 89.26% [87.93, 90.59] | +5.97 [+4.99, +6.95] | 6,400 | 947,308 | 1:27:01 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4218622785f8450eb6d582b9e99c9769) |
+| RestEM | 10 | 92.43% | 84.49% [82.85, 86.12] | +22.84 [+21.31, +24.37] | 89.31% [87.96, 90.65] | +6.01 [+5.00, +7.02] | 6,400 | 874,590 | 4:17:52 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/54f505cdeb5a4a369d39b5ab230a09fa) |
+| VinePPO-smoke | 4 | 82.04% | 75.99% [74.27, 77.71] | +14.34 [+13.14, +15.55] | 88.95% [87.64, 90.27] | +5.66 [+4.74, +6.59] | 512 | 4,764,355 | 0:42:50 | [Run](https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a24729e0827d4a63a943a05a240d87b7) |
+
+Paired differences between trained arms, GSM8K:
+
+| Comparison | strict | lenient |
+|---|---|---|
+| GRPO minus RLOO | -0.13 [-0.82, +0.56] | +0.51 [-0.11, +1.13] |
+| GRPO minus RestEM | +3.39 [+2.43, +4.34] | +0.46 [-0.19, +1.11] |
+| GRPO minus VinePPO-smoke | +11.88 [+10.69, +13.08] | +0.82 [+0.25, +1.38] |
+| RLOO minus RestEM | +3.52 [+2.58, +4.46] | -0.04 [-0.48, +0.39] |
+| RLOO minus VinePPO-smoke | +12.02 [+10.73, +13.30] | +0.31 [-0.23, +0.85] |
+| RestEM minus VinePPO-smoke | +8.50 [+7.43, +9.56] | +0.35 [-0.26, +0.96] |
+
+Training health, GSM8K (mean over all iterations):
+
+| Arm | Iterations | Reward | Clip (%) | Grad norm | Truncated (%) | Length | Accepted per round | Validation by iteration |
+|---|---|---|---|---|---|---|---|---|
+| GRPO | 50 | 0.790 | 0.121 | 0.080 | 0.422 | 158.958 | — | 10 → 84.05, 20 → 92.43, 30 → 93.10, 40 → 93.36, 50 → 93.83 |
+| RLOO | 50 | 0.811 | 39.578 | 3.749 | 0.328 | 148.017 | — | 10 → 91.15, 20 → 94.24, 30 → 94.57, 40 → 94.84, 50 → 94.44 |
+| RestEM | 10 | 0.778 | — | 0.068 | 0.250 | 136.655 | 499.500 | 1 → 83.11, 2 → 88.07, 3 → 90.08, 4 → 90.55, 5 → 91.69, 6 → 91.55, 7 → 91.35, 8 → 92.09, 9 → 92.02, 10 → 92.43 |
+| VinePPO-smoke | 4 | 0.510 | 0.145 | 0.092 | 0.195 | 146.428 | — | 2 → 71.58, 4 → 82.04 |
+
+Answer format, GSM8K:
+
+| Arm | Responses | With a `####` answer | Truncated | Right final number, marked wrong |
+|---|---:|---:|---:|---:|
+| SFT | 21,104 | 17,319 (82.07%) | 69 | 4,568 |
+| GRPO | 21,104 | 21,040 (99.70%) | 63 | 400 |
+| RLOO | 21,104 | 21,012 (99.56%) | 85 | 265 |
+| RestEM | 21,104 | 20,990 (99.46%) | 78 | 1,017 |
+| VinePPO-smoke | 21,104 | 19,841 (94.02%) | 74 | 2,736 |
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:19:55
+Job ID:        7293331
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-test-critic-and-olmo-tables-v2
+Resources:     cpu=2,mem=6G,node=1
+Rsrc Used:     cput=00:00:40,vmem=0,walltime=00:00:20,mem=832300K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-1
+---------------------------------------

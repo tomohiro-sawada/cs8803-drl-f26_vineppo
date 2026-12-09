@@ -1,0 +1,504 @@
+{
+  "cutoff_seconds": 47203.38996977068,
+  "run": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30",
+  "lineage": [
+    "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30"
+  ],
+  "timing_sources": [
+    {
+      "metrics": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/metrics.jsonl",
+      "metrics_sha256": "7ab62dfd3fa670e7fe84220b4417d9220bca208e29e6ec822426646d84e23a6b",
+      "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a",
+      "start_iteration": 0
+    },
+    {
+      "metrics": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/metrics.jsonl",
+      "metrics_sha256": "61a169849bd11951cc451e86db7b7a92e8de441835c563b80d720fc029c115e5",
+      "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74",
+      "start_iteration": 302
+    },
+    {
+      "metrics": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0002/metrics.jsonl",
+      "metrics_sha256": "8c798d1a32ff70a200fc3c017117841325c246e96484d8c025829648d0b5649a",
+      "metadata_sha256": "92b38a401396723fe6d81bed53fac0cd3a76368e3a59a8809dd8111e7b21de0d",
+      "start_iteration": 634
+    }
+  ],
+  "source_selection": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0002/selection-frozen.json",
+  "source_selection_sha256": "a72a8eeb9bb4b26e4ca29d2e4ae32b2020f7960e6a173447868cc20a76c4a185",
+  "training_seed": 43,
+  "full_measured_seconds": 57049.225017942605,
+  "full_clock_gaps": [],
+  "last_verified_eligible_iteration": 525,
+  "winner_iteration": 500,
+  "candidates": [
+    {
+      "iteration": 25,
+      "validation_accuracy": 0.5583109919571045,
+      "seconds": 2896.628550088033,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-25.pt",
+        "sha256": "0ce73f6f9118b2660249234f1de4de037202fb886b08ca44f8a30ba011c68577",
+        "iteration": 25
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 12800
+    },
+    {
+      "iteration": 50,
+      "validation_accuracy": 0.6400804289544235,
+      "seconds": 5140.124940359034,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-50.pt",
+        "sha256": "be99536882c17ef3c51b13fb3130a18128cf45fc496d61f764a28a9da6d7a635",
+        "iteration": 50
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 25600
+    },
+    {
+      "iteration": 75,
+      "validation_accuracy": 0.6648793565683646,
+      "seconds": 7339.664517000318,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-75.pt",
+        "sha256": "d5d5773a99ee0a288f32991c3b596a4826c293deadf4b94b0a51bc1eaeed9c90",
+        "iteration": 75
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 38400
+    },
+    {
+      "iteration": 100,
+      "validation_accuracy": 0.6742627345844504,
+      "seconds": 9464.256828143494,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-100.pt",
+        "sha256": "a5068a1209e80091a5f066c331d2651744d66e08053e2726f316dd2af121af00",
+        "iteration": 100
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 51200
+    },
+    {
+      "iteration": 125,
+      "validation_accuracy": 0.6970509383378016,
+      "seconds": 11656.160031082807,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-125.pt",
+        "sha256": "66a55f92ad3b6e467d9b96c678719c0ccb95649f94569e235e07c54d0f40a060",
+        "iteration": 125
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 64000
+    },
+    {
+      "iteration": 150,
+      "validation_accuracy": 0.7024128686327078,
+      "seconds": 14008.802250422304,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-150.pt",
+        "sha256": "37586be99c634b3aadabcd8ba282f5b274bdf80b748f5c09e348e69c4f26aa7a",
+        "iteration": 150
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 76800
+    },
+    {
+      "iteration": 175,
+      "validation_accuracy": 0.6910187667560321,
+      "seconds": 16436.225487109972,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-175.pt",
+        "sha256": "b5157cde994fb1a5aa08dc6ad5b42797faa76817d8c4d7d46c14a8ebd3a4dd5a",
+        "iteration": 175
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 89600
+    },
+    {
+      "iteration": 200,
+      "validation_accuracy": 0.7057640750670242,
+      "seconds": 18773.541509378236,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-200.pt",
+        "sha256": "a878aea46f50f6597241257a17d7928f92d6cbf5066a511f53833d7c95606945",
+        "iteration": 200
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 102400
+    },
+    {
+      "iteration": 225,
+      "validation_accuracy": 0.6923592493297588,
+      "seconds": 21122.444779701298,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-225.pt",
+        "sha256": "7560952f52628fcccc388d42304acff6fd2c729c0e26452dc3dccf46bac68ca5",
+        "iteration": 225
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 115200
+    },
+    {
+      "iteration": 250,
+      "validation_accuracy": 0.6896782841823057,
+      "seconds": 23371.29271751875,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-250.pt",
+        "sha256": "56bf0a67b1d2cf8c772339408433dab84da8cd7d9c8f35f6be60c8b8a7f11ab5",
+        "iteration": 250
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 128000
+    },
+    {
+      "iteration": 275,
+      "validation_accuracy": 0.6923592493297588,
+      "seconds": 25508.01850206731,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-275.pt",
+        "sha256": "460effe84bebea54984000df1d74f10ac0f4711e352942bd34ce44fb35ca91ed",
+        "iteration": 275
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 140800
+    },
+    {
+      "iteration": 300,
+      "validation_accuracy": 0.6910187667560321,
+      "seconds": 27679.71246556728,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000/checkpoints/iteration-300.pt",
+        "sha256": "0790a7e8064c9361f1ced118feef73209593469aaef4c264f0b71f90ed5aaf15",
+        "iteration": 300
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+        "metadata_sha256": "1ae8710ffad6ac3d970578516768e697e292d91dcc94b3f10f3267996b43b12a"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0000",
+      "primary_responses": 153600
+    },
+    {
+      "iteration": 325,
+      "validation_accuracy": 0.6997319034852547,
+      "seconds": 29853.1826629485,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-325.pt",
+        "sha256": "fa7fd3e696212253fb3b8a2038911ecd05f0de968101eb6de36279bfdd062387",
+        "iteration": 325
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 166400
+    },
+    {
+      "iteration": 350,
+      "validation_accuracy": 0.697721179624665,
+      "seconds": 32009.85760292341,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-350.pt",
+        "sha256": "6492fa33e475a5e95ce546ed5e7615fa8cb6efc9c093fcf749981703200f9b3a",
+        "iteration": 350
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 179200
+    },
+    {
+      "iteration": 375,
+      "validation_accuracy": 0.6829758713136729,
+      "seconds": 34252.24028008082,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-375.pt",
+        "sha256": "6e380e48d3d0d19a2023ec259278e9871e83c870493a83c9c60d9dccd7da9c7f",
+        "iteration": 375
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 192000
+    },
+    {
+      "iteration": 400,
+      "validation_accuracy": 0.6896782841823057,
+      "seconds": 36352.43623443437,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-400.pt",
+        "sha256": "ca7754b5c4e256701e042873ce9c6a5ea73ceb00ae8743aa2b6ad01900fc7d58",
+        "iteration": 400
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 204800
+    },
+    {
+      "iteration": 425,
+      "validation_accuracy": 0.6896782841823057,
+      "seconds": 38436.71254965523,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-425.pt",
+        "sha256": "d8edd53695abc99207bfaad91ae17a3170d9e7c50e0819c2aa5b844a8062c2e7",
+        "iteration": 425
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 217600
+    },
+    {
+      "iteration": 450,
+      "validation_accuracy": 0.6963806970509383,
+      "seconds": 40494.73055813764,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-450.pt",
+        "sha256": "1e6532edf5caf17d257a75ab003ff55370c2ef54157361df94464abb9449d1a3",
+        "iteration": 450
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 230400
+    },
+    {
+      "iteration": 475,
+      "validation_accuracy": 0.6983914209115282,
+      "seconds": 42515.03256626567,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-475.pt",
+        "sha256": "29f3cd43f8af307beb5e8f6a0eff309b3d11fed50a05e19a7701e23dea490b4b",
+        "iteration": 475
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 243200
+    },
+    {
+      "iteration": 500,
+      "validation_accuracy": 0.7151474530831099,
+      "seconds": 44594.233637839556,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-500.pt",
+        "sha256": "2b618a00f741d4ff34348a1418056268bda91559da44ff8c44bfeaca9fff0201",
+        "iteration": 500
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 256000
+    },
+    {
+      "iteration": 525,
+      "validation_accuracy": 0.7064343163538874,
+      "seconds": 46773.52571964869,
+      "missing_iterations": [],
+      "eligibility": "eligible",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-525.pt",
+        "sha256": "0a2852c1481a780fb304b4270f43ecf6c02c5f3e7617f46f4fd4d2c582cef573",
+        "iteration": 525
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 268800
+    },
+    {
+      "iteration": 550,
+      "validation_accuracy": 0.700402144772118,
+      "seconds": 48735.76643119706,
+      "missing_iterations": [],
+      "eligibility": "over_cutoff",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-550.pt",
+        "sha256": "381226b5a8a69110daaae62e8ca8ce5e2f525ec608dc5760a8ba4bd135ee0260",
+        "iteration": 550
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 281600
+    },
+    {
+      "iteration": 575,
+      "validation_accuracy": 0.7097855227882037,
+      "seconds": 50884.056834085844,
+      "missing_iterations": [],
+      "eligibility": "over_cutoff",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-575.pt",
+        "sha256": "6e6bf8d2def99471ddfd52cd8bb40c164161198c89adef788c13ec9e14d226ef",
+        "iteration": 575
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 294400
+    },
+    {
+      "iteration": 600,
+      "validation_accuracy": 0.7024128686327078,
+      "seconds": 53034.245391476434,
+      "missing_iterations": [],
+      "eligibility": "over_cutoff",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-600.pt",
+        "sha256": "89b39631b6a52a4a93147b8546ae2e1185ec07f8a34c51d2cda96a9472a31640",
+        "iteration": 600
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 307200
+    },
+    {
+      "iteration": 625,
+      "validation_accuracy": 0.6990616621983914,
+      "seconds": 55045.61280724732,
+      "missing_iterations": [],
+      "eligibility": "over_cutoff",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001/checkpoints/iteration-625.pt",
+        "sha256": "3f9ae685e15fff7aa8fafdb5d66c2bb9de63c937abd93e8b46c7edc05c1b0f19",
+        "iteration": 625
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+        "metadata_sha256": "3d558367294b429abf66be544e5e89424061c6f85f4257bd99c7c1ddf2742c74"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0001",
+      "primary_responses": 320000
+    },
+    {
+      "iteration": 650,
+      "validation_accuracy": 0.7050938337801609,
+      "seconds": 57049.225017942605,
+      "missing_iterations": [],
+      "eligibility": "over_cutoff",
+      "checkpoint": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0002/checkpoints/iteration-650.pt",
+        "sha256": "bafc138c8fb9dec6f29766ec167362fb50df6610044635645dc77337d44af9c8",
+        "iteration": 650
+      },
+      "checkpoint_source": {
+        "path": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0002",
+        "metadata_sha256": "92b38a401396723fe6d81bed53fac0cd3a76368e3a59a8809dd8111e7b21de0d"
+      },
+      "metric_attempt": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s43-30/attempt-0002",
+      "primary_responses": 332800
+    }
+  ]
+}

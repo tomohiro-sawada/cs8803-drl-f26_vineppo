@@ -8,10 +8,12 @@ from itertools import pairwise
 import pytest
 
 from core.segmentation import (
+    SplitterRejection,
     gsm8k_step_boundaries,
     math_step_boundaries,
     step_boundaries_from_tokens,
 )
+from core.vendor.vineppo import math_extract_steps_inplace as vendored
 from core.vendor.vineppo.math_extract_steps_inplace import split_solution_inplace
 
 
@@ -87,20 +89,60 @@ def _parity_corpus():
     ]
 
 
-def _fingerprint(splitter):
+def _outcomes(texts):
     outcomes = []
-    for text in _parity_corpus():
+    for text in texts:
         try:
-            outcomes.append(["ok", splitter(text)])
+            outcomes.append(["ok", split_solution_inplace(text)])
         except AssertionError:
             outcomes.append(["error", "AssertionError"])
+    return outcomes
+
+
+def _fingerprint(outcomes):
     return hashlib.sha256(json.dumps(outcomes).encode()).hexdigest()
 
 
-def test_pinned_upstream_corpus_fingerprint():
+def _upstream_recover(text, placeholders):
+    """Upstream restores placeholders in insertion order."""
+    for key, value in placeholders.items():
+        text = text.replace(key, value)
+    return text
+
+
+def test_pinned_upstream_corpus_fingerprint(monkeypatch):
     # Computed from the original Git blob 2c37633a..., not from this refactor.
-    assert _fingerprint(split_solution_inplace) == (
+    monkeypatch.setattr(vendored, "_recover", _upstream_recover)
+    assert _fingerprint(_outcomes(_parity_corpus())) == (
         "bf8b192ce89466a4f4c50894705ddae8721572eb8405a1254bc787e8853e4251"
+    )
+
+
+# A \( \) span inside a \[ \] span, as in the OLMo MATH responses upstream rejects.
+NESTED = (
+    r"We start from the substitution. \[ q(x) = y^2 + 4y + 4 \text{ (with \( y = x^2 \))}. \]"
+    " Therefore the range is the interval starting at four."
+)
+
+
+def test_reverse_recovery_departs_from_upstream_only_on_rejected_texts(monkeypatch):
+    corpus = _parity_corpus()
+    repaired = _outcomes(corpus)
+    assert split_solution_inplace(NESTED) == [0, 74, 141]
+    with monkeypatch.context() as patch:
+        patch.setattr(vendored, "_recover", _upstream_recover)
+        upstream = _outcomes(corpus)
+        with pytest.raises(AssertionError):
+            split_solution_inplace(NESTED)
+    changed = [i for i, pair in enumerate(zip(upstream, repaired)) if pair[0] != pair[1]]
+    for i in changed:
+        assert upstream[i] == ["error", "AssertionError"]
+        status, cuts = repaired[i]
+        assert status == "ok" and cuts[0] == 0 and cuts[-1] == len(corpus[i])
+        assert cuts == sorted(cuts)
+    assert len(changed) == 456
+    assert _fingerprint(repaired) == (
+        "82ffb476eab7be1526b6959b46a4150a3257ae548b6d8c783b14e087c31081eb"
     )
 
 
@@ -221,10 +263,13 @@ def test_gsm8k_upstream_degenerate_whitespace_partition_is_rejected(text):
         )
 
 
-@pytest.mark.parametrize("spans", [[(0, 2), (2, 3)], [(0, 1), (0, 3)]])
-def test_gsm8k_newline_cut_inside_sampled_token_is_rejected(spans):
+@pytest.mark.parametrize(
+    "spans,expected", [([(0, 2), (2, 3)], (0, 1, 2)), ([(0, 1), (0, 3)], (0, 2))]
+)
+def test_gsm8k_rounds_inside_token_newline_cuts(spans, expected):
+    assert gsm8k_step_boundaries("a\nb", [10, 11], spans) == expected
     with pytest.raises(AssertionError, match="inside a sampled token"):
-        gsm8k_step_boundaries("a\nb", [10, 11], spans)
+        gsm8k_step_boundaries("a\nb", [10, 11], spans, round_forward=False)
 
 
 def test_gsm8k_exact_token_boundaries_with_trailing_eos():
@@ -428,10 +473,12 @@ def test_token_entry_point_preserves_segmentation_failures(
     byte_tokenizer, dataset, text
 ):
     ids = byte_tokenizer.encode(text, add_special_tokens=False)
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError) as error:
         step_boundaries_from_tokens(
             ids, byte_tokenizer, dataset=dataset, eos_token_ids=[]
         )
+    # Only a vendored MATH splitter failure is the trainer's single-step case.
+    assert isinstance(error.value, SplitterRejection) == (dataset == "math")
 
 
 def test_noncanonical_sampled_ids_keep_their_boundaries(byte_tokenizer):
@@ -443,13 +490,14 @@ def test_noncanonical_sampled_ids_keep_their_boundaries(byte_tokenizer):
     ) == (0, 2, 5)
 
 
-def test_real_tokenizer_token_straddling_newline_is_rejected(byte_tokenizer):
-    byte_tokenizer.add_tokens(["a\nb"])
-    ids = byte_tokenizer.encode("a\nb", add_special_tokens=False)
-    with pytest.raises(AssertionError, match="inside a sampled token"):
-        step_boundaries_from_tokens(
-            ids, byte_tokenizer, dataset="gsm8k", eos_token_ids=[]
-        )
+def test_real_tokenizer_rounds_coincident_gsm8k_cuts(byte_tokenizer):
+    byte_tokenizer.add_tokens(["a\nb\n"])
+    ids = byte_tokenizer.encode("a\nb\nc", add_special_tokens=False)
+    boundaries = step_boundaries_from_tokens(
+        ids, byte_tokenizer, dataset="gsm8k", eos_token_ids=[]
+    )
+    assert boundaries == (0, 1, 2)
+    assert byte_tokenizer.decode(ids[: boundaries[1]]) == "a\nb\n"
 
 
 def test_math_rounds_sampled_ids_that_would_reencode_differently(byte_tokenizer):
@@ -534,4 +582,45 @@ def test_context_with_special_tokens_is_rejected(byte_tokenizer):
             dataset="gsm8k",
             eos_token_ids=[],
             context_ids=[byte_tokenizer.pad_token_id, *ids],
+        )
+
+
+def test_chat_prompt_controls_are_allowlisted_without_changing_response_ids(
+    byte_tokenizer,
+):
+    byte_tokenizer.backend_tokenizer.add_special_tokens(["<|im_start|>", "<|im_end|>"])
+    start, end = byte_tokenizer.convert_tokens_to_ids(["<|im_start|>", "<|im_end|>"])
+    assert not {start, end}.intersection(byte_tokenizer.all_special_ids)
+    eos = byte_tokenizer.eos_token_id
+    ids = byte_tokenizer.encode("first step\nsecond", add_special_tokens=False) + [eos]
+    prompt = [start, *byte_tokenizer.encode("question", add_special_tokens=False), end]
+    plain = step_boundaries_from_tokens(
+        ids, byte_tokenizer, dataset="gsm8k", eos_token_ids=[eos]
+    )
+    decorated = step_boundaries_from_tokens(
+        ids,
+        byte_tokenizer,
+        dataset="gsm8k",
+        eos_token_ids=[eos],
+        context_ids=prompt,
+        context_special_ids=[start, end],
+    )
+    assert decorated == plain
+    with pytest.raises(AssertionError, match="other special tokens"):
+        step_boundaries_from_tokens(
+            [start, *ids],
+            byte_tokenizer,
+            dataset="gsm8k",
+            eos_token_ids=[eos],
+            context_ids=prompt,
+            context_special_ids=[start, end],
+        )
+    with pytest.raises(AssertionError, match="Context contains special tokens"):
+        step_boundaries_from_tokens(
+            ids,
+            byte_tokenizer,
+            dataset="gsm8k",
+            eos_token_ids=[eos],
+            context_ids=prompt,
+            context_special_ids=[start],
         )

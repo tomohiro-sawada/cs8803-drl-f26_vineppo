@@ -1,0 +1,113 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 21:17:36
+Job ID:    7208659
+User ID:   tsawada7
+Account:   math
+Job name:  bucket-archive-push-verify
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/bench-grpo-hf-01: 5 files, 4552490574 bytes
+pushed training/pace_ice/bench-grpo-vllm-colocated-01: 10 files, 4603004004 bytes
+pushed training/pace_ice/bench-grpo-vllm-colocated-h100-02: 10 files, 4603004041 bytes
+pushed training/pace_ice/bench-vineppo-hf-h100-02: 5 files, 4552491508 bytes
+pushed training/pace_ice/bench-vineppo-vllm-colocated-02: 10 files, 4603004972 bytes
+pushed training/pace_ice/checkpoint-review-compact-lora-01: 39 files, 4756367326 bytes
+pushed training/pace_ice/checkpoint-review-full-01: 38 files, 9157020690 bytes
+pushed training/pace_ice/hf-control-grpo-20261119: 4 files, 4552487587 bytes
+pushed training/pace_ice/hf-control-vineppo-20261119: 4 files, 4552488341 bytes
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01: 198 files, 13747075191 bytes
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02: 198 files, 4793491161 bytes
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01: 391 files, 4970752858 bytes
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed43-vllm-h100-200iter-01: 199 files, 4945722083 bytes
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed44-vllm-h100-200iter-01: 198 files, 4794037403 bytes
+pushed training/pace_ice/long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01: 197 files, 9195406890 bytes
+pushed training/pace_ice/long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02: 199 files, 4946344866 bytes
+pushed training/pace_ice/long-vineppo-rhomath-gsm8k-seed43-vllm-h100-200iter-01: 199 files, 4946421475 bytes
+pushed training/pace_ice/long-vineppo-rhomath-gsm8k-seed44-vllm-h100-200iter-01: 199 files, 4945810170 bytes
+pushed training/pace_ice/math-grading-profile-01: 5 files, 2187383 bytes
+pushed training/pace_ice/math-vineppo-strict-smoke-01: 27 files, 4605021555 bytes
+pushed training/pace_ice/math-vineppo-strict-smoke-02: 20 files, 203732981 bytes
+pushed training/pace_ice/pilot-grpo-rhomath-gsm8k-seed42-vllm-colocated-01: 61 files, 13710157201 bytes
+pushed training/pace_ice/pilot-grpo-rhomath-gsm8k-seed42-vllm-colocated-02: 95 files, 4687634667 bytes
+pushed training/pace_ice/pilot-grpo-rhomath-gsm8k-seed42-vllm-h100-4rounds-01: 149 files, 9188419040 bytes
+pushed training/pace_ice/pilot-vineppo-rhomath-gsm8k-seed42-vllm-h100-4rounds-01: 24 files, 52257801 bytes
+pushed training/pace_ice/pilot-vineppo-rhomath-gsm8k-seed42-vllm-h100-4rounds-02: 149 files, 9189064158 bytes
+pushed training/pace_ice/review-slurm: 26 files, 90618 bytes
+pushed training/pace_ice/sampler-acceptance-1p1-a40-01: 6 files, 50513316 bytes
+pushed training/pace_ice/sampler-acceptance-rhomath-h100-1plus3-01: 6 files, 50516017 bytes
+pushed training/pace_ice/sampler-replay-rhomath-h100-1plus1-01: 7 files, 50544757 bytes
+pushed training/pace_ice/sampler-replay-rhomath-h100-1plus3-01: 7 files, 50545987 bytes
+pushed training/pace_ice/segmentation-rate-01: 5 files, 1004418 bytes
+pushed training/pace_ice/segmentation-rate-02: 5 files, 1003746 bytes
+pushed training/pace_ice/segmentation-rate-math-01: 5 files, 1470223 bytes
+pushed training/pace_ice/segmentation-vllm-gsm8k-7198550: 16 files, 102972067 bytes
+pushed training/pace_ice/segmentation-vllm-math-7198549: 17 files, 104038542 bytes
+pushed training/pace_ice/sft-baseline-test-rhomath-gsm8k-vllm-h100-01: 37 files, 22244707 bytes
+pushed training/pace_ice/slurm-lifecycle-probe-20261120: 10 files, 10520 bytes
+pushed training/pace_ice/smoke-e2e-grpo-01: 83 files, 9179865872 bytes
+pushed training/pace_ice/smoke-e2e-vineppo-01: 29 files, 4604056823 bytes
+pushed training/pace_ice/smoke-e2e-vineppo-gsm8k-compact-h100-01: 104 files, 4780244877 bytes
+pushed training/pace_ice/smoke-resume-grpo-01: 10 files, 4603000022 bytes
+pushed training/pace_ice/smoke-selection-resume-rhomath-h100-01: 36 files, 9156986958 bytes
+pushed training/pace_ice/smoke-selection-resume-rhomath-h100-02: 29 files, 4604214039 bytes
+pushed training/pace_ice/smoke-vllm-1p1-grpo-a40-01: 9 files, 4603001403 bytes
+pushed training/pace_ice/smoke-vllm-1p1-vineppo-a40-01: 9 files, 4603002107 bytes
+verified training/pace_ice/bench-grpo-hf-01: 5 files, 4552490574 bytes
+verified training/pace_ice/bench-grpo-vllm-colocated-01: 10 files, 4603004004 bytes
+verified training/pace_ice/bench-grpo-vllm-colocated-h100-02: 10 files, 4603004041 bytes
+verified training/pace_ice/bench-vineppo-hf-h100-02: 5 files, 4552491508 bytes
+verified training/pace_ice/bench-vineppo-vllm-colocated-02: 10 files, 4603004972 bytes
+verified training/pace_ice/checkpoint-review-compact-lora-01: 39 files, 4756367326 bytes
+verified training/pace_ice/checkpoint-review-full-01: 38 files, 9157020690 bytes
+verified training/pace_ice/hf-control-grpo-20261119: 4 files, 4552487587 bytes
+verified training/pace_ice/hf-control-vineppo-20261119: 4 files, 4552488341 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-01: 198 files, 13747075191 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-200iter-02: 198 files, 4793491161 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed42-vllm-h100-500iter-01: 391 files, 4970752858 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed43-vllm-h100-200iter-01: 199 files, 4945722083 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed44-vllm-h100-200iter-01: 198 files, 4794037403 bytes
+verified training/pace_ice/long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-01: 197 files, 9195406890 bytes
+verified training/pace_ice/long-vineppo-rhomath-gsm8k-seed42-vllm-h100-200iter-02: 199 files, 4946344866 bytes
+verified training/pace_ice/long-vineppo-rhomath-gsm8k-seed43-vllm-h100-200iter-01: 199 files, 4946421475 bytes
+verified training/pace_ice/long-vineppo-rhomath-gsm8k-seed44-vllm-h100-200iter-01: 199 files, 4945810170 bytes
+verified training/pace_ice/math-grading-profile-01: 5 files, 2187383 bytes
+verified training/pace_ice/math-vineppo-strict-smoke-01: 27 files, 4605021555 bytes
+verified training/pace_ice/math-vineppo-strict-smoke-02: 20 files, 203732981 bytes
+verified training/pace_ice/pilot-grpo-rhomath-gsm8k-seed42-vllm-colocated-01: 61 files, 13710157201 bytes
+verified training/pace_ice/pilot-grpo-rhomath-gsm8k-seed42-vllm-colocated-02: 95 files, 4687634667 bytes
+verified training/pace_ice/pilot-grpo-rhomath-gsm8k-seed42-vllm-h100-4rounds-01: 149 files, 9188419040 bytes
+verified training/pace_ice/pilot-vineppo-rhomath-gsm8k-seed42-vllm-h100-4rounds-01: 24 files, 52257801 bytes
+verified training/pace_ice/pilot-vineppo-rhomath-gsm8k-seed42-vllm-h100-4rounds-02: 149 files, 9189064158 bytes
+verified training/pace_ice/review-slurm: 26 files, 90618 bytes
+verified training/pace_ice/sampler-acceptance-1p1-a40-01: 6 files, 50513316 bytes
+verified training/pace_ice/sampler-acceptance-rhomath-h100-1plus3-01: 6 files, 50516017 bytes
+verified training/pace_ice/sampler-replay-rhomath-h100-1plus1-01: 7 files, 50544757 bytes
+verified training/pace_ice/sampler-replay-rhomath-h100-1plus3-01: 7 files, 50545987 bytes
+verified training/pace_ice/segmentation-rate-01: 5 files, 1004418 bytes
+verified training/pace_ice/segmentation-rate-02: 5 files, 1003746 bytes
+verified training/pace_ice/segmentation-rate-math-01: 5 files, 1470223 bytes
+verified training/pace_ice/segmentation-vllm-gsm8k-7198550: 16 files, 102972067 bytes
+verified training/pace_ice/segmentation-vllm-math-7198549: 17 files, 104038542 bytes
+verified training/pace_ice/sft-baseline-test-rhomath-gsm8k-vllm-h100-01: 37 files, 22244707 bytes
+verified training/pace_ice/slurm-lifecycle-probe-20261120: 10 files, 10520 bytes
+verified training/pace_ice/smoke-e2e-grpo-01: 83 files, 9179865872 bytes
+verified training/pace_ice/smoke-e2e-vineppo-01: 29 files, 4604056823 bytes
+verified training/pace_ice/smoke-e2e-vineppo-gsm8k-compact-h100-01: 104 files, 4780244877 bytes
+verified training/pace_ice/smoke-resume-grpo-01: 10 files, 4603000022 bytes
+verified training/pace_ice/smoke-selection-resume-rhomath-h100-01: 36 files, 9156986958 bytes
+verified training/pace_ice/smoke-selection-resume-rhomath-h100-02: 29 files, 4604214039 bytes
+verified training/pace_ice/smoke-vllm-1p1-grpo-a40-01: 9 files, 4603001403 bytes
+verified training/pace_ice/smoke-vllm-1p1-vineppo-a40-01: 9 files, 4603002107 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 22:31:26
+Job ID:        7208659
+User ID:       tsawada7
+Account:       math
+Job name:      bucket-archive-push-verify
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=04:55:24,vmem=0,walltime=01:13:51,mem=16829224K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-002-36-0
+---------------------------------------

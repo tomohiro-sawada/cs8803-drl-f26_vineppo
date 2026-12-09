@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/experiments/training/pace_ice/handoff_20261120/vp-math-splitter-failures.py", line 26, in <module>
+    cuts = seg.step_boundaries_from_tokens(row["token_ids"], Proxy, dataset="math", eos_token_ids=eos, context_ids=row["prompt_ids"], context_special_ids=controls)
+  File "/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/src/core/segmentation.py", line 82, in step_boundaries_from_tokens
+    token for token, added in tokenizer.added_tokens_decoder.items() if added.special
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'Proxy' has no attribute 'added_tokens_decoder'

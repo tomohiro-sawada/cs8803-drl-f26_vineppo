@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 16:37:18
+Job ID:    7230164
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-arc-rho-vineppo-200-s43-03
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/handoff-rho-vineppo-200-s43-03: 212 files, 4795087980 bytes
+verified training/pace_ice/handoff-rho-vineppo-200-s43-03: 212 files, 4795087980 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 16:42:06
+Job ID:        7230164
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-arc-rho-vineppo-200-s43-03
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:14:21,vmem=0,walltime=00:04:47,mem=6682028K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-1
+---------------------------------------

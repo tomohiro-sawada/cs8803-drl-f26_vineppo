@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-23-2026 05:04:13
+Job ID:    7251113
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-vine-recovery-mirror
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-23-2026 05:04:20
+Job ID:        7251113
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-vine-recovery-mirror
+Resources:     cpu=1,mem=3G,node=1
+Rsrc Used:     cput=00:00:07,vmem=0,walltime=00:00:07,mem=1106324K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

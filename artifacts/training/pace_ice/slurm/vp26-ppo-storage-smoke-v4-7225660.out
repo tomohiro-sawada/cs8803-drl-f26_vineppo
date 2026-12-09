@@ -1,0 +1,26 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 13:17:33
+Job ID:    7225660
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-ppo-storage-smoke-v4
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-smoke-ppo-06/attempt-0000/checkpoints/frozen-lora.pt: 4400347131 bytes (checkpoint history)
+verified training/pace_ice/handoff-smoke-ppo-06/attempt-0000/checkpoints/critic-2.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-smoke-ppo-06/attempt-0000/checkpoints/iteration-2.pt: 151914948 bytes (checkpoint history)
+Stopping at completed iteration 2 for the allocation deadline
+Completed iteration 2; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-smoke-ppo-06/attempt-0000
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:23:09
+Job ID:        7225660
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-ppo-storage-smoke-v4
+Resources:     cpu=12,gres/gpu:h200=1,mem=96G,node=1
+Rsrc Used:     cput=01:07:24,vmem=0,walltime=00:05:37,mem=30184K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-9-0
+---------------------------------------

@@ -7,27 +7,31 @@ cluster=$1
 mode=$2
 shift 2
 case "$cluster" in skynet|pace_ice) ;; *) fail "Unknown cluster: $cluster" ;; esac
-case "$mode" in train|benchmark|evaluate) ;; *) fail "Unknown mode: $mode" ;; esac
+case "$mode" in train|benchmark|evaluate|cutoff-test) ;; *) fail "Unknown mode: $mode" ;; esac
 cd "${SLURM_SUBMIT_DIR:?Submit with sbatch from the repository root}"
 
 args=("$@")
 task= model= dataset= output= resume= expected_gpu= backend=hf workers=0 placement=dedicated context=2048 rank=16
+cutoff_selection= training_output=
 while (( $# )); do
     [[ $# -ge 2 && -n $2 && $2 != --* ]] || fail "Missing value for $1"
     case "$1" in
         --algorithm)
             case "$2" in
-                vineppo|grpo|rloo) ;;
+                vineppo|grpo|rloo|restem) ;;
                 ppo) [[ $cluster == pace_ice ]] || fail 'PPO is not supported on Skynet; use PACE ICE' ;;
-                *) fail "Unsupported algorithm: $2 (choose vineppo, ppo, grpo, or rloo)" ;;
+                *) fail "Unsupported algorithm: $2 (choose vineppo, ppo, grpo, rloo, or restem)" ;;
             esac ;;
         --resume-selection) [[ -e $2 ]] || fail "Resume selection does not exist: $2" ;;
-        --evaluation|--validation-rounds|--eval-batch-size|--eval-seed|--eval-timeout-seconds) ;;
+        --evaluation|--validation-rounds|--eval-batch-size|--eval-seed|--eval-timeout-seconds|--archive-checkpoints|--lr-schedule|--resume-audit) ;;
         --wandb-mode|--wandb-project|--wandb-entity|--wandb-group|--wandb-name) ;;
         --task) task=$2 ;;
+        --model-protocol) ;;
         --model-path) model=$2 ;;
         --dataset-path) dataset=$2 ;;
         --output) output=$2 ;;
+        --cutoff-selection) cutoff_selection=$2 ;;
+        --training-output) training_output=$2 ;;
         --resume) resume=$2 ;;
         --expected-gpu) expected_gpu=$2 ;;
         --backend) backend=$2 ;;
@@ -35,11 +39,18 @@ while (( $# )); do
         --worker-placement) placement=$2 ;;
         --max-sequence-length) context=$2 ;;
         --lora-rank) rank=$2 ;;
-        --num-iterations|--warmup-iterations|--prompts-per-iteration|--num-samples|--mc-num-samples|--update-epochs|--minibatch-size|--microbatch-size|--max-new-tokens|--learning-rate|--critic-learning-rate|--math-grader-workers|--seed|--checkpoint-every|--checkpoint-format|--keep-checkpoints|--dtype|--finetuning|--lora-alpha) ;;
+        --num-iterations|--warmup-iterations|--prompts-per-iteration|--num-samples|--mc-num-samples|--update-epochs|--minibatch-size|--microbatch-size|--max-new-tokens|--learning-rate|--critic-learning-rate|--critic-lora-rank|--kl-coef|--renyi2-coef|--math-grader-workers|--seed|--checkpoint-every|--resume-checkpoint-every|--checkpoint-format|--keep-checkpoints|--dtype|--finetuning|--lora-alpha) ;;
         *) fail "Unsupported option: $1 (mode is fixed by the SLURM wrapper; use --option value)" ;;
     esac
     shift 2
 done
+if [[ $mode == cutoff-test ]]; then
+    [[ $cluster == pace_ice && $task == gsm8k && $expected_gpu == H100 && $backend == vllm &&
+       $placement == colocated && -f $cutoff_selection && -d $training_output ]] ||
+        fail 'Cutoff test requires PACE H100, GSM8K, colocated vLLM, and a frozen cutoff selection'
+else
+    [[ -z $cutoff_selection && -z $training_output ]] || fail 'Cutoff inputs require cutoff-test mode'
+fi
 case "$task" in gsm8k|math) ;; *) fail '--task gsm8k|math is required' ;; esac
 [[ -n $model && -d $model ]] || fail '--model-path must name an existing local model directory'
 [[ -n $dataset && -e $dataset ]] || fail '--dataset-path must name an existing local dataset'
@@ -116,6 +127,12 @@ if [[ $mode == evaluate ]]; then
         *) fail "Unexpected finalization status: $status" ;;
     esac
 fi
+if [[ $mode == cutoff-test ]]; then
+    run=("$python" -m experiments.training.evaluate)
+    options=(--split test --backend vllm --num-workers "$workers" --worker-dir "$worker_dir"
+        --expected-gpu H100 --rounds 16 --seed 42 --batch-size 256
+        --training-output "$training_output" --cutoff-selection "$cutoff_selection" --output "$output")
+fi
 run+=("${options[@]}")
 [[ $backend == vllm ]] || exec srun --ntasks=1 "${run[@]}"
 
@@ -158,10 +175,15 @@ start_step() {
     ) &
     pids+=("$!")
 }
+# vLLM accepts rank-4 adapters in a worker with capacity 8.
+worker_rank=$rank
+if [[ $rank == 4 ]]; then
+    worker_rank=8
+fi
 for ((worker = 0; worker < workers; worker++)); do
     start_step worker "${step[@]}" --output="$worker_dir/worker-$worker.log" "$VLLM_PYTHON" experiments/training/vllm_worker.py \
         --rank "$worker" --model-path "$model" --worker-dir "$worker_dir" \
-        --max-sequence-length "$context" --max-lora-rank "$rank" \
+        --max-sequence-length "$context" --max-lora-rank "$worker_rank" \
         --gpu-memory-utilization "$worker_memory"
 done
 start_step learner "${step[@]}" "${run[@]}"

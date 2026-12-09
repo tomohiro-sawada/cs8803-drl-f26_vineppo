@@ -11,7 +11,39 @@ from peft.tuners.lora import LoraLayer
 from transformers import GPT2Config, GPT2LMHeadModel, LlamaConfig, LlamaForCausalLM
 
 from core.inference import HFInference, token_logprobs
-from core.lora import apply_lora, lora_identity
+from core.lora import apply_lora, lora_identity, renyi2_penalty
+
+
+def test_renyi2_penalty_matches_dense_value_and_gradient():
+    rng = torch.Generator().manual_seed(42)
+    a, b = [
+        torch.randn(*shape, generator=rng).requires_grad_()
+        for shape in ((3, 7), (5, 3))
+    ]
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        penalty = renyi2_penalty([(a, b)])
+    dense = b @ a
+    singular_values = torch.linalg.svdvals(dense)
+    reference = (
+        singular_values.pow(4).sum().log() - 2 * singular_values.square().sum().log()
+    )
+    torch.testing.assert_close(penalty, reference)
+    for actual, expected in zip(
+        torch.autograd.grad(penalty, (a, b)),
+        torch.autograd.grad(reference, (a, b)),
+        strict=True,
+    ):
+        torch.testing.assert_close(actual, expected)
+
+    for left, right in (
+        (a.detach(), torch.zeros_like(b)),
+        (a[:1].detach(), b[:, :1].detach()),
+    ):
+        factors = left.requires_grad_(), right.requires_grad_()
+        penalty = renyi2_penalty([factors])
+        assert torch.isfinite(penalty)
+        for gradient in torch.autograd.grad(penalty, factors):
+            torch.testing.assert_close(gradient, torch.zeros_like(gradient))
 
 
 @pytest.fixture(params=["llama", "gpt2"])

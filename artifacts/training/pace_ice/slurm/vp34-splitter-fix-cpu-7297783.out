@@ -1,0 +1,55 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 19:36:00
+Job ID:    7297783
+User ID:   tsawada7
+Account:   math
+Job name:  vp34-splitter-fix-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+.........................F.............................................. [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+______ test_reverse_recovery_departs_from_upstream_only_on_rejected_texts ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155548b1ad70>
+
+    def test_reverse_recovery_departs_from_upstream_only_on_rejected_texts(monkeypatch):
+        corpus = [*_parity_corpus(), NESTED]
+        repaired = _outcomes(corpus)
+        with monkeypatch.context() as patch:
+            patch.setattr(vendored, "_recover", _upstream_recover)
+            upstream = _outcomes(corpus)
+        changed = [i for i, pair in enumerate(zip(upstream, repaired)) if pair[0] != pair[1]]
+        assert corpus.index(NESTED) in changed
+        for i in changed:
+            assert upstream[i] == ["error", "AssertionError"]
+            status, cuts = repaired[i]
+            assert status == "ok" and cuts[0] == 0 and cuts[-1] == len(corpus[i])
+            assert cuts == sorted(cuts)
+>       assert (len(changed), _fingerprint(repaired)) == (0, "")
+E       AssertionError: assert (457, 'ec9ccc...74c30144ab6c') == (0, '')
+E         
+E         At index 0 diff: 457 != 0
+E         Use -v to get more diff
+
+tests/core/test_segmentation.py:141: AssertionError
+=========================== short test summary info ============================
+FAILED tests/core/test_segmentation.py::test_reverse_recovery_departs_from_upstream_only_on_rejected_texts
+1 failed, 230 passed in 24.58s
+== failures replay
+{"samples": 512, "failures": 0, "prompts_with_failures": 0}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 19:37:02
+Job ID:        7297783
+User ID:       tsawada7
+Account:       math
+Job name:      vp34-splitter-fix-cpu
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:04:12,vmem=0,walltime=00:01:03,mem=481748K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-20-1
+---------------------------------------

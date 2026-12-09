@@ -14,6 +14,7 @@ from transformers import PreTrainedModel
 
 from algorithms.base import AlgorithmConfig
 from core.data import CriticBatch
+from core.lora import apply_lora
 from core.optimization import assert_fp32_optimizer_state, trainable_fp32_parameters
 
 
@@ -21,26 +22,42 @@ from core.optimization import assert_fp32_optimizer_state, trainable_fp32_parame
 class PPOConfig(AlgorithmConfig):
     gamma: float = 1.0
     lam: float = 0.95
+    value_clip_eps: float | None = None
 
     def __post_init__(self):
         assert isfinite(self.gamma) and 0 <= self.gamma <= 1
         assert isfinite(self.lam) and 0 <= self.lam <= 1
+        assert self.value_clip_eps is None or 0 < self.value_clip_eps < 1
 
 
 class TokenCritic(nn.Module):
-    """Scalar value head on a caller-supplied decoder-only base AutoModel."""
+    """Scalar value head on a caller-supplied decoder-only base AutoModel.
 
-    def __init__(self, backbone: PreTrainedModel):
+    With a LoRA rank, only the FP32 adapters and FP32 value head train. The
+    backbone keeps its loaded precision and is independent of the actor.
+    """
+
+    def __init__(self, backbone: PreTrainedModel, *, lora_rank: int | None = None):
         super().__init__()
         assert isinstance(backbone, PreTrainedModel)
         assert not backbone.config.is_encoder_decoder, "Expected a decoder-only model"
-        self.backbone = backbone
+        self.lora_rank = lora_rank
         parameter = next(backbone.parameters())
+        self.backbone = (
+            backbone
+            if lora_rank is None
+            else apply_lora(
+                backbone,
+                rank=lora_rank,
+                alpha=2 * lora_rank,
+                task_type="FEATURE_EXTRACTION",
+            )
+        )
         self.value_head = nn.Linear(
             backbone.config.hidden_size,
             1,
             device=parameter.device,
-            dtype=parameter.dtype,
+            dtype=parameter.dtype if lora_rank is None else torch.float32,
         )
 
     @property
@@ -62,7 +79,7 @@ class TokenCritic(nn.Module):
             return_dict=True,
         ).last_hidden_state
         assert hidden.shape == (*input_ids.shape, self.config.hidden_size)
-        return self.value_head(hidden).squeeze(-1)
+        return self.value_head(hidden.to(self.value_head.weight.dtype)).squeeze(-1)
 
 
 def token_values(
@@ -139,14 +156,28 @@ def masked_gae(
 
 
 def value_loss(
-    values: Tensor, returns: Tensor, mask: Tensor, *, num_tokens: int | None = None
+    values: Tensor,
+    returns: Tensor,
+    mask: Tensor,
+    *,
+    num_tokens: int | None = None,
+    old_values: Tensor | None = None,
+    value_clip_eps: float | None = None,
 ) -> Tensor:
-    """Half masked MSE with detached targets and an optional accumulation denominator."""
+    """Half masked MSE, clipped against fixed pre-update values when requested."""
     _validate_masked_pair(values, returns, mask)
     tokens = int(mask.sum())
     num_tokens = tokens if num_tokens is None else num_tokens
     assert type(num_tokens) is int and num_tokens >= tokens
-    loss = 0.5 * (values[mask] - returns.detach()[mask]).square().sum() / num_tokens
+    current, target = values[mask], returns.detach()[mask]
+    error = (current - target).square()
+    if value_clip_eps is not None:
+        assert old_values is not None and 0 < value_clip_eps < 1
+        _validate_masked_pair(old_values, returns, mask)
+        old = old_values.detach()[mask]
+        clipped = old + (current - old).clamp(-value_clip_eps, value_clip_eps)
+        error = torch.maximum(error, (clipped - target).square())
+    loss = 0.5 * error.sum() / num_tokens
     assert torch.isfinite(loss), "Nonfinite value loss"
     return loss
 
@@ -161,6 +192,7 @@ def update_critic(
     microbatch_size: int,
     max_grad_norm: float = 1.0,
     generator: torch.Generator | None = None,
+    value_clip_eps: float | None = None,
 ) -> list[dict[str, float]]:
     """Optimize fixed returns; report pre-step token-mean loss and pre-clip norm.
 
@@ -188,7 +220,7 @@ def update_critic(
         assert batch.response_mask.shape == (size, width - 1)
         for field in fields(batch):
             assert getattr(batch, field.name).device == batch.input_ids.device
-        _validate_masked_pair(batch.returns, batch.returns, batch.response_mask)
+        _validate_masked_pair(batch.returns, batch.old_values, batch.response_mask)
         _validate_contiguous(batch.response_mask)
         assert not (
             batch.response_mask
@@ -228,6 +260,8 @@ def update_critic(
                         targets[rows].to(device),
                         batch.response_mask[rows].to(device),
                         num_tokens=tokens,
+                        old_values=batch.old_values[rows].to(device),
+                        value_clip_eps=value_clip_eps,
                     )
                     loss.backward()
                     total_loss += loss.item()

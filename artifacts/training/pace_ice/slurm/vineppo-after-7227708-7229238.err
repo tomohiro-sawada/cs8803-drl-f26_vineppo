@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 5012.90it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16212.91it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 48/200 [00:00<00:00, 451.29it/s]Loading weights:  56%|█████▌    | 111/200 [00:00<00:00, 533.44it/s]Loading weights:  88%|████████▊ | 176/200 [00:00<00:00, 576.10it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 584.33it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-11-21T18:17:38.824] error: *** JOB 7229238 ON atl1-1-03-013-3-0 CANCELLED AT 2026-11-21T18:17:38 DUE to SIGNAL Terminated ***
+[2026-11-21T18:17:38.824] error: *** STEP 7229238.1 ON atl1-1-03-013-3-0 CANCELLED AT 2026-11-21T18:17:38 DUE to SIGNAL Terminated ***

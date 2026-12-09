@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 22:17:20
+Job ID:    7301847
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-real-critic-restore-check
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30", "rank": 16, "iteration": 175, "verified_frozen_critic": "5233d557013caa3dd80aaf4d543eeccf2b775fb1983cef0c1e49794179692fbe"}
+{"run": "handoff-olmo3-gsm8k-ppo-rank256-smoke-s42-30", "rank": 256, "iteration": 4, "verified_frozen_critic": "6798212f2c851905b42b5c523fb12db0c79becd7830356a9245002f1d89225c2"}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 22:19:16
+Job ID:        7301847
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-real-critic-restore-check
+Resources:     cpu=4,mem=40G,node=1
+Rsrc Used:     cput=00:07:48,vmem=0,walltime=00:01:57,mem=13117896K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-2
+---------------------------------------

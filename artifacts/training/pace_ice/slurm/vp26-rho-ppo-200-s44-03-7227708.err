@@ -1,0 +1,93 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   3%|▎         | 6/201 [00:00<00:03, 57.07it/s]Loading weights:  11%|█         | 22/201 [00:00<00:01, 95.36it/s]Loading weights:  16%|█▌        | 32/201 [00:00<00:02, 72.89it/s]Loading weights:  26%|██▋       | 53/201 [00:00<00:01, 102.72it/s]Loading weights:  32%|███▏      | 64/201 [00:00<00:01, 99.96it/s] Loading weights:  37%|███▋      | 75/201 [00:00<00:01, 94.13it/s]Loading weights:  44%|████▍     | 89/201 [00:00<00:01, 89.55it/s]Loading weights:  49%|████▉     | 99/201 [00:01<00:01, 73.00it/s]Loading weights:  54%|█████▎    | 108/201 [00:01<00:01, 75.60it/s]Loading weights:  60%|█████▉    | 120/201 [00:01<00:00, 82.84it/s]Loading weights:  64%|██████▍   | 129/201 [00:01<00:00, 81.39it/s]Loading weights:  69%|██████▊   | 138/201 [00:01<00:00, 80.17it/s]Loading weights:  74%|███████▍  | 149/201 [00:01<00:00, 71.33it/s]Loading weights:  83%|████████▎ | 166/201 [00:01<00:00, 86.81it/s]Loading weights:  87%|████████▋ | 175/201 [00:02<00:00, 71.60it/s]Loading weights:  92%|█████████▏| 184/201 [00:02<00:00, 72.40it/s]Loading weights: 100%|██████████| 201/201 [00:02<00:00, 84.84it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 15865.09it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:   6%|▋         | 13/200 [00:00<00:01, 118.87it/s]Loading weights:  28%|██▊       | 57/200 [00:00<00:00, 299.63it/s]Loading weights:  47%|████▋     | 94/200 [00:00<00:00, 324.11it/s]Loading weights:  66%|██████▌   | 131/200 [00:00<00:00, 339.73it/s]Loading weights:  88%|████████▊ | 175/200 [00:00<00:00, 342.58it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 349.54it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s44-03/attempt-0000/wandb/run-20261121_160303-5329a620820647eb81e22f071d340c75
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-ppo-200-s44-03
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ▂▁▂▂▁▂▁▂▂▁▁▂▁█▂▁▁▁▁▁▁▄▃▁▁▁▆▂▃▁▁▃▂▁▃▁▁▂▂▃
+wandb:         actor_update_seconds ▁▂▆▁▆▁▁▁▁▁▆▆▁▁▂▁█▁▁▁▂▂▁▂▁▂▁▁▁▁▂▁▁▁▁▁▁▁▁▂
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▂▁▂▁▄▂▂▃▄▆▃▃▂▄▃▃▃▅▄▄▄▄▆▅▃▅▆▅▅▃▅▇▄▅▆▄█▄▄█
+wandb:     budget/iteration_seconds ▁▁▁▁▂▂▂▃▃▃▄▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▆▆▇▇▇▇▇▇▇▇███
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▁▁▂▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▄▄▅▅▅▅▅▅▆▆▆▇▇▇▇▇███
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.21024
+wandb:         actor_update_seconds 7.08074
+wandb:          allocated_bytes_end 16970002944
+wandb:                    approx_kl 0.00048
+wandb:     budget/iteration_seconds 7771.15514
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 22272
+wandb:                          +56 ...
+wandb: 
+wandb: 🚀 View run handoff-rho-ppo-200-s44-03 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s44-03/attempt-0000/wandb/run-20261121_160303-5329a620820647eb81e22f071d340c75/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 1119, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 1030, in main
+    trainer.train(
+    ~~~~~~~~~~~~~^
+        **inputs,
+        ^^^^^^^^^
+        record_metrics=trainer.record_metrics,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_at_boundary=trainer.stop_at_boundary,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/src/runtime/train.py", line 697, in train
+    self.save_checkpoint()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 515, in save_checkpoint
+    self.archive_candidate(saved)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 590, in archive_candidate
+    archive_checkpoint(self.critic_checkpoint)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/archive.py", line 25, in archive_checkpoint
+    hf("buckets", "cp", str(path), destination, online=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/scripts/remote_sync/hf_bucket_sync.py", line 81, in hf
+    assert result.returncode == 0, f"hf {' '.join(args)} failed:\n{output[-2000:]}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: hf buckets cp /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s44-03/attempt-0000/checkpoints/critic-175.pt hf://buckets/tsawada/cs8803-drl-f26_vineppo/checkpoint-history/training/pace_ice/handoff-rho-ppo-200-s44-03/attempt-0000/checkpoints/critic-175.pt failed:
+Error: (Request ID: Root=1-6b022625-1219290e1a0c72171dc312cc;9307d97f-f771-4369-a927-ada5f9d83dfc)
+
+403 Forbidden: You need to set up automatic credit recharge to use more storage. You can do so at /settings/billing..
+Cannot access content at: https://huggingface.co/api/buckets/tsawada/cs8803-drl-f26_vineppo/batch.
+Make sure your token has the correct permissions.
+Hint: set HF_DEBUG=1 as environment variable for full traceback.
+
+srun: error: atl1-1-03-013-13-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-13-0: task 0: Killed

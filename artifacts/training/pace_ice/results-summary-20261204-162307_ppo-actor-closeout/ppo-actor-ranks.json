@@ -1,0 +1,240 @@
+{
+  "rho": {
+    "iterations": 200,
+    "samples_per_iteration": 128,
+    "ranks": {
+      "4": {
+        "run": "vp37-rho-ppo-actor-r4-critic-r16-s42",
+        "selected": 175,
+        "strict": [
+          46.42721758908264,
+          44.13399319296635,
+          48.720441985198924
+        ],
+        "training_hours": 1.125160348317198,
+        "slurm": [
+          "7446421"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/169113ab97c9498e9962a16af7c3f170"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          -2.421341925701289,
+          -3.6953433625221987,
+          -1.1473404888803795
+        ]
+      },
+      "16": {
+        "run": "handoff-rho-ppo-lora-critic-rank16-200-s42-30",
+        "selected": 175,
+        "strict": [
+          48.84855951478393,
+          46.538173654834516,
+          51.15894537473334
+        ],
+        "training_hours": 1.128159208927795,
+        "slurm": [
+          "7293227"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4a6e9bc74810491fab4712c0d2c2cc0e"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05
+      },
+      "64": {
+        "run": "vp37-rho-ppo-actor-r64-critic-r16-s42",
+        "selected": 200,
+        "strict": [
+          46.607278241091734,
+          44.28531871286546,
+          48.929237769318014
+        ],
+        "training_hours": 1.050440865328225,
+        "slurm": [
+          "7446309"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/d234d3587c3d419fa0630905b5f8fa84"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          -2.241281273692191,
+          -3.8266022858863415,
+          -0.6559602614980404
+        ]
+      },
+      "256": {
+        "run": "vp37-rho-ppo-actor-r256-critic-r16-s42",
+        "selected": 100,
+        "strict": [
+          37.85538286580743,
+          35.70730966019281,
+          40.00345607142204
+        ],
+        "training_hours": 1.3364285568737735,
+        "slurm": [
+          "7446310"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9977a5130b1341e4824884e064124b2c"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "strict_delta_vs_rank16": [
+          -10.993176648976497,
+          -12.752153719950693,
+          -9.234199578002302
+        ]
+      },
+      "full": {
+        "run": "vp37-rho-ppo-actor-full-critic-r16-s42",
+        "selected": 200,
+        "strict": [
+          43.55098559514784,
+          41.270525469871835,
+          45.831445720423844
+        ],
+        "training_hours": 4.589220622286666,
+        "slurm": [
+          "7446499"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/afc754c3aea74992b2ce9716928990e5"
+        ],
+        "training_backend": "hf",
+        "training_dtype": "float32",
+        "learning_rate": 1e-06,
+        "strict_delta_vs_rank16": [
+          -5.297573919636088,
+          -6.942302304354242,
+          -3.6528455349179345
+        ]
+      }
+    }
+  },
+  "olmo": {
+    "iterations": 50,
+    "samples_per_iteration": 128,
+    "ranks": {
+      "4": {
+        "run": "vp37-olmo-ppo-actor-r4-critic-r16-s42",
+        "selected": 40,
+        "strict": [
+          86.94560272934041,
+          85.46282601079808,
+          88.42837944788273
+        ],
+        "training_hours": 1.6944470323131988,
+        "slurm": [
+          "7446424"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0de72c36c9e94fd3a41208ff53538d6e"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          89.9592494313874,
+          88.67715148186723,
+          91.2413473809076
+        ],
+        "strict_delta_vs_rank16": [
+          -1.8811599696739956,
+          -2.6071270266469346,
+          -1.1551929127010565
+        ]
+      },
+      "16": {
+        "run": "handoff-olmo3-gsm8k-ppo-rank16-50-s42-30",
+        "selected": 50,
+        "strict": [
+          88.82676269901441,
+          87.43870174087078,
+          90.21482365715802
+        ],
+        "training_hours": 1.6620476544870892,
+        "slurm": [
+          "7300739"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/ed6aa7cae74e4ab2942d7b5db541a179"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          90.01137225170584,
+          88.71767072640348,
+          91.30507377700819
+        ]
+      },
+      "64": {
+        "run": "vp37-olmo-ppo-actor-r64-critic-r16-s42",
+        "selected": 30,
+        "strict": [
+          88.83150113722516,
+          87.46126014798222,
+          90.20174212646812
+        ],
+        "training_hours": 1.8190333865864927,
+        "slurm": [
+          "7446422"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0cd3b0492f68425bbd97c5c82ff4a329"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          90.02558756633815,
+          88.74325958147355,
+          91.30791555120273
+        ],
+        "strict_delta_vs_rank16": [
+          0.0047384382107657315,
+          -0.5944320390970911,
+          0.6039089155186225
+        ]
+      },
+      "256": {
+        "run": "vp37-olmo-ppo-actor-r256-critic-r16-s42",
+        "selected": 10,
+        "strict": [
+          86.8224033358605,
+          85.3490620297828,
+          88.29574464193819
+        ],
+        "training_hours": 2.092995091672961,
+        "slurm": [
+          "7446423"
+        ],
+        "wandb": [
+          "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/4cd56685d4f74e3594b3ab7307fca873"
+        ],
+        "training_backend": "vllm",
+        "training_dtype": "bfloat16",
+        "learning_rate": 1e-05,
+        "lenient": [
+          88.65617892342684,
+          87.29542884471604,
+          90.01692900213764
+        ],
+        "strict_delta_vs_rank16": [
+          -2.0043593631539047,
+          -2.842771201512261,
+          -1.1659475247955475
+        ]
+      }
+    }
+  }
+}

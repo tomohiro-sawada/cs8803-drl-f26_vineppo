@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-01-2026 02:53:44
+Job ID:    7446242
+User ID:   tsawada7
+Account:   math
+Job name:  vp37-olmo-ppo-actor-r256-critic-r16-s42-smoke
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 2; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/vp37-olmo-ppo-actor-r256-critic-r16-s42-smoke/attempt-0000
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 03:30:18
+Job ID:        7446242
+User ID:       tsawada7
+Account:       math
+Job name:      vp37-olmo-ppo-actor-r256-critic-r16-s42-smoke
+Resources:     cpu=12,gres/gpu:h200=1,mem=96G,node=1
+Rsrc Used:     cput=07:18:48,vmem=0,walltime=00:36:34,mem=1018216K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-2-0
+---------------------------------------

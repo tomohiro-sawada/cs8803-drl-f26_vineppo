@@ -1,0 +1,5 @@
+displayName,state,model.value.config._name_or_path,cli.value.algorithm,createdAt,duration,budget/sampled_tokens,budget/iteration_seconds,iteration_seconds_mean,eval/validation/pass_at_1,eval/test/pass_at_1,reference_kl,truncation_fraction,vineppo/mc_prefix_value_mean,vineppo/mc_prefix_value_std,vineppo/steps_per_response_mean,kl_loss,grad_norm,actor_learning_rate,raw_advantage_token_std,raw_advantage_token_zero_fraction,response_length_mean,reward_mean,stopped_correctness_mean,approx_kl,clip_frac,ratio_mean
+long-vineppo-rhomath-seed42-h100-200iter,finished,-,-,2026-11-20T07:09:57.000Z,6267,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+long-grpo-rhomath-seed42-h100-200iter,finished,-,-,2026-11-20T05:49:49.000Z,2412,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+pilot-vineppo-rhomath-seed42-h100-4rounds-02,finished,-,-,2026-11-20T05:42:19.000Z,2029,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+pilot-grpo-rhomath-seed42-h100-4rounds,finished,-,-,2026-11-20T04:47:48.000Z,1077,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-

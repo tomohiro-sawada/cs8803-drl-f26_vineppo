@@ -1,0 +1,51 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/49bda9e/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   3%|▎         | 11/355 [00:00<00:04, 69.22it/s]Loading weights:   6%|▌         | 20/355 [00:00<00:04, 77.35it/s]Loading weights:   9%|▉         | 33/355 [00:00<00:03, 98.17it/s]Loading weights:  15%|█▍        | 52/355 [00:00<00:02, 104.08it/s]Loading weights:  18%|█▊        | 63/355 [00:00<00:03, 81.24it/s] Loading weights:  24%|██▍       | 85/355 [00:00<00:02, 114.23it/s]Loading weights:  28%|██▊       | 99/355 [00:00<00:02, 119.90it/s]Loading weights:  32%|███▏      | 113/355 [00:01<00:02, 112.13it/s]Loading weights:  35%|███▌      | 126/355 [00:01<00:02, 105.03it/s]Loading weights:  39%|███▉      | 138/355 [00:01<00:02, 102.45it/s]Loading weights:  42%|████▏     | 149/355 [00:01<00:02, 90.05it/s] Loading weights:  45%|████▌     | 161/355 [00:01<00:02, 96.46it/s]Loading weights:  50%|████▉     | 177/355 [00:01<00:01, 107.84it/s]Loading weights:  53%|█████▎    | 189/355 [00:01<00:01, 92.32it/s] Loading weights:  58%|█████▊    | 205/355 [00:02<00:01, 106.31it/s]Loading weights:  61%|██████    | 217/355 [00:02<00:01, 103.19it/s]Loading weights:  64%|██████▍   | 228/355 [00:02<00:01, 100.26it/s]Loading weights:  67%|██████▋   | 239/355 [00:02<00:01, 83.38it/s] Loading weights:  70%|███████   | 249/355 [00:02<00:01, 79.22it/s]Loading weights:  73%|███████▎  | 259/355 [00:02<00:01, 82.24it/s]Loading weights:  77%|███████▋  | 273/355 [00:02<00:00, 93.14it/s]Loading weights:  80%|███████▉  | 283/355 [00:02<00:00, 88.71it/s]Loading weights:  83%|████████▎ | 293/355 [00:03<00:00, 80.24it/s]Loading weights:  87%|████████▋ | 310/355 [00:03<00:00, 100.38it/s]Loading weights: 100%|██████████| 355/355 [00:03<00:00, 107.26it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 15425.83it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 97231e14c8cc4f11af058e867d3e6af4
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-vineppo-50-s42-30/attempt-0000/wandb/run-20261126_160210-97231e14c8cc4f11af058e867d3e6af4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-math-vineppo-50-s42-30
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/97231e14c8cc4f11af058e867d3e6af4
+wandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ▂▅▁▇▇▇▆▆▆█▂▇▇▇▇▃
+wandb:         actor_update_seconds ▇▄▇▅▃█▃▅▄▄▃▂▁▂▂▂
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▁▅▅▃▆█▅▆▄▄▅▅▅▁▄▄
+wandb:     budget/iteration_seconds ▁▂▂▂▃▃▄▄▅▆▆▆▇▇██
+wandb:      budget/mc_continuations ▁▂▂▃▃▃▄▄▅▅▆▆▇▇██
+wandb:         budget/mc_expansions ▁▂▂▃▃▃▄▄▅▅▆▆▇▇██
+wandb:             budget/mc_tokens ▁▂▂▃▃▃▄▄▅▆▆▆▇▇██
+wandb: budget/primary_continuations ▁▁▂▂▃▃▄▄▅▅▆▆▇▇██
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 2.74485
+wandb:         actor_update_seconds 46.98352
+wandb:          allocated_bytes_end 29674196992
+wandb:                    approx_kl 0.00015
+wandb:     budget/iteration_seconds 51194.3431
+wandb:      budget/mc_continuations 440883
+wandb:         budget/mc_expansions 48987
+wandb:             budget/mc_tokens 112147470
+wandb: budget/primary_continuations 2048
+wandb:                          +66 ...
+wandb: 
+wandb: 🚀 View run handoff-olmo3-math-vineppo-50-s42-30 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/97231e14c8cc4f11af058e867d3e6af4
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-vineppo-50-s42-30/attempt-0000/wandb/run-20261126_160210-97231e14c8cc4f11af058e867d3e6af4/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-018-2-0: task 0: Killed

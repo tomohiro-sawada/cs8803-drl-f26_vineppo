@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:23:38
+Job ID:    7293470
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-real-checkpoint-critic-probe
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"model": "RhoMath", "frozen_parameters": 1034512384, "trainable_parameters": 12617729}
+{"model": "OLMo", "frozen_parameters": 6887272448, "trainable_parameters": 39981057}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:25:58
+Job ID:        7293470
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-real-checkpoint-critic-probe
+Resources:     cpu=4,mem=30G,node=1
+Rsrc Used:     cput=00:09:24,vmem=0,walltime=00:02:21,mem=15867172K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-1-2
+---------------------------------------

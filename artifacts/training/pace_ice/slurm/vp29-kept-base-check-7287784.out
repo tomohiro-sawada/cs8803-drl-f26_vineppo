@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 11:35:18
+Job ID:    7287784
+User ID:   tsawada7
+Account:   math
+Job name:  vp29-kept-base-check
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+086cc6d318d3aeadf44ab916dd960f5dceb56c14dcd0d1e90f5bdfa45d0b9fbf 4400347131 training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0000/checkpoints/frozen-lora.pt
+7a574b6997d1acb19ec12204c10522f106b94ea5ee303417a78c0faa3c1c646a 29192322063 training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/checkpoints/frozen-lora.pt
+kept bases verified
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 11:38:51
+Job ID:        7287784
+User ID:       tsawada7
+Account:       math
+Job name:      vp29-kept-base-check
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:10:39,vmem=0,walltime=00:03:33,mem=16808204K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 08:53:38
+Job ID:    7282895
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-link-olmo3-gsm8k-rloo-50
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+linked /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-rloo-50-s42-20/attempt-0000/checkpoints/frozen-lora.pt 3
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 08:55:10
+Job ID:        7282895
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-link-olmo3-gsm8k-rloo-50
+Resources:     cpu=2,mem=4G,node=1
+Rsrc Used:     cput=00:03:04,vmem=0,walltime=00:01:32,mem=519584K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

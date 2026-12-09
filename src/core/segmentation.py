@@ -13,10 +13,10 @@ Zero-width tokens are allowed only as a trailing
 suffix at len(text), e.g. sampled EOS, and belong to the final step. No prompt,
 padding, normalization, tokenization or decoding is performed by those adapters.
 
-MATH assigns a token spanning a character cut to the earlier step and advances
-the cut to the next complete sampled-token boundary. Cuts that coincide are
-merged. GSM8K requires exact character cuts. Both preserve the sampled IDs.
-Empty/degenerate partitions and upstream segmentation failures raise.
+Both tasks assign tokens spanning character cuts to the earlier step and
+advance the cuts to complete sampled-token boundaries. Coincident cuts merge.
+Empty/degenerate partitions and upstream segmentation failures raise; a MATH
+text the vendored splitter rejects raises SplitterRejection.
 
 GSM8K logic condensed from McGill-NLP/VinePPO, revision
 9f716e68bb934e71da86c226c1699c36b5553faf, src/treetune/tasks/gsm8k.py,
@@ -35,7 +35,11 @@ if TYPE_CHECKING:
 
 from core.vendor.vineppo.math_extract_steps_inplace import split_solution_inplace
 
-MATH_SEGMENTATION_POLICY = "first_character_sampled_tokens_v1"
+MATH_SEGMENTATION_POLICY = "first_character_sampled_tokens_v2_reverse_recovery"
+
+
+class SplitterRejection(AssertionError):
+    """The vendored MATH splitter rejected the response text."""
 
 
 def step_boundaries_from_tokens(
@@ -45,6 +49,7 @@ def step_boundaries_from_tokens(
     dataset: Literal["math", "gsm8k"],
     eos_token_ids: Sequence[int],
     context_ids: Sequence[int] = (),
+    context_special_ids: Sequence[int] = (),
 ) -> tuple[int, ...]:
     """Segment sampled IDs using character offsets from incremental decoding.
 
@@ -64,29 +69,39 @@ def step_boundaries_from_tokens(
         decoded text differently. Derive offsets from decoded sampled prefixes.
         Preserve the pinned upstream splitters' behavior except that GSM8K
         treats everything from the first answer marker onward as one suffix,
-        including repeated markers. MATH splitter errors and degenerate GSM8K
-        whitespace-only partitions propagate.
-        For MATH, advance cuts inside tokens and merge coincident cuts. The same
-        resulting sampled-token boundaries define MC states and PPO credit.
-        For GSM8K, a cut inside a token still raises. Alignment and upstream
-        partition failures raise for both tasks.
+        including repeated markers. MATH splitter errors propagate as
+        SplitterRejection and degenerate GSM8K whitespace-only partitions as
+        AssertionError. Do not substitute a partition here: the trainer alone
+        turns a SplitterRejection into one counted single step.
+        Departures from upstream: recognize special added tokens even when
+        absent from all_special_ids. Only explicitly allowlisted controls may
+        appear in the prompt after an optional leading BOS. For both MATH and
+        GSM8K, advance cuts inside tokens and merge coincident cuts on the
+        sampled sequence. Use those boundaries for both MC states and PPO
+        credit. The vendored MATH splitter restores nested placeholders in
+        reverse insertion order. Alignment and upstream partition failures
+        still raise.
     """
     assert dataset in ("math", "gsm8k"), "Unsupported segmentation dataset"
     assert tokenizer.is_fast, "Segmentation requires a fast tokenizer"
     ids = list(response_ids)
     assert ids and all(type(token) is int and token >= 0 for token in ids)
     assert all(type(token) is int and token >= 0 for token in eos_token_ids)
+    special_ids = set(tokenizer.all_special_ids) | {
+        token for token, added in tokenizer.added_tokens_decoder.items() if added.special
+    }
     has_eos = ids[-1] in eos_token_ids
     content_ids = ids[:-1] if has_eos else ids
     assert not set(content_ids).intersection(
-        set(tokenizer.all_special_ids) | set(eos_token_ids)
+        special_ids | set(eos_token_ids)
     ), "Only one terminal EOS is supported; response contains other special tokens"
     context = list(context_ids)
     if context and context[0] == tokenizer.bos_token_id:
         context = context[1:]
-    assert not set(context).intersection(tokenizer.all_special_ids), (
-        "Context contains special tokens other than one leading BOS"
-    )
+    assert set(context_special_ids) <= special_ids
+    assert set(context).intersection(special_ids) <= set(
+        context_special_ids
+    ), "Context contains special tokens other than one leading BOS"
     decode = partial(
         tokenizer.decode, skip_special_tokens=False, clean_up_tokenization_spaces=False
     )
@@ -131,23 +146,32 @@ def math_step_boundaries(
 
     Implements MATH's answer_prefix=None path. See the module's token-span
     contract; the same validation and exact-token mapping apply to GSM8K.
-    Upstream failures (including short inputs such as "x" and "Short.")
-    propagate as AssertionError. No single-step fallback is substituted.
+    Splitter failures (including short inputs such as "x" and "Short.")
+    raise SplitterRejection. No single-step fallback is substituted here.
     Pass round_forward=False only to replay historical strict diagnostics.
     """
     return _token_step_boundaries(
         text,
         response_ids,
         token_spans,
-        split_solution_inplace,
+        _math_character_boundaries,
         round_forward=round_forward,
     )
+
+
+def _math_character_boundaries(text: str) -> list[int]:
+    try:
+        return split_solution_inplace(text)
+    except AssertionError as error:
+        raise SplitterRejection(*error.args) from error
 
 
 def gsm8k_step_boundaries(
     text: str,
     response_ids: Sequence[int],
     token_spans: Sequence[tuple[int, int]],
+    *,
+    round_forward: bool = True,
 ) -> tuple[int, ...]:
     """Return exact GSM8K token offsets using upstream original-format defaults.
 
@@ -157,9 +181,14 @@ def gsm8k_step_boundaries(
     The suffix starting at the first exact ``\\n#### `` answer marker merges with
     the last nonblank reasoning step, including intervening blank lines and
     any repeated answer markers. See the module's shared token-span contract.
+    Pass round_forward=False only to replay historical strict diagnostics.
     """
     return _token_step_boundaries(
-        text, response_ids, token_spans, _gsm8k_character_boundaries
+        text,
+        response_ids,
+        token_spans,
+        _gsm8k_character_boundaries,
+        round_forward=round_forward,
     )
 
 
@@ -184,7 +213,7 @@ def _token_step_boundaries(
     token_spans: Sequence[tuple[int, int]],
     split_characters: Callable[[str], Sequence[int]],
     *,
-    round_forward: bool = False,
+    round_forward: bool,
 ) -> tuple[int, ...]:
     assert text and response_ids, "Text and sampled response must be nonempty"
     assert len(response_ids) == len(token_spans), "One span per sampled token required"

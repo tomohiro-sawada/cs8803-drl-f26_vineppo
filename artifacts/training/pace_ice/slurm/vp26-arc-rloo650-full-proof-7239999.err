@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/scripts/remote_sync/hf_bucket_sync.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/scripts/remote_sync/hf_bucket_sync.py", line 161, in main
+    {"push": push, "verify": verify}[args.action](args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/scripts/remote_sync/hf_bucket_sync.py", line 119, in push
+    hf(
+    ~~^
+        "buckets",
+        ^^^^^^^^^^
+    ...<3 lines>...
+        *(part for pattern in EXCLUDE for part in ("--exclude", pattern)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/scripts/remote_sync/hf_bucket_sync.py", line 81, in hf
+    assert result.returncode == 0, f"hf {' '.join(args)} failed:\n{output[-2000:]}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: hf buckets sync /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-rloo-650-s42-07 hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-rloo-650-s42-07 --exclude wandb/** --exclude */wandb/** failed:
+Sync plan: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-rloo-650-s42-07 -> hf://buckets/tsawada/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-rloo-650-s42-07
+  Uploads: 515
+  Downloads: 0
+  Deletes: 0
+  Skips: 0
+Syncing...
+Error: (Request ID: Root=1-6b02d37c-616ce6711f1feeb908dff50c;629eaff1-7cd2-4008-bf3e-3d11a37475a9)
+
+403 Forbidden: You need to set up automatic credit recharge to use more storage. You can do so at /settings/billing..
+Cannot access content at: https://huggingface.co/api/buckets/tsawada/cs8803-drl-f26_vineppo/batch.
+Make sure your token has the correct permissions.
+Hint: set HF_DEBUG=1 as environment variable for full traceback.
+

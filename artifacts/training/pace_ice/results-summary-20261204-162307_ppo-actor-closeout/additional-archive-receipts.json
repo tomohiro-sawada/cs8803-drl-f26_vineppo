@@ -1,0 +1,20 @@
+[
+  {
+    "archive_job": "7446241",
+    "archive_path": "training/pace_ice/handoff-olmo3-math-vineppo-50-s42-30",
+    "archive_files": 190,
+    "archive_bytes": 4546547625
+  },
+  {
+    "archive_job": "7446497",
+    "archive_path": "training/pace_ice/value-replay-rho-ppo-full-s42-i650-30",
+    "archive_files": 10,
+    "archive_bytes": 55709585
+  },
+  {
+    "archive_job": "7446497",
+    "archive_path": "training/pace_ice/value-replay-rho-ppo-rank16-s42-i650-30",
+    "archive_files": 9,
+    "archive_bytes": 55745446
+  }
+]

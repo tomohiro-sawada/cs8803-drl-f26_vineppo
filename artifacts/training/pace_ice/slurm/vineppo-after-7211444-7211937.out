@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 00:08:09
+Job ID:    7211937
+User ID:   tsawada7
+Account:   math
+Job name:  vineppo-after-7211444
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 00:10:33
+Job ID:        7211937
+User ID:       tsawada7
+Account:       math
+Job name:      vineppo-after-7211444
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=00:29:00,vmem=0,walltime=00:02:25,mem=24920K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-3-0
+---------------------------------------

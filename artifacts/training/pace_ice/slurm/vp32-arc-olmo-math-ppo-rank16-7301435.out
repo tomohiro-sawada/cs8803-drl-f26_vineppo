@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 19:29:11
+Job ID:    7301435
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-arc-olmo-math-ppo-rank16
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+linked /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-ppo-rank16-50-s42-30/attempt-0000/checkpoints/frozen-lora.pt
+pushed training/pace_ice/handoff-olmo3-math-ppo-rank16-50-s42-30: 157 files, 5025610106 bytes
+verified training/pace_ice/handoff-olmo3-math-ppo-rank16-50-s42-30: 157 files, 5025610106 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 19:36:35
+Job ID:        7301435
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-arc-olmo-math-ppo-rank16
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:22:09,vmem=0,walltime=00:07:23,mem=7906852K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

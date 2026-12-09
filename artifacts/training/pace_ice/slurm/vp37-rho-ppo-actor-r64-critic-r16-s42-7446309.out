@@ -1,0 +1,25 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-01-2026 06:06:22
+Job ID:    7446309
+User ID:   tsawada7
+Account:   math
+Job name:  vp37-rho-ppo-actor-r64-critic-r16-s42
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 200; metrics and summary: /tmp/vineppo-lora-7446309-K0cUYr/training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42/attempt-0000
+Frozen run is complete
+pushed training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42: 205 files, 10704752262 bytes
+verified training/pace_ice/vp37-rho-ppo-actor-r64-critic-r16-s42: 205 files, 10704752262 bytes
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 07:23:52
+Job ID:        7446309
+User ID:       tsawada7
+Account:       math
+Job name:      vp37-rho-ppo-actor-r64-critic-r16-s42
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=15:30:12,vmem=0,walltime=01:17:31,mem=5950700K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-23-0
+---------------------------------------

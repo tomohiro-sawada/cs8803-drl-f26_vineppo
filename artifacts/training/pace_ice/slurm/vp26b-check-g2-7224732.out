@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 12:15:22
+Job ID:    7224732
+User ID:   tsawada7
+Account:   math
+Job name:  vp26b-check-g2
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"run": "/home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/training/pace_ice/handoff-dry-d7-02", "audits": ["/home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/training/pace_ice/handoff-dry-d7-02/attempt-0001/resume-audit.json"], "requests_equal": true}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 12:16:01
+Job ID:        7224732
+User ID:       tsawada7
+Account:       math
+Job name:      vp26b-check-g2
+Resources:     cpu=2,mem=16G,node=1
+Rsrc Used:     cput=00:01:44,vmem=0,walltime=00:00:52,mem=1109356K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

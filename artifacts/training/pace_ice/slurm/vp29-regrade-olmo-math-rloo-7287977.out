@@ -1,0 +1,31 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 11:44:21
+Job ID:    7287977
+User ID:   tsawada7
+Account:   math
+Job name:  vp29-regrade-olmo-math-rloo
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+0389489
+dfa1114fc92dfca2be7804046af23465637819ccec79f3ad7d5da4b97b5b057c  scripts/diagnostics/regrade_evaluation.py
+RLOO-vs-SFT
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-rloo-50-s42-20/attempt-0000/evaluations/test-selected", "records": 8000, "stored_correct": 5713, "regraded_correct": 5713, "grades_changed": 0, "truncated": 182}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-sft-04/test", "records": 8000, "stored_correct": 5647, "regraded_correct": 5647, "grades_changed": 0, "truncated": 189}
+{"first_minus_second_points": {"stored": [0.83, -0.04, 1.69], "regraded": [0.83, -0.04, 1.69]}}
+RLOO-vs-GRPO
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-rloo-50-s42-20/attempt-0000/evaluations/test-selected", "records": 8000, "stored_correct": 5713, "regraded_correct": 5713, "grades_changed": 0, "truncated": 182}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-grpo-50-s42-10/attempt-0000/evaluations/test-selected", "records": 8000, "stored_correct": 5749, "regraded_correct": 5749, "grades_changed": 0, "truncated": 195}
+{"first_minus_second_points": {"stored": [-0.45, -1.21, 0.31], "regraded": [-0.45, -1.21, 0.31]}}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 11:56:36
+Job ID:        7287977
+User ID:       tsawada7
+Account:       math
+Job name:      vp29-regrade-olmo-math-rloo
+Resources:     cpu=8,mem=24G,node=1
+Rsrc Used:     cput=01:38:00,vmem=0,walltime=00:12:15,mem=505476K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-2
+---------------------------------------

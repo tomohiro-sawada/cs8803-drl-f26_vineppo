@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 03:03:49
+Job ID:    7236558
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-olmo3-gsm8k-grpo-50-s42-10
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed iteration 50; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-grpo-50-s42-10/attempt-0000
+Frozen run is complete
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 04:32:09
+Job ID:        7236558
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-olmo3-gsm8k-grpo-50-s42-10
+Resources:     cpu=12,gres/gpu:h200=1,mem=96G,node=1
+Rsrc Used:     cput=17:40:00,vmem=0,walltime=01:28:20,mem=966916K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-30-0
+---------------------------------------

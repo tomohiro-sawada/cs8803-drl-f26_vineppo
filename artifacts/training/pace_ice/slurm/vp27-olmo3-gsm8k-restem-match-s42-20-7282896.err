@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 16508.61it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 12740.25it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run 54f505cdeb5a4a369d39b5ab230a09fa
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-restem-match-s42-20/attempt-0000/wandb/run-20261124_073255-54f505cdeb5a4a369d39b5ab230a09fa
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-gsm8k-restem-match-s42-20
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/54f505cdeb5a4a369d39b5ab230a09fa
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds █▆▅▃▃▂▁▃▄▁
+wandb:         actor_update_seconds ▁▅▆█▅▅▇▄▄▆
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁
+wandb:     budget/iteration_seconds ▁▂▃▃▄▅▆▆▇█
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▂▃▃▄▅▆▆▇█
+wandb:        budget/primary_tokens ▁▂▃▃▄▅▆▆▇█
+wandb:                          +41 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.51911
+wandb:         actor_update_seconds 1203.05668
+wandb:          allocated_bytes_end 29674196992
+wandb:     budget/iteration_seconds 13194.4997
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 6400
+wandb:        budget/primary_tokens 874590
+wandb:                          +59 ...
+wandb: 
+wandb: 🚀 View run handoff-olmo3-gsm8k-restem-match-s42-20 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/54f505cdeb5a4a369d39b5ab230a09fa
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-restem-match-s42-20/attempt-0000/wandb/run-20261124_073255-54f505cdeb5a4a369d39b5ab230a09fa/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-017-30-0: task 0: Killed

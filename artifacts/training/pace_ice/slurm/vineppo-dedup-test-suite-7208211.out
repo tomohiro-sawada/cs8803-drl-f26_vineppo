@@ -1,0 +1,214 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 20:57:26
+Job ID:    7208211
+User ID:   tsawada7
+Account:   math
+Job name:  vineppo-dedup-test-suite
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+.................................F...................................... [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................F............... [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+______ test_arrival_order_and_layout_cannot_change_samples_or_advantages _______
+
+actor = PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): GPT2LMHeadModel(
+      (transformer): GPT2Model(
+       ...entwise_affine=True, bias=True)
+      )
+      (lm_head): Linear(in_features=8, out_features=16, bias=False)
+    )
+  )
+)
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_arrival_order_and_layout_0')
+
+    def test_arrival_order_and_layout_cannot_change_samples_or_advantages(actor, tmp_path):
+        episodes = [
+            ("a", Episode([1, 5], [6, 7, 8, 5, EOS], 1.0, "stop"), (0, 2, 5)),
+            ("b", Episode([1], [5, 5, 5, 5], -1.0, "length"), (0, 1, 3, 4)),
+        ]
+        outcomes = []
+        for name, replicas in (
+            ("one", [FakeReplica(shuffle_seed=1)]),
+            ("three", [FakeReplica(shuffle_seed=s) for s in (2, 3, 4)]),
+        ):
+            inference = make(actor, tmp_path, replicas, name)
+            inference.sync(0)
+            records = []
+            estimates = estimate_vineppo_batch(
+                [
+                    (
+                        key,
+                        episode,
+                        bounds,
+                        lambda responses: [
+                            float(sum(item.token_ids) % 3) for item in responses
+                        ],
+                    )
+                    for key, episode, bounds in episodes
+                ],
+                inference=inference,
+                num_samples=4,
+                max_new_tokens=6,
+                max_sequence_length=32,
+                temperature=1.0,
+                record_prefix_samples=records.append,
+            )
+            outcomes.append(([e.raw_step_advantages for e in estimates], records))
+>           assert sum(len(r.requests) for r in replicas) == 5
+E           assert 4 == 5
+E            +  where 4 = sum(<generator object test_arrival_order_and_layout_cannot_change_samples_or_advantages.<locals>.<genexpr> at 0x15547f6f2400>)
+
+tests/core/test_vllm_inference.py:223: AssertionError
+______ test_real_loop_orders_phases_binds_references_and_reuses_old_cache ______
+
+training_case = (<function training_case.<locals>.make at 0x15547e5bd4e0>, {'examples': [Example(id='one', question='Q', reference_ans...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x15548dcb6b30>
+
+    def test_real_loop_orders_phases_binds_references_and_reuses_old_cache(
+        training_case,
+        monkeypatch,
+    ):
+        make, inputs = training_case
+        run = make()
+        initial = deepcopy(run.policy.state_dict())
+        reference = deepcopy(run.reference_policy.state_dict())
+        events, estimates, prefixes, verified, batches = [], [], [], [], []
+        old_rows = Counter()
+        real_generate = run.inference.generate
+        real_verify = train_module.verify_response
+        real_cache = run.cache_old_logprobs
+        real_update = run.update_policy
+        real_loss = actor_module.actor_loss
+        real_step = run.optimizer.step
+    
+        def unchanged():
+            assert_exact(run.policy.state_dict(), initial)
+            assert not run.optimizer.state
+    
+        def generate(*args, **kwargs):
+            unchanged()
+            assert "cache" not in events and "step" not in events
+            events.append("generate")
+            return real_generate(*args, **kwargs)
+    
+        def verify(text, reference_answer, **kwargs):
+            verified.append((text, reference_answer, kwargs))
+            return real_verify(text, reference_answer, **kwargs)
+    
+        def record_prefix(value):
+            unchanged()
+            prefixes.append(value)
+            events.append("mc")
+    
+        def record_estimate(value):
+            unchanged()
+            estimates.append(value)
+            events.append("estimate")
+    
+        def cache(*args):
+            unchanged()
+            assert len(estimates) == 4 and len(prefixes) == 8
+            events.append("cache")
+            value = real_cache(*args)
+            assert not value.requires_grad
+            return value
+    
+        def update(batch):
+            assert events.count("cache") == 4
+            batches.append(deepcopy(batch))
+            result = real_update(batch)
+            assert_exact(batch.old_logprobs, batches[0].old_logprobs)
+            assert_exact(batch.ref_logprobs, batches[0].ref_logprobs)
+            assert_exact(batch.advantages, batches[0].advantages)
+            return result
+    
+        def loss(current, old, ref, advantages, mask, **kwargs):
+            assert current.requires_grad and not old.requires_grad and not ref.requires_grad
+            batch = batches[0]
+            matches = [
+                i for i, row in enumerate(batch.old_logprobs) if torch.equal(row, old[0])
+            ]
+            assert len(matches) == 1
+            index = matches[0]
+            old_rows[index] += 1
+            assert_exact(ref[0], batch.ref_logprobs[index])
+            return real_loss(current, old, ref, advantages, mask, **kwargs)
+    
+        def step(*args, **kwargs):
+            assert events.count("cache") == 4 and len(estimates) == 4
+            assert any(
+                p.grad is not None and p.grad.count_nonzero()
+                for p in run.policy.parameters()
+            )
+            events.append("step")
+            return real_step(*args, **kwargs)
+    
+        monkeypatch.setattr(run.inference, "generate", generate)
+        monkeypatch.setattr(train_module, "verify_response", verify)
+        monkeypatch.setattr(run, "cache_old_logprobs", cache)
+        monkeypatch.setattr(run, "update_policy", update)
+        monkeypatch.setattr(actor_module, "actor_loss", loss)
+        monkeypatch.setattr(run.optimizer, "step", step)
+        recorded_metrics = []
+        history = run.train(
+            **inputs,
+            record_prefix_samples=record_prefix,
+            record_value_estimate=record_estimate,
+            record_metrics=recorded_metrics.append,
+        )
+        assert events[0] == "generate"
+>       assert events.count("generate") == 9
+E       AssertionError: assert 5 == 9
+E        +  where 5 = <built-in method count of list object at 0x15547e5e1b00>('generate')
+E        +    where <built-in method count of list object at 0x15547e5e1b00> = ['generate', 'generate', 'generate', 'generate', 'generate', 'mc', ...].count
+
+tests/runtime/test_train.py:422: AssertionError
+=============================== warnings summary ===============================
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 11 warnings
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/core/test_vllm_inference.py::test_arrival_order_and_layout_cannot_change_samples_or_advantages
+FAILED tests/runtime/test_train.py::test_real_loop_orders_phases_binds_references_and_reuses_old_cache
+2 failed, 1561 passed, 41 warnings in 74.95s (0:01:14)
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 20:58:43
+Job ID:        7208211
+User ID:       tsawada7
+Account:       math
+Job name:      vineppo-dedup-test-suite
+Resources:     cpu=6,mem=24G,node=1
+Rsrc Used:     cput=00:07:42,vmem=0,walltime=00:01:17,mem=625236K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-002-36-0
+---------------------------------------

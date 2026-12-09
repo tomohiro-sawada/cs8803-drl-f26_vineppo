@@ -1,0 +1,2787 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:11:33
+Job ID:    7293130
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-critic-lora-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+....................................FFFFFFF............................. [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+.....................FFF.F.F.FFF.F.F.................................... [ 97%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts0] _
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155473fe8720>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+cuts = (1,), polynomial = False
+
+    @pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+    @pytest.mark.parametrize("polynomial", [False, True])
+    def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+        ppo_case, cuts, polynomial
+    ):
+        make, inputs = ppo_case
+        settings = {
+            "num_iterations": 3,
+            "checkpoint_every": 3,
+            "polynomial_schedule": polynomial,
+            "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+        }
+        full, split = make("full", **settings), make("split", **settings)
+        torch.manual_seed(101)
+        expected_metrics = full.train(**inputs)
+        expected = torch.load(
+            full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        )
+        torch.manual_seed(101)
+        metrics = []
+        for cut in cuts:
+            metrics.extend(
+                split.train(
+                    **inputs,
+                    stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+                )
+            )
+            path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+            saved = torch.load(path, weights_only=True)
+            assert_exact(saved["critic"], split.critic.state_dict())
+            assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+            assert len(saved["model_identity"]) == 3
+            resumed = make(f"resumed-{cut}", **settings)
+            torch.rand(31)
+>           resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1849,  0.2438, -0.1148,  0.0266, -0.2492, -0.0335,  0.0214, -0.1085]]), 'value_head.bias': tensor([0.0831])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...964]), 'backbone.h.0.ln_1.bias': tensor([ 0.0035, -0.0044, -0.0084,  0.0029, -0.0072,  0.0046, -0.0055,  0.0068]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts1] _
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155473fe8c20>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+cuts = (2,), polynomial = False
+
+    @pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+    @pytest.mark.parametrize("polynomial", [False, True])
+    def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+        ppo_case, cuts, polynomial
+    ):
+        make, inputs = ppo_case
+        settings = {
+            "num_iterations": 3,
+            "checkpoint_every": 3,
+            "polynomial_schedule": polynomial,
+            "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+        }
+        full, split = make("full", **settings), make("split", **settings)
+        torch.manual_seed(101)
+        expected_metrics = full.train(**inputs)
+        expected = torch.load(
+            full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        )
+        torch.manual_seed(101)
+        metrics = []
+        for cut in cuts:
+            metrics.extend(
+                split.train(
+                    **inputs,
+                    stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+                )
+            )
+            path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+            saved = torch.load(path, weights_only=True)
+            assert_exact(saved["critic"], split.critic.state_dict())
+            assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+            assert len(saved["model_identity"]) == 3
+            resumed = make(f"resumed-{cut}", **settings)
+            torch.rand(31)
+>           resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1782,  0.2402, -0.1091,  0.0263, -0.2467, -0.0330,  0.0199, -0.1114]]), 'value_head.bias': tensor([0.0859])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...953]), 'backbone.h.0.ln_1.bias': tensor([ 0.0004, -0.0016, -0.0113,  0.0022, -0.0081,  0.0023, -0.0037,  0.0117]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts2] _
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155473fe9940>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+cuts = (1, 2), polynomial = False
+
+    @pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+    @pytest.mark.parametrize("polynomial", [False, True])
+    def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+        ppo_case, cuts, polynomial
+    ):
+        make, inputs = ppo_case
+        settings = {
+            "num_iterations": 3,
+            "checkpoint_every": 3,
+            "polynomial_schedule": polynomial,
+            "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+        }
+        full, split = make("full", **settings), make("split", **settings)
+        torch.manual_seed(101)
+        expected_metrics = full.train(**inputs)
+        expected = torch.load(
+            full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        )
+        torch.manual_seed(101)
+        metrics = []
+        for cut in cuts:
+            metrics.extend(
+                split.train(
+                    **inputs,
+                    stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+                )
+            )
+            path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+            saved = torch.load(path, weights_only=True)
+            assert_exact(saved["critic"], split.critic.state_dict())
+            assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+            assert len(saved["model_identity"]) == 3
+            resumed = make(f"resumed-{cut}", **settings)
+            torch.rand(31)
+>           resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1849,  0.2438, -0.1148,  0.0266, -0.2492, -0.0335,  0.0214, -0.1085]]), 'value_head.bias': tensor([0.0831])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...964]), 'backbone.h.0.ln_1.bias': tensor([ 0.0035, -0.0044, -0.0084,  0.0029, -0.0072,  0.0046, -0.0055,  0.0068]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts0] _
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155472254c20>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+cuts = (1,), polynomial = True
+
+    @pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+    @pytest.mark.parametrize("polynomial", [False, True])
+    def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+        ppo_case, cuts, polynomial
+    ):
+        make, inputs = ppo_case
+        settings = {
+            "num_iterations": 3,
+            "checkpoint_every": 3,
+            "polynomial_schedule": polynomial,
+            "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+        }
+        full, split = make("full", **settings), make("split", **settings)
+        torch.manual_seed(101)
+        expected_metrics = full.train(**inputs)
+        expected = torch.load(
+            full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        )
+        torch.manual_seed(101)
+        metrics = []
+        for cut in cuts:
+            metrics.extend(
+                split.train(
+                    **inputs,
+                    stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+                )
+            )
+            path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+            saved = torch.load(path, weights_only=True)
+            assert_exact(saved["critic"], split.critic.state_dict())
+            assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+            assert len(saved["model_identity"]) == 3
+            resumed = make(f"resumed-{cut}", **settings)
+            torch.rand(31)
+>           resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1878,  0.2420, -0.1178,  0.0275, -0.2447, -0.0295,  0.0229, -0.1116]]), 'value_head.bias': tensor([0.0852])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...965]), 'backbone.h.0.ln_1.bias': tensor([ 0.0011, -0.0042, -0.0017,  0.0081, -0.0042,  0.0031, -0.0046,  0.0045]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts1] _
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155473fe9a80>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+cuts = (2,), polynomial = True
+
+    @pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+    @pytest.mark.parametrize("polynomial", [False, True])
+    def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+        ppo_case, cuts, polynomial
+    ):
+        make, inputs = ppo_case
+        settings = {
+            "num_iterations": 3,
+            "checkpoint_every": 3,
+            "polynomial_schedule": polynomial,
+            "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+        }
+        full, split = make("full", **settings), make("split", **settings)
+        torch.manual_seed(101)
+        expected_metrics = full.train(**inputs)
+        expected = torch.load(
+            full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        )
+        torch.manual_seed(101)
+        metrics = []
+        for cut in cuts:
+            metrics.extend(
+                split.train(
+                    **inputs,
+                    stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+                )
+            )
+            path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+            saved = torch.load(path, weights_only=True)
+            assert_exact(saved["critic"], split.critic.state_dict())
+            assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+            assert len(saved["model_identity"]) == 3
+            resumed = make(f"resumed-{cut}", **settings)
+            torch.rand(31)
+>           resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1829,  0.2400, -0.1138,  0.0271, -0.2409, -0.0297,  0.0240, -0.1176]]), 'value_head.bias': tensor([0.0865])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...996]), 'backbone.h.0.ln_1.bias': tensor([-0.0007, -0.0040, -0.0010,  0.0112, -0.0041,  0.0023, -0.0051,  0.0046]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_ test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts2] _
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155472255620>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+cuts = (1, 2), polynomial = True
+
+    @pytest.mark.parametrize("cuts", [(1,), (2,), (1, 2)])
+    @pytest.mark.parametrize("polynomial", [False, True])
+    def test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics(
+        ppo_case, cuts, polynomial
+    ):
+        make, inputs = ppo_case
+        settings = {
+            "num_iterations": 3,
+            "checkpoint_every": 3,
+            "polynomial_schedule": polynomial,
+            "algorithm_config": PPOConfig(lam=1.0, value_clip_eps=0.2),
+        }
+        full, split = make("full", **settings), make("split", **settings)
+        torch.manual_seed(101)
+        expected_metrics = full.train(**inputs)
+        expected = torch.load(
+            full.config.checkpoint_dir / "iteration-3.pt", weights_only=True
+        )
+        torch.manual_seed(101)
+        metrics = []
+        for cut in cuts:
+            metrics.extend(
+                split.train(
+                    **inputs,
+                    stop_at_boundary=lambda split=split, cut=cut: split.iteration == cut,
+                )
+            )
+            path = split.save_checkpoint(split.config.checkpoint_dir / f"resume-{cut}.pt")
+            saved = torch.load(path, weights_only=True)
+            assert_exact(saved["critic"], split.critic.state_dict())
+            assert_exact(saved["critic_optimizer"], split.critic_optimizer.state_dict())
+            assert len(saved["model_identity"]) == 3
+            resumed = make(f"resumed-{cut}", **settings)
+            torch.rand(31)
+>           resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1878,  0.2420, -0.1178,  0.0275, -0.2447, -0.0295,  0.0229, -0.1116]]), 'value_head.bias': tensor([0.0852])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...965]), 'backbone.h.0.ln_1.bias': tensor([ 0.0011, -0.0042, -0.0017,  0.0081, -0.0042,  0.0031, -0.0046,  0.0045]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_________________________ test_split_critic_round_trip _________________________
+
+ppo_case = (<function ppo_case.<locals>.make at 0x155472257560>, {'examples': [Example(id='one', question='Q', reference_answer='...se, lstrip=False, single_word=False, normalized=False, special=True),
+}), 'task': 'gsm8k', 'formatter': <class 'str'>})
+
+    def test_split_critic_round_trip(ppo_case):
+        make, inputs = ppo_case
+        settings = {"compact_lora": True, "num_iterations": 2, "checkpoint_every": 2}
+        source = make(**settings)
+        source.train(**inputs, stop_at_boundary=lambda: source.iteration == 1)
+        path = source.save_checkpoint(
+            source.config.checkpoint_dir / "resume-1.pt", split_critic=True
+        )
+        saved = torch.load(path, weights_only=True)
+        assert {"critic", "critic_optimizer"}.isdisjoint(saved)
+        resumed = make("resumed", **settings)
+>       resumed.load_checkpoint(path, **inputs, audit=True)
+
+tests/runtime/test_ppo_train.py:405: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/runtime/train.py:1186: in load_checkpoint
+    assert_state_equal(actual, {name: expected[name] for name in actual})
+src/runtime/checkpoints.py:109: in assert_state_equal
+    assert_state_equal(value, expected[key], f"{path}.{key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual = OrderedDict({'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0....nsor([[ 0.1894,  0.2523, -0.1247,  0.0361, -0.2457, -0.0387,  0.0343, -0.1200]]), 'value_head.bias': tensor([0.0754])})
+expected = {'backbone.wte.weight': tensor([[ 0.0240,  0.0018,  0.0062,  ..., -0.0192,  0.0072,  0.0151],
+        [-0.0113,  0.012...901]), 'backbone.h.0.ln_1.bias': tensor([ 0.0104, -0.0098, -0.0087,  0.0039, -0.0100,  0.0117, -0.0106,  0.0077]), ...}
+path = 'state.critic'
+
+    def assert_state_equal(actual, expected, path="state"):
+        """Assert exact checkpoint tensor dtype, shape and values across devices."""
+>       assert type(actual) is type(expected), f"Type mismatch: {path}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Type mismatch: state.critic
+
+src/runtime/checkpoints.py:102: AssertionError
+_ test_main_local_model_assembly_and_real_warmup_summary[disabled-vineppo-gsm8k-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473b39550>
+clock = namespace(now=106.0, sync=<Mock id='23452467268976'>, reset=<Mock id='23452467268640'>)
+algorithm = 'vineppo', task = 'gsm8k', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'disabled'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+        runner.main(cli + options + ["--wandb-mode", tracking_mode])
+        if tracking_mode == "offline":
+            sdk.init.assert_called_once()
+            tracked_run.finish.assert_called_once_with(exit_code=0)
+            assert tracked_run.log.call_count == 3
+            assert [c.kwargs["step"] for c in tracked_run.log.call_args_list] == [1, 2, 3]
+            assert tracked_run.summary["iterations_measured"] == 2
+            assert (
+                json.loads((tmp_path / "output" / "wandb.json").read_text())["id"]
+                == "fake-run"
+            )
+            assert tracked_run.log.call_args.args[0]["budget/primary_tokens"] == 924
+        else:
+            sdk.init.assert_not_called()
+        kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": False,
+            "dtype": getattr(torch, dtype),
+            "attn_implementation": "sdpa",
+            "use_safetensors": True,
+        }
+        assert load_actor.call_args_list == [call(str(model_path.resolve()), **kwargs)] * 2
+        load_tokenizer.assert_called_once_with(
+            str(model_path.resolve()),
+            local_files_only=True,
+            trust_remote_code=False,
+            use_fast=True,
+        )
+        assert tokenizer.pad_token == tokenizer.eos_token
+        actor.to.assert_called_once_with("cuda:0")
+        reference.requires_grad_.assert_called_once_with(False)
+        reference.eval.assert_called_once_with()
+        policy = wrapped if finetuning == "lora" else actor
+        assert assembly.call_args.args[1] is policy
+        assert make_inference.call_args.args[0] is policy
+        assert assembly.call_args.kwargs["reference_policy"] is reference
+        assert not reference.parameters()[0].requires_grad
+        expected_params = adapters if finetuning == "lora" else actor.parameters()
+        actual_params = list(optimizer.call_args_list[0].args[0])
+        assert [id(p) for p in actual_params] == [id(p) for p in expected_params]
+        assert optimizer.call_args_list[0].kwargs == {
+            "lr": 1e-5 if finetuning == "lora" else 1e-6,
+            "weight_decay": 0.0,
+        }
+        if finetuning == "lora":
+            apply_lora.assert_called_once_with(actor, rank=8, alpha=12.5)
+            lora_identity.assert_called_once_with(wrapped)
+        else:
+            apply_lora.assert_not_called()
+            lora_identity.assert_not_called()
+        if dtype == "bfloat16":
+            bf16_supported.assert_called_once_with(including_emulation=False)
+        else:
+            bf16_supported.assert_not_called()
+        metadata = json.loads((tmp_path / "output/metadata.json").read_text())
+        assert metadata["cli"]["finetuning"] == finetuning
+        assert metadata["model"]["parameters"] == (10 if finetuning == "lora" else 5)
+        assert metadata["model"]["trainable_parameters"] == 5
+        assert metadata["model"]["trainable_dtypes"] == ["torch.float32"]
+        assert metadata["model"]["lora"] == (identity if finetuning == "lora" else None)
+        assert metadata["software"]["peft"] == runner.version("peft")
+>       assert metadata["precision"].startswith(
+            "FP32 actor adapters" if finetuning == "lora" else "FP32 parameters"
+        )
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x155471fab130>('FP32 actor adapters')
+E        +    where <built-in method startswith of str object at 0x155471fab130> = 'FP32 trainable weights, gradients and AdamW moments. Frozen model weights use dtype.'.startswith
+
+tests/test_training_runner.py:738: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Completed iteration 3; metrics and summary: /tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly1/output
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 906.97 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 852.50 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[disabled-ppo-math-full-float32] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473a1ef90>
+clock = namespace(now=0.0, sync=<Mock id='23452461910400'>, reset=<Mock id='23452461910064'>)
+algorithm = 'ppo', task = 'math', finetuning = 'full', dtype = 'float32'
+tracking_mode = 'disabled'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+>       runner.main(cli + options + ["--wandb-mode", tracking_mode])
+
+tests/test_training_runner.py:677: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/training/run.py:832: in main
+    trainable_fp32_parameters(critic),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <Mock id='23452467271664'>
+
+    def trainable_fp32_parameters(model):
+        parameters = []
+>       for name, parameter in model.named_parameters():
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'Mock' object is not iterable
+
+src/core/optimization.py:8: TypeError
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 909.33 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 854.06 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[disabled-ppo-math-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473eeb0e0>
+clock = namespace(now=0.0, sync=<Mock id='23452461585408'>, reset=<Mock id='23452461585744'>)
+algorithm = 'ppo', task = 'math', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'disabled'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+>       runner.main(cli + options + ["--wandb-mode", tracking_mode])
+
+tests/test_training_runner.py:677: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/training/run.py:832: in main
+    trainable_fp32_parameters(critic),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <Mock id='23452461594816'>
+
+    def trainable_fp32_parameters(model):
+        parameters = []
+>       for name, parameter in model.named_parameters():
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'Mock' object is not iterable
+
+src/core/optimization.py:8: TypeError
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 897.85 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 842.40 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[disabled-grpo-gsm8k-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473ef4130>
+clock = namespace(now=106.0, sync=<Mock id='23452465719216'>, reset=<Mock id='23452465718880'>)
+algorithm = 'grpo', task = 'gsm8k', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'disabled'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+        runner.main(cli + options + ["--wandb-mode", tracking_mode])
+        if tracking_mode == "offline":
+            sdk.init.assert_called_once()
+            tracked_run.finish.assert_called_once_with(exit_code=0)
+            assert tracked_run.log.call_count == 3
+            assert [c.kwargs["step"] for c in tracked_run.log.call_args_list] == [1, 2, 3]
+            assert tracked_run.summary["iterations_measured"] == 2
+            assert (
+                json.loads((tmp_path / "output" / "wandb.json").read_text())["id"]
+                == "fake-run"
+            )
+            assert tracked_run.log.call_args.args[0]["budget/primary_tokens"] == 924
+        else:
+            sdk.init.assert_not_called()
+        kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": False,
+            "dtype": getattr(torch, dtype),
+            "attn_implementation": "sdpa",
+            "use_safetensors": True,
+        }
+        assert load_actor.call_args_list == [call(str(model_path.resolve()), **kwargs)] * 2
+        load_tokenizer.assert_called_once_with(
+            str(model_path.resolve()),
+            local_files_only=True,
+            trust_remote_code=False,
+            use_fast=True,
+        )
+        assert tokenizer.pad_token == tokenizer.eos_token
+        actor.to.assert_called_once_with("cuda:0")
+        reference.requires_grad_.assert_called_once_with(False)
+        reference.eval.assert_called_once_with()
+        policy = wrapped if finetuning == "lora" else actor
+        assert assembly.call_args.args[1] is policy
+        assert make_inference.call_args.args[0] is policy
+        assert assembly.call_args.kwargs["reference_policy"] is reference
+        assert not reference.parameters()[0].requires_grad
+        expected_params = adapters if finetuning == "lora" else actor.parameters()
+        actual_params = list(optimizer.call_args_list[0].args[0])
+        assert [id(p) for p in actual_params] == [id(p) for p in expected_params]
+        assert optimizer.call_args_list[0].kwargs == {
+            "lr": 1e-5 if finetuning == "lora" else 1e-6,
+            "weight_decay": 0.0,
+        }
+        if finetuning == "lora":
+            apply_lora.assert_called_once_with(actor, rank=8, alpha=12.5)
+            lora_identity.assert_called_once_with(wrapped)
+        else:
+            apply_lora.assert_not_called()
+            lora_identity.assert_not_called()
+        if dtype == "bfloat16":
+            bf16_supported.assert_called_once_with(including_emulation=False)
+        else:
+            bf16_supported.assert_not_called()
+        metadata = json.loads((tmp_path / "output/metadata.json").read_text())
+        assert metadata["cli"]["finetuning"] == finetuning
+        assert metadata["model"]["parameters"] == (10 if finetuning == "lora" else 5)
+        assert metadata["model"]["trainable_parameters"] == 5
+        assert metadata["model"]["trainable_dtypes"] == ["torch.float32"]
+        assert metadata["model"]["lora"] == (identity if finetuning == "lora" else None)
+        assert metadata["software"]["peft"] == runner.version("peft")
+>       assert metadata["precision"].startswith(
+            "FP32 actor adapters" if finetuning == "lora" else "FP32 parameters"
+        )
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x155473fb9ab0>('FP32 actor adapters')
+E        +    where <built-in method startswith of str object at 0x155473fb9ab0> = 'FP32 trainable weights, gradients and AdamW moments. Frozen model weights use dtype.'.startswith
+
+tests/test_training_runner.py:738: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Completed iteration 3; metrics and summary: /tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly5/output
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 695.92 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 662.55 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[disabled-rloo-math-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473eeb620>
+clock = namespace(now=106.0, sync=<Mock id='23452466050928'>, reset=<Mock id='23452466050592'>)
+algorithm = 'rloo', task = 'math', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'disabled'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+        runner.main(cli + options + ["--wandb-mode", tracking_mode])
+        if tracking_mode == "offline":
+            sdk.init.assert_called_once()
+            tracked_run.finish.assert_called_once_with(exit_code=0)
+            assert tracked_run.log.call_count == 3
+            assert [c.kwargs["step"] for c in tracked_run.log.call_args_list] == [1, 2, 3]
+            assert tracked_run.summary["iterations_measured"] == 2
+            assert (
+                json.loads((tmp_path / "output" / "wandb.json").read_text())["id"]
+                == "fake-run"
+            )
+            assert tracked_run.log.call_args.args[0]["budget/primary_tokens"] == 924
+        else:
+            sdk.init.assert_not_called()
+        kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": False,
+            "dtype": getattr(torch, dtype),
+            "attn_implementation": "sdpa",
+            "use_safetensors": True,
+        }
+        assert load_actor.call_args_list == [call(str(model_path.resolve()), **kwargs)] * 2
+        load_tokenizer.assert_called_once_with(
+            str(model_path.resolve()),
+            local_files_only=True,
+            trust_remote_code=False,
+            use_fast=True,
+        )
+        assert tokenizer.pad_token == tokenizer.eos_token
+        actor.to.assert_called_once_with("cuda:0")
+        reference.requires_grad_.assert_called_once_with(False)
+        reference.eval.assert_called_once_with()
+        policy = wrapped if finetuning == "lora" else actor
+        assert assembly.call_args.args[1] is policy
+        assert make_inference.call_args.args[0] is policy
+        assert assembly.call_args.kwargs["reference_policy"] is reference
+        assert not reference.parameters()[0].requires_grad
+        expected_params = adapters if finetuning == "lora" else actor.parameters()
+        actual_params = list(optimizer.call_args_list[0].args[0])
+        assert [id(p) for p in actual_params] == [id(p) for p in expected_params]
+        assert optimizer.call_args_list[0].kwargs == {
+            "lr": 1e-5 if finetuning == "lora" else 1e-6,
+            "weight_decay": 0.0,
+        }
+        if finetuning == "lora":
+            apply_lora.assert_called_once_with(actor, rank=8, alpha=12.5)
+            lora_identity.assert_called_once_with(wrapped)
+        else:
+            apply_lora.assert_not_called()
+            lora_identity.assert_not_called()
+        if dtype == "bfloat16":
+            bf16_supported.assert_called_once_with(including_emulation=False)
+        else:
+            bf16_supported.assert_not_called()
+        metadata = json.loads((tmp_path / "output/metadata.json").read_text())
+        assert metadata["cli"]["finetuning"] == finetuning
+        assert metadata["model"]["parameters"] == (10 if finetuning == "lora" else 5)
+        assert metadata["model"]["trainable_parameters"] == 5
+        assert metadata["model"]["trainable_dtypes"] == ["torch.float32"]
+        assert metadata["model"]["lora"] == (identity if finetuning == "lora" else None)
+        assert metadata["software"]["peft"] == runner.version("peft")
+>       assert metadata["precision"].startswith(
+            "FP32 actor adapters" if finetuning == "lora" else "FP32 parameters"
+        )
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x155471f04e30>('FP32 actor adapters')
+E        +    where <built-in method startswith of str object at 0x155471f04e30> = 'FP32 trainable weights, gradients and AdamW moments. Frozen model weights use dtype.'.startswith
+
+tests/test_training_runner.py:738: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Completed iteration 3; metrics and summary: /tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly7/output
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 679.29 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 647.82 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[offline-vineppo-gsm8k-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473ef5320>
+clock = namespace(now=106.0, sync=<Mock id='23452430026800'>, reset=<Mock id='23452430027472'>)
+algorithm = 'vineppo', task = 'gsm8k', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'offline'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+        runner.main(cli + options + ["--wandb-mode", tracking_mode])
+        if tracking_mode == "offline":
+            sdk.init.assert_called_once()
+            tracked_run.finish.assert_called_once_with(exit_code=0)
+            assert tracked_run.log.call_count == 3
+            assert [c.kwargs["step"] for c in tracked_run.log.call_args_list] == [1, 2, 3]
+            assert tracked_run.summary["iterations_measured"] == 2
+            assert (
+                json.loads((tmp_path / "output" / "wandb.json").read_text())["id"]
+                == "fake-run"
+            )
+            assert tracked_run.log.call_args.args[0]["budget/primary_tokens"] == 924
+        else:
+            sdk.init.assert_not_called()
+        kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": False,
+            "dtype": getattr(torch, dtype),
+            "attn_implementation": "sdpa",
+            "use_safetensors": True,
+        }
+        assert load_actor.call_args_list == [call(str(model_path.resolve()), **kwargs)] * 2
+        load_tokenizer.assert_called_once_with(
+            str(model_path.resolve()),
+            local_files_only=True,
+            trust_remote_code=False,
+            use_fast=True,
+        )
+        assert tokenizer.pad_token == tokenizer.eos_token
+        actor.to.assert_called_once_with("cuda:0")
+        reference.requires_grad_.assert_called_once_with(False)
+        reference.eval.assert_called_once_with()
+        policy = wrapped if finetuning == "lora" else actor
+        assert assembly.call_args.args[1] is policy
+        assert make_inference.call_args.args[0] is policy
+        assert assembly.call_args.kwargs["reference_policy"] is reference
+        assert not reference.parameters()[0].requires_grad
+        expected_params = adapters if finetuning == "lora" else actor.parameters()
+        actual_params = list(optimizer.call_args_list[0].args[0])
+        assert [id(p) for p in actual_params] == [id(p) for p in expected_params]
+        assert optimizer.call_args_list[0].kwargs == {
+            "lr": 1e-5 if finetuning == "lora" else 1e-6,
+            "weight_decay": 0.0,
+        }
+        if finetuning == "lora":
+            apply_lora.assert_called_once_with(actor, rank=8, alpha=12.5)
+            lora_identity.assert_called_once_with(wrapped)
+        else:
+            apply_lora.assert_not_called()
+            lora_identity.assert_not_called()
+        if dtype == "bfloat16":
+            bf16_supported.assert_called_once_with(including_emulation=False)
+        else:
+            bf16_supported.assert_not_called()
+        metadata = json.loads((tmp_path / "output/metadata.json").read_text())
+        assert metadata["cli"]["finetuning"] == finetuning
+        assert metadata["model"]["parameters"] == (10 if finetuning == "lora" else 5)
+        assert metadata["model"]["trainable_parameters"] == 5
+        assert metadata["model"]["trainable_dtypes"] == ["torch.float32"]
+        assert metadata["model"]["lora"] == (identity if finetuning == "lora" else None)
+        assert metadata["software"]["peft"] == runner.version("peft")
+>       assert metadata["precision"].startswith(
+            "FP32 actor adapters" if finetuning == "lora" else "FP32 parameters"
+        )
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x155473f97c30>('FP32 actor adapters')
+E        +    where <built-in method startswith of str object at 0x155473f97c30> = 'FP32 trainable weights, gradients and AdamW moments. Frozen model weights use dtype.'.startswith
+
+tests/test_training_runner.py:738: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Completed iteration 3; metrics and summary: /tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly9/output
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 683.89 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 648.72 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[offline-ppo-math-full-float32] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155471bfb230>
+clock = namespace(now=0.0, sync=<Mock id='23452430024784'>, reset=<Mock id='23452538270256'>)
+algorithm = 'ppo', task = 'math', finetuning = 'full', dtype = 'float32'
+tracking_mode = 'offline'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+>       runner.main(cli + options + ["--wandb-mode", tracking_mode])
+
+tests/test_training_runner.py:677: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/training/run.py:832: in main
+    trainable_fp32_parameters(critic),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <Mock id='23452461593472'>
+
+    def trainable_fp32_parameters(model):
+        parameters = []
+>       for name, parameter in model.named_parameters():
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'Mock' object is not iterable
+
+src/core/optimization.py:8: TypeError
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 908.25 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 852.33 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[offline-ppo-math-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly11')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473eebc40>
+clock = namespace(now=0.0, sync=<Mock id='23452467277712'>, reset=<Mock id='23452467275360'>)
+algorithm = 'ppo', task = 'math', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'offline'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+>       runner.main(cli + options + ["--wandb-mode", tracking_mode])
+
+tests/test_training_runner.py:677: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/training/run.py:832: in main
+    trainable_fp32_parameters(critic),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <Mock id='23452467280736'>
+
+    def trainable_fp32_parameters(model):
+        parameters = []
+>       for name, parameter in model.named_parameters():
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'Mock' object is not iterable
+
+src/core/optimization.py:8: TypeError
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 901.13 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 845.63 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[offline-grpo-gsm8k-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly13')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155471bf8360>
+clock = namespace(now=106.0, sync=<Mock id='23452430383968'>, reset=<Mock id='23452430384640'>)
+algorithm = 'grpo', task = 'gsm8k', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'offline'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+        runner.main(cli + options + ["--wandb-mode", tracking_mode])
+        if tracking_mode == "offline":
+            sdk.init.assert_called_once()
+            tracked_run.finish.assert_called_once_with(exit_code=0)
+            assert tracked_run.log.call_count == 3
+            assert [c.kwargs["step"] for c in tracked_run.log.call_args_list] == [1, 2, 3]
+            assert tracked_run.summary["iterations_measured"] == 2
+            assert (
+                json.loads((tmp_path / "output" / "wandb.json").read_text())["id"]
+                == "fake-run"
+            )
+            assert tracked_run.log.call_args.args[0]["budget/primary_tokens"] == 924
+        else:
+            sdk.init.assert_not_called()
+        kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": False,
+            "dtype": getattr(torch, dtype),
+            "attn_implementation": "sdpa",
+            "use_safetensors": True,
+        }
+        assert load_actor.call_args_list == [call(str(model_path.resolve()), **kwargs)] * 2
+        load_tokenizer.assert_called_once_with(
+            str(model_path.resolve()),
+            local_files_only=True,
+            trust_remote_code=False,
+            use_fast=True,
+        )
+        assert tokenizer.pad_token == tokenizer.eos_token
+        actor.to.assert_called_once_with("cuda:0")
+        reference.requires_grad_.assert_called_once_with(False)
+        reference.eval.assert_called_once_with()
+        policy = wrapped if finetuning == "lora" else actor
+        assert assembly.call_args.args[1] is policy
+        assert make_inference.call_args.args[0] is policy
+        assert assembly.call_args.kwargs["reference_policy"] is reference
+        assert not reference.parameters()[0].requires_grad
+        expected_params = adapters if finetuning == "lora" else actor.parameters()
+        actual_params = list(optimizer.call_args_list[0].args[0])
+        assert [id(p) for p in actual_params] == [id(p) for p in expected_params]
+        assert optimizer.call_args_list[0].kwargs == {
+            "lr": 1e-5 if finetuning == "lora" else 1e-6,
+            "weight_decay": 0.0,
+        }
+        if finetuning == "lora":
+            apply_lora.assert_called_once_with(actor, rank=8, alpha=12.5)
+            lora_identity.assert_called_once_with(wrapped)
+        else:
+            apply_lora.assert_not_called()
+            lora_identity.assert_not_called()
+        if dtype == "bfloat16":
+            bf16_supported.assert_called_once_with(including_emulation=False)
+        else:
+            bf16_supported.assert_not_called()
+        metadata = json.loads((tmp_path / "output/metadata.json").read_text())
+        assert metadata["cli"]["finetuning"] == finetuning
+        assert metadata["model"]["parameters"] == (10 if finetuning == "lora" else 5)
+        assert metadata["model"]["trainable_parameters"] == 5
+        assert metadata["model"]["trainable_dtypes"] == ["torch.float32"]
+        assert metadata["model"]["lora"] == (identity if finetuning == "lora" else None)
+        assert metadata["software"]["peft"] == runner.version("peft")
+>       assert metadata["precision"].startswith(
+            "FP32 actor adapters" if finetuning == "lora" else "FP32 parameters"
+        )
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x155473f064b0>('FP32 actor adapters')
+E        +    where <built-in method startswith of str object at 0x155473f064b0> = 'FP32 trainable weights, gradients and AdamW moments. Frozen model weights use dtype.'.startswith
+
+tests/test_training_runner.py:738: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Completed iteration 3; metrics and summary: /tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly13/output
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 674.71 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 643.00 examples/s]
+_ test_main_local_model_assembly_and_real_warmup_summary[offline-rloo-math-lora-bfloat16] _
+
+cli = ['--mode', 'benchmark', '--algorithm', 'vineppo', '--task', 'gsm8k', ...]
+tmp_path = PosixPath('/tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly15')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x155473e35390>
+clock = namespace(now=106.0, sync=<Mock id='23452462206992'>, reset=<Mock id='23452462207664'>)
+algorithm = 'rloo', task = 'math', finetuning = 'lora', dtype = 'bfloat16'
+tracking_mode = 'offline'
+
+    @pytest.mark.parametrize(
+        "algorithm,task,finetuning,dtype",
+        [
+            (algorithm, task, finetuning, dtype)
+            for algorithm, task in (
+                ("vineppo", "gsm8k"),
+                ("ppo", "math"),
+                ("grpo", "gsm8k"),
+                ("rloo", "math"),
+            )
+            for finetuning, dtype in (
+                ("full", "float32"),
+                ("lora", "bfloat16"),
+            )
+        ],
+    )
+    @pytest.mark.parametrize("tracking_mode", ["disabled", "offline"])
+    def test_main_local_model_assembly_and_real_warmup_summary(
+        cli, tmp_path, monkeypatch, clock, algorithm, task, finetuning, dtype, tracking_mode
+    ):
+        tracked_run = SimpleNamespace(
+            id="fake-run",
+            url=None,
+            summary={},
+            define_metric=Mock(),
+            log=Mock(),
+            finish=Mock(),
+        )
+        sdk = SimpleNamespace(
+            init=Mock(return_value=tracked_run), Settings=lambda **kwargs: kwargs
+        )
+        monkeypatch.setitem(sys.modules, "wandb", sdk)
+        model_path = tmp_path / "model"
+        (model_path / "config.json").write_text("{}")
+        row = (
+            {"question": "Q", "answer": "work####2"}
+            if task == "gsm8k"
+            else {"problem": "Q", "solution": r"\boxed{2}"}
+        )
+        DatasetDict({"train": Dataset.from_list([row, row])}).save_to_disk(
+            str(tmp_path / "dataset")
+        )
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+        monkeypatch.setattr(
+            runner, "gpu_identity", lambda: {"uuid": "GPU-fake", "driver": "fake"}
+        )
+        monkeypatch.setattr(
+            torch.cuda,
+            "get_device_properties",
+            lambda _: SimpleNamespace(name="fake A40", total_memory=1000, major=8, minor=6),
+        )
+        monkeypatch.setattr(torch.cuda, "set_device", Mock())
+        bf16_supported = Mock(return_value=True)
+        monkeypatch.setattr(torch.cuda, "is_bf16_supported", bf16_supported)
+        monkeypatch.setattr(torch, "manual_seed", Mock())
+        monkeypatch.setattr(runner, "git", lambda *args: "test-commit")
+        tokenizer = SimpleNamespace(
+            is_fast=True,
+            eos_token_id=2,
+            eos_token="eos",
+            pad_token_id=None,
+            backend_tokenizer=SimpleNamespace(to_str=lambda: "{}"),
+        )
+        load_tokenizer = Mock(return_value=tokenizer)
+        monkeypatch.setattr(runner.AutoTokenizer, "from_pretrained", load_tokenizer)
+    
+        def model():
+            value = Mock()
+            value.to.return_value = value
+            value.requires_grad_.return_value = value
+            value.config.to_dict.return_value = {"hidden_size": 1}
+            value.parameters.return_value = [
+                torch.nn.Parameter(torch.ones(5, dtype=getattr(torch, dtype)))
+            ]
+            return value
+    
+        actor, reference, backbone, critic = [model() for _ in range(4)]
+    
+        def freeze_reference(enabled):
+            reference.parameters()[0].requires_grad_(enabled)
+            return reference
+    
+        reference.requires_grad_.side_effect = freeze_reference
+        wrapped = model()
+        adapters = [torch.nn.Parameter(torch.ones(n)) for n in (2, 3)]
+    
+        def wrap(base, **kwargs):
+            assert base is actor
+            base.parameters()[0].requires_grad_(False)
+            wrapped.parameters.return_value = [*base.parameters(), *adapters]
+            return wrapped
+    
+        apply_lora = Mock(side_effect=wrap)
+        identity = {"rank": 8, "alpha": 12.5, "target_modules": ["q_proj", "v_proj"]}
+        lora_identity = Mock(return_value=identity)
+        monkeypatch.setattr(runner, "apply_lora", apply_lora)
+        monkeypatch.setattr(runner, "lora_identity", lora_identity)
+        load_actor = Mock(side_effect=[actor, reference])
+        load_backbone = Mock(return_value=backbone)
+        make_critic = Mock(return_value=critic)
+        monkeypatch.setattr(runner.AutoModelForCausalLM, "from_pretrained", load_actor)
+        monkeypatch.setattr(runner.AutoModel, "from_pretrained", load_backbone)
+        monkeypatch.setattr(runner, "TokenCritic", make_critic)
+        optimizer = Mock()
+        monkeypatch.setattr(torch.optim, "AdamW", optimizer)
+        inference = Mock()
+        inference.__enter__ = Mock(return_value=inference)
+        inference.__exit__ = Mock(return_value=False)
+        make_inference = Mock(return_value=inference)
+        monkeypatch.setattr(runner, "MeasuredInference", make_inference)
+        trainer = measured_trainer()
+    
+        def assemble(*args, **kwargs):
+            trainer.meter = kwargs["meter"]
+            trainer.stream = kwargs["stream"]
+            trainer.warmup_iterations = kwargs["warmup_iterations"]
+            trainer.optimizer = SimpleNamespace(param_groups=[{"lr": 1e-5}])
+            trainer.critic_optimizer = None
+            return trainer
+    
+        assembly = Mock(side_effect=assemble)
+        monkeypatch.setattr(runner, "MeasuredTrainer", assembly)
+        trainer.iteration = 0
+    
+        def train(**inputs):
+            assert inputs["task"] == task
+            assert inputs["reference_is_solution"] is (task == "math")
+            assert [e.id for e in inputs["examples"]] == [
+                f"{task}:train:0",
+                f"{task}:train:1",
+            ]
+            trainer.meter.start()
+            # Real finish_iteration and summary code; unequal durations detect mean-of-rates bugs.
+            for elapsed, primary, mc in [(100, 900, 100), (2, 6, 4), (4, 18, 12)]:
+                trainer.iteration += 1
+                trainer.pending = {"iteration": trainer.iteration, "loss": 0.5}
+                uses_mc = algorithm == "vineppo"
+                trainer.meter.seconds.update(
+                    primary_generation=0.5,
+                    mc_estimation=1 if uses_mc else 0,
+                    mc_generate_call=0.75 if uses_mc else 0,
+                )
+                trainer.meter.counts.update(
+                    primary_tokens=primary,
+                    mc_tokens=mc if uses_mc else 0,
+                    primary_continuations=2,
+                    mc_continuations=4 if uses_mc else 0,
+                    mc_expansions=2 if uses_mc else 0,
+                )
+                clock.now += elapsed
+                trainer.finish_iteration()
+    
+        trainer.train = train
+        options = [
+            "--algorithm",
+            algorithm,
+            "--task",
+            task,
+            "--num-samples",
+            "2",
+            "--finetuning",
+            finetuning,
+            "--dtype",
+            dtype,
+        ]
+        if finetuning == "lora":
+            options += ["--lora-rank", "8", "--lora-alpha", "12.5"]
+        runner.main(cli + options + ["--wandb-mode", tracking_mode])
+        if tracking_mode == "offline":
+            sdk.init.assert_called_once()
+            tracked_run.finish.assert_called_once_with(exit_code=0)
+            assert tracked_run.log.call_count == 3
+            assert [c.kwargs["step"] for c in tracked_run.log.call_args_list] == [1, 2, 3]
+            assert tracked_run.summary["iterations_measured"] == 2
+            assert (
+                json.loads((tmp_path / "output" / "wandb.json").read_text())["id"]
+                == "fake-run"
+            )
+            assert tracked_run.log.call_args.args[0]["budget/primary_tokens"] == 924
+        else:
+            sdk.init.assert_not_called()
+        kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": False,
+            "dtype": getattr(torch, dtype),
+            "attn_implementation": "sdpa",
+            "use_safetensors": True,
+        }
+        assert load_actor.call_args_list == [call(str(model_path.resolve()), **kwargs)] * 2
+        load_tokenizer.assert_called_once_with(
+            str(model_path.resolve()),
+            local_files_only=True,
+            trust_remote_code=False,
+            use_fast=True,
+        )
+        assert tokenizer.pad_token == tokenizer.eos_token
+        actor.to.assert_called_once_with("cuda:0")
+        reference.requires_grad_.assert_called_once_with(False)
+        reference.eval.assert_called_once_with()
+        policy = wrapped if finetuning == "lora" else actor
+        assert assembly.call_args.args[1] is policy
+        assert make_inference.call_args.args[0] is policy
+        assert assembly.call_args.kwargs["reference_policy"] is reference
+        assert not reference.parameters()[0].requires_grad
+        expected_params = adapters if finetuning == "lora" else actor.parameters()
+        actual_params = list(optimizer.call_args_list[0].args[0])
+        assert [id(p) for p in actual_params] == [id(p) for p in expected_params]
+        assert optimizer.call_args_list[0].kwargs == {
+            "lr": 1e-5 if finetuning == "lora" else 1e-6,
+            "weight_decay": 0.0,
+        }
+        if finetuning == "lora":
+            apply_lora.assert_called_once_with(actor, rank=8, alpha=12.5)
+            lora_identity.assert_called_once_with(wrapped)
+        else:
+            apply_lora.assert_not_called()
+            lora_identity.assert_not_called()
+        if dtype == "bfloat16":
+            bf16_supported.assert_called_once_with(including_emulation=False)
+        else:
+            bf16_supported.assert_not_called()
+        metadata = json.loads((tmp_path / "output/metadata.json").read_text())
+        assert metadata["cli"]["finetuning"] == finetuning
+        assert metadata["model"]["parameters"] == (10 if finetuning == "lora" else 5)
+        assert metadata["model"]["trainable_parameters"] == 5
+        assert metadata["model"]["trainable_dtypes"] == ["torch.float32"]
+        assert metadata["model"]["lora"] == (identity if finetuning == "lora" else None)
+        assert metadata["software"]["peft"] == runner.version("peft")
+>       assert metadata["precision"].startswith(
+            "FP32 actor adapters" if finetuning == "lora" else "FP32 parameters"
+        )
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x155473fb93b0>('FP32 actor adapters')
+E        +    where <built-in method startswith of str object at 0x155473fb93b0> = 'FP32 trainable weights, gradients and AdamW moments. Frozen model weights use dtype.'.startswith
+
+tests/test_training_runner.py:738: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Completed iteration 3; metrics and summary: /tmp/pytest-of-tsawada7/pytest-0/test_main_local_model_assembly15/output
+----------------------------- Captured stderr call -----------------------------
+Saving the dataset (0/1 shards):   0%|          | 0/2 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 675.96 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 2/2 [00:00<00:00, 643.05 examples/s]
+=============================== warnings summary ===============================
+src/core/vendor/vineppo/math_answer_exctraction.py:120
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/e3973fa/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+    string = string.replace("\%", "%")
+
+src/core/vendor/vineppo/math_answer_exctraction.py:229
+  /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/e3973fa/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+    pattern = "-?\d*\.?\d+"
+
+tests/core/test_lora.py: 6 warnings
+tests/core/test_vllm_inference.py: 21 warnings
+tests/runtime/test_lora_train.py: 17 warnings
+tests/runtime/test_ppo_train.py: 2 warnings
+tests/test_check_training_numerics.py: 3 warnings
+  /home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2760: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts0]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts1]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[False-cuts2]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts0]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts1]
+FAILED tests/runtime/test_ppo_train.py::test_resume_is_bitwise_exact_for_models_optimizers_rng_and_metrics[True-cuts2]
+FAILED tests/runtime/test_ppo_train.py::test_split_critic_round_trip - Assert...
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[disabled-vineppo-gsm8k-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[disabled-ppo-math-full-float32]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[disabled-ppo-math-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[disabled-grpo-gsm8k-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[disabled-rloo-math-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[offline-vineppo-gsm8k-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[offline-ppo-math-full-float32]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[offline-ppo-math-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[offline-grpo-gsm8k-lora-bfloat16]
+FAILED tests/test_training_runner.py::test_main_local_model_assembly_and_real_warmup_summary[offline-rloo-math-lora-bfloat16]
+17 failed, 1614 passed, 51 warnings in 136.72s (0:02:16)
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:13:56
+Job ID:        7293130
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-critic-lora-cpu
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:09:32,vmem=0,walltime=00:02:23,mem=1511244K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-4-2
+---------------------------------------

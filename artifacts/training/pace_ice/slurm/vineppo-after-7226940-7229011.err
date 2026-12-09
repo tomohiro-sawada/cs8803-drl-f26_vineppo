@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/201 [00:00<00:01, 107.82it/s]Loading weights:  12%|█▏        | 25/201 [00:00<00:01, 104.88it/s]Loading weights:  18%|█▊        | 37/201 [00:00<00:01, 85.86it/s] Loading weights:  23%|██▎       | 46/201 [00:00<00:01, 78.59it/s]Loading weights:  30%|██▉       | 60/201 [00:00<00:01, 84.32it/s]Loading weights:  36%|███▌      | 72/201 [00:00<00:01, 85.96it/s]Loading weights:  45%|████▍     | 90/201 [00:00<00:01, 100.40it/s]Loading weights:  50%|█████     | 101/201 [00:01<00:01, 77.14it/s]Loading weights:  56%|█████▌    | 112/201 [00:01<00:01, 77.00it/s]Loading weights:  60%|██████    | 121/201 [00:01<00:01, 74.49it/s]Loading weights:  66%|██████▌   | 132/201 [00:01<00:00, 75.77it/s]Loading weights:  70%|███████   | 141/201 [00:01<00:00, 77.70it/s]Loading weights:  77%|███████▋  | 155/201 [00:01<00:00, 84.63it/s]Loading weights:  83%|████████▎ | 166/201 [00:01<00:00, 89.03it/s]Loading weights:  88%|████████▊ | 176/201 [00:02<00:00, 72.81it/s]Loading weights:  94%|█████████▎| 188/201 [00:02<00:00, 78.36it/s]Loading weights: 100%|██████████| 201/201 [00:02<00:00, 84.21it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16102.97it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  22%|██▎       | 45/200 [00:00<00:00, 446.38it/s]Loading weights:  54%|█████▎    | 107/200 [00:00<00:00, 542.28it/s]Loading weights:  83%|████████▎ | 166/200 [00:00<00:00, 561.28it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 574.39it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0001/wandb/run-20261121_181319-dbf87b7c3b7143439999bc85529db45b
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-ppo-200-s43-03
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run summary:
+wandb: failure_type AssertionError
+wandb: 
+wandb: 🚀 View run handoff-rho-ppo-200-s43-03 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0001/wandb/run-20261121_181319-dbf87b7c3b7143439999bc85529db45b/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 1119, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 1028, in main
+    trainer.archive_candidate(args.resume)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/run.py", line 590, in archive_candidate
+    archive_checkpoint(self.critic_checkpoint)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/experiments/training/archive.py", line 25, in archive_checkpoint
+    hf("buckets", "cp", str(path), destination, online=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/1c7ea5d/scripts/remote_sync/hf_bucket_sync.py", line 81, in hf
+    assert result.returncode == 0, f"hf {' '.join(args)} failed:\n{output[-2000:]}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: hf buckets cp /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-200.pt hf://buckets/tsawada/cs8803-drl-f26_vineppo/checkpoint-history/training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-200.pt failed:
+Error: (Request ID: Root=1-6b0225ab-24aa0eeb2f37413b06c65e54;59598949-c01c-415a-b789-db7a4c1c2130)
+
+403 Forbidden: You need to set up automatic credit recharge to use more storage. You can do so at /settings/billing..
+Cannot access content at: https://huggingface.co/api/buckets/tsawada/cs8803-drl-f26_vineppo/batch.
+Make sure your token has the correct permissions.
+Hint: set HF_DEBUG=1 as environment variable for full traceback.
+
+srun: error: atl1-1-03-012-23-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-23-0: task 0: Killed

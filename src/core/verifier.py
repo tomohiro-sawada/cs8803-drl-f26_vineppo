@@ -30,7 +30,9 @@ UPSTREAM_COMMIT = "9f716e68bb934e71da86c226c1699c36b5553faf"
 VERIFIER_PROVENANCE = f"{UPSTREAM_REPOSITORY}/tree/{UPSTREAM_COMMIT}/src/treetune/tasks"
 VERIFIER_POLICY = "vineppo-question-final-answer-safe-v2"
 MAX_INPUT_CHARS = 65536
-GRADING_TIMEOUT_SECONDS = 15
+# PACE can stall worker startup on shared storage. The worker independently
+# bounds computation with its ten-second CPU limit.
+GRADING_TIMEOUT_SECONDS = 60
 
 
 @dataclass(frozen=True)
@@ -54,7 +56,14 @@ def _math_correct(predictions: tuple[str, ...], references: tuple[str, ...]) -> 
         timeout=GRADING_TIMEOUT_SECONDS,
         env={},
     )
-    result.check_returncode()  # Missing dependencies / broken workers are not wrong answers.
+    try:
+        result.check_returncode()
+    except subprocess.CalledProcessError as error:
+        error.add_note(f"MATH grader stderr:\n{result.stderr[-4096:]}")
+        error.add_note(
+            f"Predictions={predictions!r:.512}, references={references!r:.512}"
+        )
+        raise
     correct = json.loads(result.stdout)
     assert type(correct) is bool, "Invalid verifier worker result"
     return correct

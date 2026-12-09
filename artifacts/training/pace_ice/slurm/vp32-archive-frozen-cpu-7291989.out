@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 15:16:40
+Job ID:    7291989
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-archive-frozen-cpu
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+.                                                                        [100%]
+1 passed in 0.05s
+verified training/pace_ice/handoff-olmo3-math-restem-match-s42-20: 242 files, 6657866161 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 15:22:36
+Job ID:        7291989
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-archive-frozen-cpu
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=00:17:51,vmem=0,walltime=00:05:57,mem=7117356K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-003-16-2
+---------------------------------------

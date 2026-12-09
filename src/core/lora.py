@@ -2,6 +2,7 @@
 
 from enum import Enum
 from math import isfinite
+from typing import Literal
 
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
@@ -10,8 +11,14 @@ from peft.tuners.tuners_utils import BaseTunerLayer
 from transformers import PreTrainedModel
 
 
-def apply_lora(model, *, rank: int = 16, alpha: float = 32.0) -> PeftModel:
-    """Wrap an exclusively owned actor in place; keep its reference model separate.
+def apply_lora(
+    model,
+    *,
+    rank: int = 16,
+    alpha: float = 32.0,
+    task_type: Literal["CAUSAL_LM", "FEATURE_EXTRACTION"] = "CAUSAL_LM",
+) -> PeftModel:
+    """Wrap an exclusively owned decoder in place.
 
     Only adapters are trainable and cast to FP32; frozen base weights retain their
     dtype. Checkpoints preserve the frozen tensors either inline or in a
@@ -33,7 +40,7 @@ def apply_lora(model, *, rank: int = 16, alpha: float = 32.0) -> PeftModel:
         lora_dropout=0.0,
         bias="none",
         target_modules="all-linear",
-        task_type="CAUSAL_LM",
+        task_type=task_type,
     )
     wrapped = get_peft_model(model, config, autocast_adapter_dtype=True)
     adapters = {
@@ -51,6 +58,38 @@ def apply_lora(model, *, rank: int = 16, alpha: float = 32.0) -> PeftModel:
         if parameter.requires_grad:
             parameter.data = parameter.data.to(dtype=torch.float32)
     return wrapped
+
+
+def active_lora_factors(model):
+    """Return the trainable A/B pairs of a standard, single-adapter PEFT model."""
+    factors = []
+    for layer in model.modules():
+        if isinstance(layer, LoraLayer):
+            (name,) = layer.active_adapters
+            assert not layer.disable_adapters and not layer.merged
+            assert not layer.use_dora[name]
+            a, b = layer.lora_A[name].weight, layer.lora_B[name].weight
+            assert 1 < a.shape[0] == b.shape[1]
+            assert a.requires_grad and b.requires_grad
+            factors.append((a, b))
+    assert factors, "Rényi-2 regularization requires active LoRA adapters"
+    return factors
+
+
+def renyi2_penalty(factors):
+    """Mean negative log effective rank of the LoRA updates."""
+    with torch.autocast(device_type=factors[0][0].device.type, enabled=False):
+        terms = []
+        for a, b in factors:
+            a, b = a.float(), b.float()
+            gram = (b.T @ b) @ (a @ a.T)
+            energy = gram.trace()
+            energy_squared = (gram * gram.T).sum()
+            terms.append(
+                energy_squared.clamp_min(1e-12).log()
+                - 2 * energy.clamp_min(1e-12).log()
+            )
+        return torch.stack(terms).mean()
 
 
 def _primitive(value):

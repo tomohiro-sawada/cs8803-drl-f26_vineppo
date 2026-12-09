@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/201 [00:00<00:05, 32.75it/s]Loading weights:   4%|▍         | 9/201 [00:00<00:06, 28.50it/s]Loading weights:   6%|▌         | 12/201 [00:00<00:06, 27.10it/s]Loading weights:  12%|█▏        | 25/201 [00:00<00:03, 54.79it/s]Loading weights:  25%|██▍       | 50/201 [00:00<00:01, 107.67it/s]Loading weights:  33%|███▎      | 66/201 [00:00<00:01, 122.29it/s]Loading weights:  39%|███▉      | 79/201 [00:00<00:01, 111.49it/s]Loading weights:  45%|████▌     | 91/201 [00:01<00:01, 95.92it/s] Loading weights:  51%|█████     | 102/201 [00:01<00:01, 97.59it/s]Loading weights:  56%|█████▌    | 113/201 [00:01<00:00, 100.66it/s]Loading weights:  62%|██████▏   | 124/201 [00:01<00:00, 93.22it/s] Loading weights:  68%|██████▊   | 136/201 [00:01<00:00, 99.90it/s]Loading weights:  73%|███████▎  | 147/201 [00:01<00:00, 98.06it/s]Loading weights:  79%|███████▊  | 158/201 [00:01<00:00, 100.58it/s]Loading weights:  90%|████████▉ | 180/201 [00:01<00:00, 129.72it/s]Loading weights:  97%|█████████▋| 194/201 [00:01<00:00, 132.28it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 102.38it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17079.38it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-grpo-650-s42-07/attempt-0000/wandb/run-20261121_234339-1ed18b3f25a94e23a02e16385027243d
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-grpo-650-s42-07
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1ed18b3f25a94e23a02e16385027243d
+Transient error Service Unavailable encountered while exporting metrics batch, retrying in 0.99s.
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▃██▇▇▇▇▇▇▇▆▆▆▅▅▅▅▅▄▄▄▄▄▃▃▃▃▃▃▃▂▂▂▂▂▂▂▁▁▁
+wandb:        actor_refresh_seconds ▁▃▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▁▁▁▁▁▁▁▁▄▁
+wandb:         actor_update_seconds ▇▇▂▇▂▇▂▁▁▇▇▇▇▇█▇▇▇██▇▇█▇█▇▇▇█▇▇▇▇▇█▇▇█▇▇
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▁▃▂▃▅▃▆▄▄▃█▄▃▃▄▂▃▃▂▄▄▂▃▅▂▂▂▂▂▂▁▂▂▃▄▁▂▁▁▂
+wandb:     budget/iteration_seconds ▁▁▁▁▁▁▁▁▂▂▂▂▂▂▂▃▃▃▃▃▃▄▄▄▄▅▅▆▆▆▇▇▇▇▇▇████
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▁▁▂▂▂▂▃▃▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇▇▇▇██
+wandb:                          +49 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 0.0
+wandb:        actor_refresh_seconds 0.19079
+wandb:         actor_update_seconds 44.68281
+wandb:          allocated_bytes_end 4555778048
+wandb:                    approx_kl 0.00034
+wandb:     budget/iteration_seconds 27773.79549
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 252928
+wandb:                          +61 ...
+wandb: 
+wandb: 🚀 View run handoff-rho-grpo-650-s42-07 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/1ed18b3f25a94e23a02e16385027243d
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-grpo-650-s42-07/attempt-0000/wandb/run-20261121_234339-1ed18b3f25a94e23a02e16385027243d/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-23-0: task 0: Killed

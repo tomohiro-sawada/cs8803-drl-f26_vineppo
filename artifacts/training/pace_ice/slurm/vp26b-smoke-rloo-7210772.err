@@ -1,0 +1,9 @@
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/src/core/vendor/vineppo/math_answer_exctraction.py:120: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "%")
+/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/a1bb081/src/core/vendor/vineppo/math_answer_exctraction.py:229: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   4%|▍         | 9/201 [00:00<00:02, 74.68it/s]Loading weights:   8%|▊         | 17/201 [00:00<00:02, 61.98it/s]Loading weights:  12%|█▏        | 24/201 [00:00<00:03, 56.93it/s]Loading weights:  15%|█▍        | 30/201 [00:00<00:03, 56.81it/s]Loading weights:  20%|█▉        | 40/201 [00:00<00:02, 67.40it/s]Loading weights:  29%|██▉       | 58/201 [00:00<00:01, 94.26it/s]Loading weights:  36%|███▌      | 72/201 [00:00<00:01, 101.40it/s]Loading weights:  41%|████▏     | 83/201 [00:01<00:01, 84.34it/s] Loading weights:  53%|█████▎    | 107/201 [00:01<00:00, 121.57it/s]Loading weights:  62%|██████▏   | 124/201 [00:01<00:00, 109.49it/s]Loading weights:  75%|███████▌  | 151/201 [00:01<00:00, 140.15it/s]Loading weights:  84%|████████▎ | 168/201 [00:01<00:00, 146.08it/s]Loading weights: 100%|██████████| 201/201 [00:01<00:00, 122.69it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 14958.66it/s]
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed

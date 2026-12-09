@@ -690,7 +690,8 @@ def test_distributed_requires_inference_python(launch):
     assert result.returncode == 2 and "VLLM_PYTHON" in result.stderr
 
 
-def test_colocated_worker_overlaps_the_learner_on_one_gpu(launch):
+@pytest.mark.parametrize("rank,capacity", [(4, "8"), (16, "16")])
+def test_colocated_worker_overlaps_the_learner_on_one_gpu(launch, rank, capacity):
     launch.env.update(
         SLURM_NTASKS="1", SLURM_JOB_ID="78", VLLM_PYTHON=launch.env["PYTHON"]
     )
@@ -700,6 +701,7 @@ def test_colocated_worker_overlaps_the_learner_on_one_gpu(launch):
         [
             "--backend", "vllm", "--num-workers", "1", "--finetuning", "lora",
             "--worker-placement", "colocated",
+            "--lora-rank", str(rank),
         ],
     )  # fmt: skip
     assert result.returncode == 0, result.stderr
@@ -713,9 +715,11 @@ def test_colocated_worker_overlaps_the_learner_on_one_gpu(launch):
     )
     worker = next(s for s in steps if "experiments/training/vllm_worker.py" in s)
     assert worker[worker.index("--gpu-memory-utilization") + 1] == "0.4"
+    assert worker[worker.index("--max-lora-rank") + 1] == capacity
     captured = json.loads(Path(launch.env["PYTHON_CAPTURE"]).read_text())
     args = runner.parse_args(captured["argv"][1:])
     assert (args.worker_placement, args.expected_gpu) == ("colocated", None)
+    assert args.lora_rank == rank
 
 
 def test_dedicated_workers_keep_most_of_their_gpu(launch):

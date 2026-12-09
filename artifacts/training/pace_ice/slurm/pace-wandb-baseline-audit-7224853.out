@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 12:20:41
+Job ID:    7224853
+User ID:   tsawada7
+Account:   math
+Job name:  pace-wandb-baseline-audit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"total": 210, "training_matches": 0, "other_matches": 0}
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 12:21:54
+Job ID:        7224853
+User ID:       tsawada7
+Account:       math
+Job name:      pace-wandb-baseline-audit
+Resources:     cpu=1,mem=4G,node=1
+Rsrc Used:     cput=00:01:13,vmem=0,walltime=00:01:13,mem=135832K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

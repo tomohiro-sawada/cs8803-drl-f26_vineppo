@@ -1,0 +1,33 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 06:53:01
+Job ID:    7282389
+User ID:   tsawada7
+Account:   math
+Job name:  vp27-regrade-gsm8k
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+4c924f8
+dfa1114fc92dfca2be7804046af23465637819ccec79f3ad7d5da4b97b5b057c  scripts/diagnostics/regrade_evaluation.py
+..........                                                               [100%]
+10 passed in 0.13s
+GSM8K-OLMO
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-grpo-50-s42-10/attempt-0000/evaluations/test-selected", "records": 21104, "stored_correct": 18545, "regraded_correct": 18545, "grades_changed": 0, "truncated": 63, "extracted": 21040, "lenient_correct": 18945, "unextracted_boxed": 1, "unextracted_lenient_correct": 5, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 186}}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-sft-10/test", "records": 21104, "stored_correct": 13010, "regraded_correct": 13010, "grades_changed": 0, "truncated": 69, "extracted": 17319, "lenient_correct": 17578, "unextracted_boxed": 3650, "unextracted_lenient_correct": 3134, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 165}}
+{"first_minus_second_points": {"stored": [26.23, 24.61, 27.84], "regraded": [26.23, 24.61, 27.84], "lenient": [6.48, 5.39, 7.56]}}
+GSM8K-RHOMATH
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-vineppo-650-s42-11/attempt-0000/evaluations/test-selected", "records": 21104, "stored_correct": 12008, "regraded_correct": 12008, "grades_changed": 0, "truncated": 13, "extracted": 21092, "lenient_correct": 12087, "unextracted_boxed": 0, "unextracted_lenient_correct": 0, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 79}}
+{"directory": "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/sft-baseline-test-rhomath-gsm8k-vllm-h100-01", "records": 21104, "stored_correct": 8474, "regraded_correct": 8474, "grades_changed": 0, "truncated": 101, "extracted": 21012, "lenient_correct": 8507, "unextracted_boxed": 0, "unextracted_lenient_correct": 0, "separator_reference": {"records": 224, "stored_correct": 0, "lenient_correct": 29}}
+{"first_minus_second_points": {"stored": [16.75, 14.83, 18.66], "regraded": [16.75, 14.83, 18.66], "lenient": [16.96, 15.04, 18.89]}}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 06:53:13
+Job ID:        7282389
+User ID:       tsawada7
+Account:       math
+Job name:      vp27-regrade-gsm8k
+Resources:     cpu=8,mem=24G,node=1
+Rsrc Used:     cput=00:01:44,vmem=0,walltime=00:00:13,mem=293100K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-2-1
+---------------------------------------

@@ -1,0 +1,39 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 19:19:09
+Job ID:    7366410
+User ID:   tsawada7
+Account:   math
+Job name:  vp35-archive-diagnostics
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/sft-validation-protocol-olmo3-gsm8k-train373-30: 14 files, 2289190 bytes
+pushed training/pace_ice/sft-validation-protocol-olmo3-gsm8k-validation-30: 14 files, 2272082 bytes
+pushed training/pace_ice/sft-validation-protocol-rho-gsm8k-train373-30: 14 files, 1573445 bytes
+pushed training/pace_ice/sft-validation-protocol-rho-gsm8k-validation-30: 14 files, 1531776 bytes
+pushed training/pace_ice/value-replay-rho-ppo-full-s43-i200-30: 9 files, 55475998 bytes
+pushed training/pace_ice/value-replay-rho-ppo-rank16-s42-i200-30: 9 files, 55656885 bytes
+pushed training/pace_ice/value-replay-rho-ppo-rank16-s43-i200-30: 9 files, 55238488 bytes
+pushed training/pace_ice/value-replay-rho-ppo-rank256-s42-i200-30: 9 files, 55730701 bytes
+pushed training/pace_ice/value-replay-rho-ppo-rank64-s42-i200-30: 9 files, 55769019 bytes
+verified training/pace_ice/sft-validation-protocol-olmo3-gsm8k-train373-30: 14 files, 2289190 bytes
+verified training/pace_ice/sft-validation-protocol-olmo3-gsm8k-validation-30: 14 files, 2272082 bytes
+verified training/pace_ice/sft-validation-protocol-rho-gsm8k-train373-30: 14 files, 1573445 bytes
+verified training/pace_ice/sft-validation-protocol-rho-gsm8k-validation-30: 14 files, 1531776 bytes
+verified training/pace_ice/value-replay-rho-ppo-full-s43-i200-30: 9 files, 55475998 bytes
+verified training/pace_ice/value-replay-rho-ppo-rank16-s42-i200-30: 9 files, 55656885 bytes
+verified training/pace_ice/value-replay-rho-ppo-rank16-s43-i200-30: 9 files, 55238488 bytes
+verified training/pace_ice/value-replay-rho-ppo-rank256-s42-i200-30: 9 files, 55730701 bytes
+verified training/pace_ice/value-replay-rho-ppo-rank64-s42-i200-30: 9 files, 55769019 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-26-2026 19:22:19
+Job ID:        7366410
+User ID:       tsawada7
+Account:       math
+Job name:      vp35-archive-diagnostics
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:12:40,vmem=0,walltime=00:03:10,mem=1067208K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-1
+---------------------------------------

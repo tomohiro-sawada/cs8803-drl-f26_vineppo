@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-28-2026 15:46:06
+Job ID:    7405088
+User ID:   tsawada7
+Account:   math
+Job name:  vp36-rho-grpo-full-200-s43
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127       11T   75G   11T   1% /tmp
+Completed iteration 200; metrics and summary: /tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40
+3564022	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/wandb/run-20261128_154646-bb69d54d9be24773994e8b96b80002b2/run-bb69d54d9be24773994e8b96b80002b2.wandb
+4064186	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/wandb/run-20261128_154646-bb69d54d9be24773994e8b96b80002b2
+4064528	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/wandb
+14868465	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/evaluations
+17601167203	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/checkpoints/iteration-150.pt
+17601167203	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/checkpoints/iteration-200.pt
+35202334472	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40/checkpoints
+35221661471	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40
+35244461904	/tmp/vp-full-TjFKpt/training/pace_ice/handoff-rho-grpo-full-200-s43-40
+4402565726	/tmp/vp-full-TjFKpt/model
+pushed training/pace_ice/handoff-rho-grpo-full-200-s43-40: 183 files, 35239626577 bytes
+verified training/pace_ice/handoff-rho-grpo-full-200-s43-40: 183 files, 35239626577 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-28-2026 22:48:03
+Job ID:        7405088
+User ID:       tsawada7
+Account:       math
+Job name:      vp36-rho-grpo-full-200-s43
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=3-12:23:24,vmem=0,walltime=07:01:57,mem=23838540K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 21:59:21
+Job ID:    7227188
+User ID:   tsawada7
+Account:   math
+Job name:  vineppo-after-7226476
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-350.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-375.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-400.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-425.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-450.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-475.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-500.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-525.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-550.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-575.pt: 151889220 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-vineppo-650-s42-03/attempt-0001/checkpoints/iteration-600.pt: 151889220 bytes (checkpoint history)
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 04:57:55
+Job ID:        7227188
+User ID:       tsawada7
+Account:       math
+Job name:      vineppo-after-7226476
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=3-11:43:00,vmem=0,walltime=06:58:35,mem=56900K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

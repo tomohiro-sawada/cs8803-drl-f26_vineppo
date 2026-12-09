@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:58:01
+Job ID:    7294334
+User ID:   tsawada7
+Account:   math
+Job name:  vp33-critic-rank-fields
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"run": "handoff-rho-ppo-200-s42-03", "rank": null, "seed": 42, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 200, "selected_iteration": 200, "validation_pass_at_1": 0.6112600536193029, "test_pass_at_1": [0.4556956027293404, 0.43253689225504527, 0.47885431320363553], "critic_loss": 0.09740766811016784, "critic_loss_last_25": 0.08519358695317351, "value_residual_std": 0.43772222174869674, "value_residual_std_last_25": 0.42938004435236476, "mean_iteration_seconds": 42.119440475712764, "mean_critic_update_seconds": 19.22189706314006, "mean_actor_update_seconds": 6.2710088503733274, "checkpoint_seconds": 2065.272798663471, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 8914, "primary_tokens": 2541225, "jobs": ["7226686"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/9a3d956d3eaa479f90624a25c7653d32"]}
+{"run": "handoff-rho-ppo-200-s43-07", "rank": null, "seed": 43, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 200, "validation_pass_at_1": 0.6474530831099196, "test_pass_at_1": [0.48531084154662624, 0.46191241201733096, 0.5087092710759215], "critic_loss": 0.09576229026359342, "critic_loss_last_25": 0.07909346300126345, "value_residual_std": 0.43806770527028, "value_residual_std_last_25": 0.4168411122439719, "mean_iteration_seconds": 42.20182861769121, "mean_critic_update_seconds": 20.805592093182945, "mean_actor_update_seconds": 6.348134185052675, "checkpoint_seconds": 1758.4817917408654, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9287, "primary_tokens": 2735678, "jobs": ["7226940", "7229011", "7231705"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0a2ca78c75bf43078a831f30062f7706", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/dbf87b7c3b7143439999bc85529db45b", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/a02dde927f9344e59ac17ff2666f9cc8"]}
+{"run": "handoff-rho-ppo-200-s44-07", "rank": null, "seed": 44, "model_protocol": "rhomath", "task": "gsm8k", "iterations": 199, "selected_iteration": 175, "validation_pass_at_1": 0.6119302949061662, "test_pass_at_1": [0.47796626231993933, 0.4544985928102954, 0.5014339318295832], "critic_loss": 0.09459482465823114, "critic_loss_last_25": 0.08081250591392745, "value_residual_std": 0.44308747281828087, "value_residual_std_last_25": 0.4369331355725102, "mean_iteration_seconds": 44.66345276805922, "mean_critic_update_seconds": 21.89116332603966, "mean_actor_update_seconds": 6.961524290154073, "checkpoint_seconds": 1851.193761327595, "selected_checkpoint_bytes": 12566350243, "gpu_wall_seconds": 9777, "primary_tokens": 2593354, "jobs": ["7227708", "7231706"], "wandb": ["https://forge.coreweave.com/wandb/tsawada/vineppo/runs/5329a620820647eb81e22f071d340c75", "https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712"]}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:58:06
+Job ID:        7294334
+User ID:       tsawada7
+Account:       math
+Job name:      vp33-critic-rank-fields
+Resources:     cpu=2,mem=6G,node=1
+Rsrc Used:     cput=00:00:10,vmem=0,walltime=00:00:05,mem=97892K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-5-1
+---------------------------------------

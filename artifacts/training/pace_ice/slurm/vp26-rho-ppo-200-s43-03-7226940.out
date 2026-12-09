@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 15:44:34
+Job ID:    7226940
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-rho-ppo-200-s43-03
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/frozen-lora.pt: 4400347131 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-25.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-25.pt: 151914948 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-50.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-50.pt: 151914948 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-75.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-75.pt: 151914948 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-100.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-100.pt: 151914948 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-125.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-125.pt: 151914948 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-150.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-150.pt: 151914948 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/critic-175.pt: 12414435295 bytes (checkpoint history)
+verified training/pace_ice/handoff-rho-ppo-200-s43-03/attempt-0000/checkpoints/iteration-175.pt: 151914948 bytes (checkpoint history)
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 18:08:38
+Job ID:        7226940
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-rho-ppo-200-s43-03
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=1-04:49:00,vmem=0,walltime=02:24:05,mem=29340K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-23-0
+---------------------------------------

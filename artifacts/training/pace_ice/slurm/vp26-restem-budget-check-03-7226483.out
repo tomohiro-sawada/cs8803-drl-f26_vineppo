@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 15:34:01
+Job ID:    7226483
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-restem-budget-check-03
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-restem-budget-check-03/attempt-0000/checkpoints/frozen-lora.pt: 4400347131 bytes (checkpoint history)
+verified training/pace_ice/handoff-restem-budget-check-03/attempt-0000/checkpoints/iteration-1.pt: 202459344 bytes (checkpoint history)
+Completed iteration 1; metrics and summary: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-restem-budget-check-03/attempt-0000
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 15:44:05
+Job ID:        7226483
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-restem-budget-check-03
+Resources:     cpu=12,gres/gpu:h100=1,mem=96G,node=1
+Rsrc Used:     cput=02:01:00,vmem=0,walltime=00:10:05,mem=28.50M,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-23-0
+---------------------------------------

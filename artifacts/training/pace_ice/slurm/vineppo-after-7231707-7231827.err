@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  34%|███▎      | 119/355 [00:00<00:00, 962.30it/s]Loading weights:  61%|██████    | 216/355 [00:01<00:00, 166.39it/s]Loading weights:  74%|███████▍  | 262/355 [00:01<00:00, 144.16it/s]Loading weights:  82%|████████▏ | 292/355 [00:01<00:00, 125.24it/s]Loading weights:  88%|████████▊ | 314/355 [00:02<00:00, 118.13it/s]Loading weights:  95%|█████████▌| 338/355 [00:02<00:00, 126.47it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 150.83it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights: 100%|██████████| 355/355 [00:00<00:00, 12585.39it/s]
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-07/attempt-0001/wandb/run-20261121_184656-8fb6beb684894cddbcb00f61cc53b3c7
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-olmo3-math-smoke-07
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/8fb6beb684894cddbcb00f61cc53b3c7
+wandb: updating run metadata
+wandb: uploading config.yaml; uploading wandb-summary.json
+wandb: 
+wandb: Run summary:
+wandb: failure_type CalledProcessError
+wandb: 
+wandb: 🚀 View run handoff-olmo3-math-smoke-07 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/8fb6beb684894cddbcb00f61cc53b3c7
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-07/attempt-0001/wandb/run-20261121_184656-8fb6beb684894cddbcb00f61cc53b3c7/logs
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/experiments/training/run.py", line 1123, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/experiments/training/run.py", line 1027, in main
+    trainer.selection.recover(trainer.iteration)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/experiments/training/selection.py", line 179, in recover
+    self.validate(self.pending_checkpoint, iteration)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/experiments/training/selection.py", line 286, in validate
+    result = self._evaluate(
+        "validation",
+    ...<2 lines>...
+        checkpoint_sha256=digest,
+    )
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/6212e45/experiments/training/selection.py", line 254, in _evaluate
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        command,
+        ^^^^^^^^
+    ...<4 lines>...
+        stderr=subprocess.STDOUT,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/bin/python', '-m', 'experiments.training.evaluate', '--split', 'validation', '--training-output', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-07/attempt-0001', '--output', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-07/attempt-0001/evaluations/validation-2', '--rounds', '1', '--seed', '42', '--batch-size', '256', '--wandb-mode', 'online', '--wandb-project', 'vineppo', '--wandb-name', 'attempt-0001-validation-2', '--backend', 'vllm', '--num-workers', '1', '--worker-dir', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training-cache/workers/7231827-0', '--checkpoint', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-07/attempt-0000/checkpoints/iteration-2.pt', '--checkpoint-sha256', 'eede62f7aa56a5175c44edf89b69f1c0f6069736a0499fbd2136dcf3eccb67b2', '--checkpoint-source', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-math-smoke-07/attempt-0000', '--checkpoint-source-sha256', '10983629e041ccb8b2ae5aa5a5f33b8db0e45f02de77b23efb73949de0d0aa3d', '--wandb-entity', 'tsawada', '--wandb-group', 'handoff-20261120']' returned non-zero exit status 1.
+srun: error: atl1-1-03-018-2-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-018-2-0: task 0: Killed

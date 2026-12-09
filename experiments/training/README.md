@@ -162,27 +162,42 @@ arguments are:
 --num-iterations --warmup-iterations --prompts-per-iteration
 --num-samples --mc-num-samples --update-epochs --minibatch-size
 --microbatch-size --max-sequence-length --max-new-tokens
---learning-rate --critic-learning-rate --math-grader-workers --seed
+--learning-rate --critic-learning-rate --critic-lora-rank --math-grader-workers --seed
+--kl-coef --lr-schedule --model-protocol
 --checkpoint-every --checkpoint-format --keep-checkpoints --resume --dtype
+--resume-checkpoint-every --archive-checkpoints
 --finetuning --lora-rank --lora-alpha
 --wandb-mode --wandb-project --wandb-entity --wandb-group --wandb-name
 --evaluation --validation-rounds --eval-batch-size --eval-seed --eval-timeout-seconds
 ```
 
-`--dtype float32` is required for full tuning and PPO. Critic-free LoRA also
-accepts `--dtype bfloat16` for the frozen base and reference. Trainable parameters,
-gradients, and AdamW moments use FP32 in both cases. Learning rates default to `1e-6` (full actor),
+`--dtype float32` is required for full tuning. LoRA also accepts
+`--dtype bfloat16` for the frozen base and reference. PPO loads a separate
+FP32 critic by default. With `--critic-lora-rank`, the critic freezes its
+backbone at the requested dtype and trains all-linear LoRA adapters with
+alpha twice the rank, plus a scalar value head. Its checkpoints store the
+trainable critic, optimizer and frozen-backbone fingerprint. Resume needs the
+same initial critic weights. Trainable parameters, gradients, and AdamW
+moments use FP32. Learning rates default to `1e-6` (full actor),
 `1e-5` (LoRA actor), and `1e-5` (critic); seed is `42`. Explicit learning rates win. Numeric ranges and shape consistency are
 validated by the runner; the launchers do not duplicate its validation logic.
 For example, append `--num-iterations 200 --checkpoint-every 20` to a training
 command. Resource/time overrides belong to `sbatch`, not the runner; requesting
 more time does not guarantee the cluster QoS allows it.
 
-MATH VinePPO assigns a token spanning a reasoning-step cut to the earlier
+MATH and GSM8K VinePPO assign a token spanning a reasoning-step cut to the earlier
 step. It advances the cut to the next complete sampled-token boundary and
 merges coincident cuts. Both MC branching and PPO credit use those boundaries
-on the original token IDs. Invalid token alignment and MATH splitter errors
-still abort the run. GSM8K retains exact character cuts.
+on the original token IDs. Invalid token alignment still aborts the run.
+Prompt controls marked special in the added-token registry must be explicitly
+allowed by the prompt protocol.
+
+The vendored MATH splitter restores nested math placeholders in reverse
+insertion order, a departure from upstream, which rejects a math span captured
+inside a later-matched span. A response the splitter still rejects becomes one
+step in training: its advantage is its reward minus the prompt's value.
+Upstream drops such responses. `metadata.json` records the policy as
+`math_segmentation_policy`.
 
 `--math-grader-workers` defaults to 1. With more workers, training grades
 distinct answer tuples concurrently within a primary or Monte Carlo sample
@@ -190,6 +205,35 @@ group and keeps the results in sample order. Reserve one CPU and up to 1 GiB
 per worker in addition to learner resources.
 
 ## Resume into a new output
+
+PACE unattended jobs use `pace_ice/train_resumable.slurm RUN_ROOT [runner options]`.
+Submit from a detached worktree with absolute paths for the Python environments,
+data, cache, and `PACE_CHAIN_LOG_DIR`. Pass an absolute run root and explicit
+`--num-iterations` and `--resume-checkpoint-every`. Each allocation stores its
+progress in `status.json`, holds one afterany successor, and creates a new
+`attempt-NNNN` only when it needs to train. The runner observes the wall-clock
+deadline and the Slurm warning file at iteration boundaries. With
+`--archive-checkpoints yes`, immutable candidates and the shared frozen blob
+are copied to checkpoint history and SHA256-verified before candidate pruning.
+The chain stops after a no-progress link and records `HALTED`.
+
+Long RhoMath runs may select `--lr-schedule polynomial` for 3% warmup and
+degree-one decay to zero over optimizer steps. A resumed schedule requires the
+same total budget and base learning rates. Pass `--kl-coef 0.003` explicitly for
+the paper-coefficient GRPO/RLOO arm. PPO and VinePPO use `0.0001` by default.
+
+RestEM keeps up to ten verified correct stopped responses per sampled prompt,
+resets the adapter and optimizer before each update round, and optimizes
+response-token NLL. Use `--algorithm restem --finetuning lora`. The matched
+RhoMath run uses 10 rounds of 320 prompts, eight samples per prompt, and eight
+update epochs. Sampling uses temperature 1 and includes the full distribution.
+The last update of each round is its validation candidate and next sampler.
+
+`--model-protocol olmo3-sft` selects the pinned OLMo-3-7B-Instruct-SFT
+chat prompt. MATH requests a boxed answer and GSM8K requests a `####` line.
+Evaluation stops at chat end or model EOS and uses a 2,048-token context with a
+1,024-token generation cap. Base weights are pinned to
+`e1452fc572d51966ff4aaeb25118b891eb93e549`.
 
 `--checkpoint-format compact-lora` stores the frozen actor and reference once
 in `checkpoints/frozen-lora.pt`. Each iteration checkpoint stores the adapter
@@ -396,6 +440,11 @@ Cumulative `budget/primary_tokens`, `budget/mc_tokens`, `budget/sampled_tokens`,
 `budget/primary_continuations`, `budget/mc_continuations`,
 `budget/mc_expansions`, and `budget/iteration_seconds` support cost comparisons.
 MC generation timing is nested inside MC estimation, not additive.
+VinePPO samples each distinct token prefix once per iteration and shares the
+continuations among every episode with that prefix (`mc_prefix_policy` in
+`metadata.json`). `mc_expansions`, `mc_continuations` and `mc_tokens` count what
+was sampled; `vineppo/step_count` still counts one value per episode and step.
+Runs without `mc_prefix_policy` sampled every repeated prefix separately.
 
 Additional cheap diagnostics use existing rollouts only:
 - `response_length_mean/max` include generated special tokens;
@@ -409,6 +458,8 @@ Additional cheap diagnostics use existing rollouts only:
 - `vineppo/step_count`, `vineppo/steps_per_response_mean/std`, and
   `vineppo/mc_prefix_value_mean/std` describe step structure and prefix-weighted
   values. Prefix-value dispersion is **not** Monte Carlo standard error.
+- `vineppo/splitter_rejected_responses` counts the iteration's responses that
+  the MATH splitter rejected and that trained as one step.
 
 Actor/critic iteration diagnostics average optimizer-step metrics. `approx_kl`
 is relative to the old policy; RLOO uses sequence log-ratios, GRPO/PPO/VinePPO

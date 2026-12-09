@@ -1,0 +1,53 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/201 [00:00<00:01, 139.63it/s]Loading weights:  14%|█▍        | 28/201 [00:00<00:01, 114.44it/s]Loading weights:  20%|█▉        | 40/201 [00:00<00:01, 94.23it/s] Loading weights:  25%|██▍       | 50/201 [00:00<00:02, 75.32it/s]Loading weights:  32%|███▏      | 64/201 [00:00<00:01, 92.37it/s]Loading weights:  39%|███▉      | 79/201 [00:00<00:01, 106.17it/s]Loading weights:  45%|████▌     | 91/201 [00:00<00:01, 90.27it/s] Loading weights:  50%|█████     | 101/201 [00:01<00:01, 89.23it/s]Loading weights:  55%|█████▌    | 111/201 [00:01<00:01, 69.05it/s]Loading weights:  59%|█████▉    | 119/201 [00:01<00:01, 53.59it/s]Loading weights:  67%|██████▋   | 134/201 [00:01<00:01, 64.52it/s]Loading weights:  71%|███████   | 143/201 [00:01<00:00, 67.43it/s]Loading weights:  76%|███████▌  | 152/201 [00:01<00:00, 71.21it/s]Loading weights:  80%|███████▉  | 160/201 [00:02<00:00, 63.52it/s]Loading weights:  85%|████████▌ | 171/201 [00:02<00:00, 73.43it/s]Loading weights:  90%|████████▉ | 180/201 [00:02<00:00, 76.13it/s]Loading weights:  97%|█████████▋| 194/201 [00:02<00:00, 85.70it/s]Loading weights: 100%|██████████| 201/201 [00:02<00:00, 81.70it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16796.27it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 27/200 [00:00<00:00, 249.91it/s]Loading weights:  34%|███▍      | 68/200 [00:00<00:00, 324.44it/s]Loading weights:  56%|█████▌    | 112/200 [00:00<00:00, 371.31it/s]Loading weights:  78%|███████▊  | 156/200 [00:00<00:00, 395.59it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 389.91it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/cache/models/rho-1b-sft-GSM8K
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: tsawada to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s44-07/attempt-0000/wandb/run-20261121_184017-0544e7b723c94354bb42cdb237942712
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run handoff-rho-ppo-200-s44-07
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712
+wandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:          actor_learning_rate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        actor_refresh_seconds ▁▁█▂▂▁▁▁▁▁▁▁▁▁▃▃▁▁▁▁▁▁▁▁▁
+wandb:         actor_update_seconds ▃▁▁▇▁█▂▁▂▂▂▂▁▁▂▁▁█▇█▁▂▂▁▁
+wandb:          allocated_bytes_end ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                    approx_kl ▂▄█▁▂▃▂▄▃▅▃▇▂▂▄▂▃▁▄▄▅▄▅▅▅
+wandb:     budget/iteration_seconds ▁▁▁▂▂▃▃▃▃▄▄▄▄▄▅▅▅▅▆▆▇▇▇▇█
+wandb:      budget/mc_continuations ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:         budget/mc_expansions ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             budget/mc_tokens ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: budget/primary_continuations ▁▁▂▂▂▂▃▃▃▄▄▄▅▅▅▅▆▆▆▇▇▇▇██
+wandb:                          +54 ...
+wandb: 
+wandb: Run summary:
+wandb:          actor_learning_rate 1e-05
+wandb:        actor_refresh_seconds 0.22458
+wandb:         actor_update_seconds 5.86945
+wandb:          allocated_bytes_end 16969953792
+wandb:                    approx_kl 0.00059
+wandb:     budget/iteration_seconds 1116.87196
+wandb:      budget/mc_continuations 0
+wandb:         budget/mc_expansions 0
+wandb:             budget/mc_tokens 0
+wandb: budget/primary_continuations 3200
+wandb:                          +72 ...
+wandb: 
+wandb: 🚀 View run handoff-rho-ppo-200-s44-07 at: https://forge.coreweave.com/wandb/tsawada/vineppo/runs/0544e7b723c94354bb42cdb237942712
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/tsawada/vineppo
+wandb: Synced 3 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-rho-ppo-200-s44-07/attempt-0000/wandb/run-20261121_184017-0544e7b723c94354bb42cdb237942712/logs
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-012-28-0: task 0: Killed

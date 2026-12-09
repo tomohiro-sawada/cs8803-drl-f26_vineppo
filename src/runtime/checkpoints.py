@@ -1,5 +1,6 @@
 """Immutable checkpoint publication and explicit full/compact format readers."""
 
+import json
 import os
 from hashlib import sha256
 from pathlib import Path
@@ -24,6 +25,16 @@ def file_identity(path: Path) -> tuple:
     return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 
+def tensor_state_sha256(weights: dict) -> str:
+    """Fingerprint named tensors without retaining a CPU copy of the whole model."""
+    digest = sha256()
+    for name, value in sorted(weights.items()):
+        digest.update(json.dumps((name, str(value.dtype), list(value.shape))).encode())
+        bytes_view = value.detach().cpu().contiguous().reshape(-1).view(torch.uint8)
+        digest.update(memoryview(bytes_view.numpy()))
+    return digest.hexdigest()
+
+
 def publish_checkpoint(path: Path, state: dict) -> None:
     """Expose a complete file atomically. Existing checkpoint names are reserved."""
     assert not path.exists() and not path.is_symlink(), f"Checkpoint exists: {path}"
@@ -36,16 +47,22 @@ def publish_checkpoint(path: Path, state: dict) -> None:
         os.link(stream.name, path)
 
 
-def load_frozen(spec: dict) -> dict:
-    assert set(spec) == {"path", "sha256"}, "Invalid frozen model reference"
+def load_verified_blob(
+    spec: dict, keys: set[str], label="Checkpoint blob", *, mmap=True
+) -> dict:
+    assert set(spec) == {"path", "sha256"}, "Invalid checkpoint blob reference"
     path = Path(spec["path"]).resolve(strict=True)
-    assert str(path) == spec["path"], "Frozen model path must be canonical"
+    assert str(path) == spec["path"], "Checkpoint blob path must be canonical"
     before = file_identity(path)
-    assert file_sha256(path) == spec["sha256"], "Frozen model hash mismatch"
-    frozen = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
-    assert file_identity(path) == before, "Frozen model changed while loading"
-    assert set(frozen) == {"policy", "reference"}, "Invalid frozen model fields"
-    return frozen
+    assert file_sha256(path) == spec["sha256"], f"{label} hash mismatch"
+    state = torch.load(path, map_location="cpu", weights_only=True, mmap=mmap)
+    assert file_identity(path) == before, "Checkpoint blob changed while loading"
+    assert set(state) == keys, "Invalid checkpoint blob fields"
+    return state
+
+
+def load_frozen(spec: dict) -> dict:
+    return load_verified_blob(spec, {"policy", "reference"}, "Frozen model")
 
 
 def checkpoint_models(state: dict) -> tuple[dict, dict | None]:
@@ -78,3 +95,20 @@ def validate_tensor_state(model, weights: dict) -> None:
     for name, value in current.items():
         assert value.dtype == weights[name].dtype, f"Model dtype mismatch: {name}"
         assert value.shape == weights[name].shape, f"Model shape mismatch: {name}"
+
+
+def assert_state_equal(actual, expected, path="state"):
+    """Assert exact checkpoint tensor dtype, shape and values across devices."""
+    assert type(actual) is type(expected), f"Type mismatch: {path}"
+    if isinstance(actual, torch.Tensor):
+        assert actual.shape == expected.shape and actual.dtype == expected.dtype, path
+        assert torch.equal(actual.detach().cpu(), expected.detach().cpu()), path
+    elif isinstance(actual, dict):
+        assert actual.keys() == expected.keys(), f"Keys mismatch: {path}"
+        for key, value in actual.items():
+            assert_state_equal(value, expected[key], f"{path}.{key}")
+    elif isinstance(actual, (list, tuple)):
+        for i, (left, right) in enumerate(zip(actual, expected, strict=True)):
+            assert_state_equal(left, right, f"{path}.{i}")
+    else:
+        assert actual == expected, path

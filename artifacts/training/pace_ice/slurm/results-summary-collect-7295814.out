@@ -1,0 +1,47 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 18:26:45
+Job ID:    7295814
+User ID:   tsawada7
+Account:   math
+Job name:  results-summary-collect
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+rhomath-gsm8k SFT 42 None 40.1535
+rhomath-gsm8k RestEM matched 42 1 40.3715
+rhomath-gsm8k RLOO 200 42 175 46.4556
+rhomath-gsm8k RLOO 200 43 200 46.7684
+rhomath-gsm8k RLOO 200 44 175 45.3990
+rhomath-gsm8k GRPO 200 42 150 47.3702
+rhomath-gsm8k GRPO 200 43 200 48.5311
+rhomath-gsm8k GRPO 200 44 200 46.8868
+rhomath-gsm8k PPO 200 42 200 45.5696
+rhomath-gsm8k PPO 200 43 200 48.5311
+rhomath-gsm8k PPO 200 44 175 47.7966
+rhomath-gsm8k VinePPO 200 42 200 51.1135
+rhomath-gsm8k VinePPO 200 43 200 51.3978
+rhomath-gsm8k VinePPO 200 44 200 52.6677
+rhomath-gsm8k RLOO 650 42 525 51.4784
+rhomath-gsm8k GRPO 650 42 625 53.6296
+rhomath-gsm8k PPO 650 42 575 53.6154
+rhomath-gsm8k VinePPO 650 42 550 56.8992
+olmo-math SFT 42 None 70.5875
+olmo-math RestEM matched 42 6 71.0000
+olmo-math RLOO 50 42 40 71.4125
+olmo-math GRPO 50 42 50 71.8625
+olmo-gsm8k SFT 42 None 61.6471
+olmo-gsm8k RestEM matched 42 10 84.4864
+olmo-gsm8k RLOO 50 42 40 88.0070
+olmo-gsm8k GRPO 50 42 50 87.8743
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 18:27:19
+Job ID:        7295814
+User ID:       tsawada7
+Account:       math
+Job name:      results-summary-collect
+Resources:     cpu=2,mem=12G,node=1
+Rsrc Used:     cput=00:01:10,vmem=0,walltime=00:00:35,mem=731496K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------

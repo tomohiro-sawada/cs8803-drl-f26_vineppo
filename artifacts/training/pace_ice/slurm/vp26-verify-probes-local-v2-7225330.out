@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 12:40:19
+Job ID:    7225330
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-verify-probes-local-v2
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+verified training/pace_ice/handoff-dry-d3-02: 102 files, 14341951827 bytes
+verified training/pace_ice/handoff-dry-d4-02: 107 files, 5134146007 bytes
+verified training/pace_ice/handoff-dry-d5-02: 85 files, 4779203407 bytes
+verified training/pace_ice/handoff-dry-d6-02: 93 files, 4981747750 bytes
+verified training/pace_ice/handoff-dry-d7-02: 99 files, 4880365266 bytes
+verified training/pace_ice/handoff-smoke-vineppo-02: 97 files, 4829827175 bytes
+verified training/pace_ice/handoff-smoke-rloo-02: 97 files, 4829806201 bytes
+verified training/pace_ice/handoff-restem-smoke-02: 143 files, 4947775852 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 13:03:08
+Job ID:        7225330
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-verify-probes-local-v2
+Resources:     cpu=3,mem=16G,node=1
+Rsrc Used:     cput=01:08:30,vmem=0,walltime=00:22:50,mem=13927128K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-5-1
+---------------------------------------

@@ -1,0 +1,76 @@
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/evaluate.py", line 397, in run_rounds
+    stream.flush()
+    ~~~~~~~~~~~~^^
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/evaluate.py", line 731, in <module>
+    main()
+    ~~~~^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/evaluate.py", line 711, in main
+    result = base | run_rounds(
+                    ~~~~~~~~~~^
+        args,
+        ^^^^^
+    ...<4 lines>...
+        formatter=partial(profile.format, tokenizer),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/evaluate.py", line 377, in run_rounds
+    with (directory / "records.jsonl").open("x") as stream:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+OSError: [Errno 122] Disk quota exceeded
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/finalize.py", line 170, in <module>
+    print(finalize(parse_args(argv), prepare=action == "prepare"))
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/finalize.py", line 155, in finalize
+    subprocess.run(command, check=True, timeout=args.eval_timeout_seconds)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/hice1/tsawada7/Files/projects/cs8803-drl-f26_vineppo/.venv/bin/python', '-m', 'experiments.training.evaluate', '--split', 'test', '--training-output', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-frozen-test-defer-01/attempt-0000', '--selection', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-frozen-test-defer-01/attempt-0000/selection-frozen.json', '--output', '/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-frozen-test-defer-01/test-attempt-00', '--backend', 'vllm', '--rounds', '16', '--seed', '42', '--batch-size', '256', '--wandb-mode', 'disabled', '--wandb-project', 'vineppo', '--wandb-name', 'attempt-0000-test-attempt-00', '--num-workers', '1', '--worker-dir', '/home/hice1/tsawada7/scratch/cs8803-drl-f26_vineppo/training-cache/workers/7211515-0']' returned non-zero exit status 1.
+srun: error: atl1-1-03-013-8-0: task 0: Exited with exit code 1
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: atl1-1-03-013-8-0: task 0: Killed
+Traceback (most recent call last):
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/resume.py", line 73, in atomic_record
+    temp.flush()
+    ~~~~~~~~~~^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/tempfile.py", line 499, in func_wrapper
+    return func(*args, **kwargs)
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/pace_ice/chain.py", line 225, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/pace_ice/chain.py", line 221, in main
+    return supervise(root, options, dict(os.environ))
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/pace_ice/chain.py", line 194, in supervise
+    atomic_record(status_path, status | {"state": "failed", "exit_code": rc})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/worktrees/7cddd63/experiments/training/resume.py", line 71, in atomic_record
+    with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.") as temp:
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/tsawada7/.local/share/uv/python/cpython-3.13.5-linux-x86_64-gnu/lib/python3.13/tempfile.py", line 517, in __exit__
+    result = self.file.__exit__(exc, value, tb)
+OSError: [Errno 122] Disk quota exceeded

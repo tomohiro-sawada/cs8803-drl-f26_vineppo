@@ -1,0 +1,34 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-23-2026 05:01:12
+Job ID:    7251094
+User ID:   tsawada7
+Account:   math
+Job name:  vp26-deferred-inventory-audit
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+handoff-rho-ppo-200-s43-03 local 182 remote 0 missing 182 missing_bytes 17489065421 extra 0 size_mismatch 0
+handoff-rho-ppo-200-s43-07 local 52 remote 52 missing 0 missing_bytes 0 extra 0 size_mismatch 0
+handoff-rho-ppo-200-s44-03 local 159 remote 0 missing 159 missing_bytes 17486919997 extra 0 size_mismatch 0
+handoff-rho-ppo-200-s44-07 local 78 remote 38 missing 40 missing_bytes 12618896948 extra 0 size_mismatch 0
+handoff-rho-vineppo-650-s42-03 local 469 remote 0 missing 469 missing_bytes 5156506548 extra 0 size_mismatch 0
+handoff-rho-vineppo-650-s42-11 local 75 remote 0 missing 75 missing_bytes 228760255 extra 0 size_mismatch 0
+handoff-rho-rloo-650-s42-07 local 515 remote 0 missing 515 missing_bytes 8471018519 extra 0 size_mismatch 0
+handoff-rho-grpo-650-s42-07 local 528 remote 0 missing 528 missing_bytes 8678059770 extra 0 size_mismatch 0
+handoff-rho-ppo-650-s42-07 local 553 remote 0 missing 553 missing_bytes 21495634476 extra 0 size_mismatch 0
+handoff-olmo3-math-grpo-50-s42-10 local 161 remote 38 missing 123 missing_bytes 31792845133 extra 0 size_mismatch 0
+handoff-olmo3-gsm8k-grpo-50-s42-10 local 158 remote 0 missing 158 missing_bytes 31803658373 extra 0 size_mismatch 0
+exact directory listings 1
+verified training/pace_ice/handoff-rho-ppo-200-s43-07: 52 files, 23702720 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-23-2026 05:02:37
+Job ID:        7251094
+User ID:       tsawada7
+Account:       math
+Job name:      vp26-deferred-inventory-audit
+Resources:     cpu=1,mem=3G,node=1
+Rsrc Used:     cput=00:01:25,vmem=0,walltime=00:01:25,mem=104440K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

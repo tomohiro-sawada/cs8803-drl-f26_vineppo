@@ -1,0 +1,25 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-20-2026 21:31:41
+Job ID:    7209032
+User ID:   tsawada7
+Account:   math
+Job name:  bucket-archive-grpo500
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed43-vllm-h100-500iter-01: 391 files, 4969946321 bytes
+pushed training/pace_ice/long-grpo-rhomath-gsm8k-seed44-vllm-h100-500iter-01: 391 files, 4969212545 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed43-vllm-h100-500iter-01: 391 files, 4969946321 bytes
+verified training/pace_ice/long-grpo-rhomath-gsm8k-seed44-vllm-h100-500iter-01: 391 files, 4969212545 bytes
+---------------------------------------
+Begin Slurm Epilog: Nov-20-2026 21:48:19
+Job ID:        7209032
+User ID:       tsawada7
+Account:       math
+Job name:      bucket-archive-grpo500
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=01:06:36,vmem=0,walltime=00:16:39,mem=8537692K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------

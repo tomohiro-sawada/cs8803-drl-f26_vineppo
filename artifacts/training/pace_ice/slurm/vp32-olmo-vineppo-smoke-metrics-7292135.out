@@ -1,0 +1,22 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 16:09:32
+Job ID:    7292135
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-olmo-vineppo-smoke-metrics
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+{"primary_continuations": 512, "primary_tokens": 74971, "mc_tokens": 4689384, "primary_generation_seconds": 22.175851793959737, "mc_generation_seconds": 603.4179812902585, "mc_estimation_seconds": 606.2089248707052, "iteration_seconds": 1213.0842533300165, "mc_tokens_per_primary_token": 62.54930573154953, "mc_tokens_per_generation_second": 7771.369341650915, "math_mc_only_hours_estimate": 11.97415171825912, "test_pass_at_1": 0.7599033358605004}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 16:09:32
+Job ID:        7292135
+User ID:       tsawada7
+Account:       math
+Job name:      vp32-olmo-vineppo-smoke-metrics
+Resources:     cpu=1,mem=1G,node=1
+Rsrc Used:     cput=00:00:00,vmem=0,walltime=00:00:00,mem=5964K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

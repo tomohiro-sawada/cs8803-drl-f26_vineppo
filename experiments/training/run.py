@@ -35,16 +35,17 @@ import json
 import math
 import os
 import platform
+import signal
 import subprocess
 import sys
 from collections import defaultdict
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 from datetime import UTC, datetime
-from functools import wraps
+from functools import partial, wraps
 from importlib.metadata import version
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, time
 
 # Must precede all HF imports, including transitive runtime imports.
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -60,20 +61,38 @@ from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
 
 from algorithms.grpo import GRPOConfig
 from algorithms.ppo import PPOConfig, TokenCritic
+from algorithms.restem import RestEMConfig
 from algorithms.rloo import RLOOConfig
-from algorithms.vineppo import VinePPOConfig
+from algorithms.vineppo import MC_PREFIX_POLICY, VinePPOConfig
 from core.data import Example
 from core.inference import HFInference
 from core.lora import apply_lora, lora_identity
+from core.prompt_protocol import OLMO3, PROMPT, RHOMATH, prompt_protocol
 from core.segmentation import MATH_SEGMENTATION_POLICY
 from core.vllm_inference import VLLMClient, VLLMInference, gpu_identity, slurm_attempt
+from experiments.training.archive import archive_checkpoint
+from experiments.training.resume import (
+    BoundaryDeadline,
+    ResumeSlot,
+    atomic_record,
+    checkpoint_position,
+)
 from experiments.training.selection import CheckpointSelection
 from experiments.training.tracking import WandBTracker
 from runtime.config import PPOTrainerConfig
+from runtime.schedule import POLYNOMIAL
 from runtime.train import PPOTrainer
 
-# Identical to scripts/paper_artifact_replications/evaluate_sft.py; no test loader.
-PROMPT = "[MATH_TASK] Problem:\n{question}\n\nSolution:"
+# Corrections to the published MATH training solutions' final answer spans.
+MATH_SOLUTION_EDITS = {
+    "test/number_theory/880.json": (r"\boxed{\mbox{Saturday}}", r"\boxed{Saturday}"),
+    "train/prealgebra/79.json": (r"\boxed{\mbox{four}}", r"\boxed{4}"),
+    "train/algebra/25040.json": (r"\boxed 9", r"\boxed{9}"),
+    "train/algebra/24014.json": (r"\boxed 2", r"\boxed{2}"),
+    "train/number_theory/7115.json": (r"\boxed{}", r"\boxed{0}"),
+    "train/number_theory/7117.json": (r"\boxed{}", r"\boxed{0}"),
+}
+
 PHASES = (
     "primary_generation",
     "mc_estimation",
@@ -113,9 +132,12 @@ def parse_args(argv=None):
         "--mode", choices=("train", "benchmark", "evaluate"), required=True
     )
     parser.add_argument(
-        "--algorithm", choices=("vineppo", "ppo", "grpo", "rloo"), required=True
+        "--algorithm",
+        choices=("vineppo", "ppo", "grpo", "rloo", "restem"),
+        required=True,
     )
     parser.add_argument("--task", choices=("gsm8k", "math"), required=True)
+    parser.add_argument("--model-protocol", choices=(RHOMATH, OLMO3), default=RHOMATH)
     for name in ("model-path", "dataset-path", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument(
@@ -146,6 +168,20 @@ def parse_args(argv=None):
         help="Default: 1e-6 full tuning, 1e-5 LoRA; tune independently",
     )
     parser.add_argument("--critic-learning-rate", type=positive_float, default=1e-5)
+    parser.add_argument(
+        "--critic-lora-rank",
+        type=positive_int,
+        help="PPO only. Freeze the critic base and train LoRA adapters and value head.",
+    )
+    parser.add_argument("--kl-coef", type=float)
+    parser.add_argument(
+        "--renyi2-coef",
+        type=float,
+        help="Actor LoRA penalty weight from iteration 2 (zero measures gradients only)",
+    )
+    parser.add_argument(
+        "--lr-schedule", choices=("constant", POLYNOMIAL), default="constant"
+    )
     parser.add_argument("--math-grader-workers", type=positive_int, default=1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
@@ -159,6 +195,9 @@ def parse_args(argv=None):
     parser.add_argument(
         "--resume", type=Path, help="Core iteration-N.pt; output must still be new"
     )
+    parser.add_argument("--resume-checkpoint-every", type=positive_int)
+    parser.add_argument("--archive-checkpoints", choices=("yes", "no"), default="no")
+    parser.add_argument("--resume-audit", choices=("yes", "no"), default="no")
     parser.add_argument(
         "--resume-selection",
         type=Path,
@@ -201,10 +240,8 @@ def parse_args(argv=None):
         )
     if args.worker_placement == "colocated" and args.num_workers != 1:
         parser.error("--worker-placement colocated requires --num-workers 1")
-    if args.backend == "vllm" and (
-        args.finetuning != "lora" or args.algorithm == "ppo"
-    ):
-        parser.error("--backend vllm publishes LoRA actors for vineppo/grpo/rloo")
+    if args.backend == "vllm" and args.finetuning != "lora":
+        parser.error("--backend vllm requires a LoRA actor")
     if not 0 <= args.eval_seed <= 2**32 - max(16, args.validation_rounds):
         parser.error("Evaluation seed range exceeds NumPy bounds")
     if args.mode == "evaluate":
@@ -236,18 +273,40 @@ def parse_args(argv=None):
     if (
         args.mode != "evaluate"
         and args.dtype == "bfloat16"
-        and (args.finetuning == "full" or args.algorithm == "ppo")
+        and args.finetuning == "full"
     ):
-        parser.error("Full tuning and PPO require --dtype float32")
+        parser.error("Full tuning requires --dtype float32")
     if args.finetuning == "lora":
         args.lora_rank = 16 if args.lora_rank is None else args.lora_rank
         args.lora_alpha = 32.0 if args.lora_alpha is None else args.lora_alpha
     if args.learning_rate is None:
         args.learning_rate = 1e-5 if args.finetuning == "lora" else 1e-6
+    if args.kl_coef is None:
+        args.kl_coef = 0 if args.algorithm == "restem" else 1e-4
+    if args.algorithm == "restem" and (
+        args.finetuning != "lora" or args.kl_coef != 0 or args.lr_schedule != "constant"
+    ):
+        parser.error("RestEM requires LoRA, zero KL, and a constant learning rate")
     if args.algorithm in ("grpo", "rloo") and args.num_samples < 2:
         parser.error("GRPO/RLOO require --num-samples >= 2 per prompt")
+    if args.critic_lora_rank is not None and args.algorithm != "ppo":
+        parser.error("--critic-lora-rank requires --algorithm ppo")
     if args.warmup_iterations < 0 or not 0 <= args.seed < 2**64:
         parser.error("warmup must be nonnegative; seed must be in [0, 2**64)")
+    if args.renyi2_coef is not None and (
+        not math.isfinite(args.renyi2_coef)
+        or args.renyi2_coef < 0
+        or args.algorithm not in ("ppo", "vineppo")
+        or args.finetuning != "lora"
+        or args.lora_rank <= 1
+    ):
+        parser.error(
+            "--renyi2-coef requires a finite nonnegative weight and a PPO or VinePPO LoRA actor with rank > 1"
+        )
+    if args.kl_coef is not None and (
+        not math.isfinite(args.kl_coef) or args.kl_coef < 0
+    ):
+        parser.error("--kl-coef must be finite and nonnegative")
     if args.mode == "benchmark" and args.warmup_iterations >= args.num_iterations:
         parser.error("benchmark needs at least one non-warmup iteration")
     for name in ("model_path", "dataset_path"):
@@ -287,6 +346,10 @@ def load_examples(path: Path, task: str):
             parts = answer.split("####")
             assert len(parts) == 2, f"Malformed GSM8K reference: {index}"
             answer = parts[1].strip()
+        elif (edit := MATH_SOLUTION_EDITS.get(row.get("unique_id"))) is not None:
+            old, new = edit
+            assert answer.count(old) == 1, f"Unexpected MATH source solution: {index}"
+            answer = answer.replace(old, new)
         assert answer.strip(), f"Empty final reference: {index}"
         examples.append(Example(f"{task}:train:{index}", question.strip(), answer))
     assert examples, "Empty train split"
@@ -383,7 +446,16 @@ class MeasuredTrainer(PPOTrainer):
     """Thin wrappers around core hooks; checkpoint-aware metric finalization."""
 
     def __init__(
-        self, *args, meter, stream, warmup_iterations, keep_checkpoints, **kwargs
+        self,
+        *args,
+        meter,
+        stream,
+        warmup_iterations,
+        keep_checkpoints,
+        resume_checkpoint_every=None,
+        deadline=None,
+        archive=False,
+        **kwargs,
     ):
         super().__init__(*args, **kwargs)
         self.meter = meter
@@ -395,6 +467,20 @@ class MeasuredTrainer(PPOTrainer):
         self.saved = []
         self.tracker = None
         self.selection = None
+        self.resume_every = resume_checkpoint_every
+        self.resume_slot = ResumeSlot(self.config.checkpoint_dir)
+        self.deadline = deadline
+        self.archive = archive
+        self.archived_frozen = False
+        self.split_critic = (
+            self.critic is not None
+            and self.critic.lora_rank is None
+            and self.compact_lora_checkpoints
+            and (archive or deadline is not None)
+        )
+        self.chain_status = (
+            Path(os.environ["PACE_CHAIN_STATUS_FILE"]) if deadline is not None else None
+        )
 
     def _prepare_inputs(self, *args, **kwargs):
         result = super()._prepare_inputs(*args, **kwargs)
@@ -435,12 +521,31 @@ class MeasuredTrainer(PPOTrainer):
             self.iteration % self.config.checkpoint_every
             and self.iteration != self.config.num_iterations
         ):
+            if self.resume_every and self.iteration % self.resume_every == 0:
+                self.save_resume()
             self.finish_iteration()
+
+    def save_resume(self):
+        # The last candidate is already a complete resume boundary.
+        if self.iteration > 0 and self.iteration % self.config.checkpoint_every:
+            with self.meter.phase("checkpoint"):
+                path = self.resume_slot.save(self.iteration, self.save_boundary)
+                self.meter.counts["checkpoint_bytes"] = path.stat().st_size
+
+    def stop_at_boundary(self):
+        if self.deadline is None or not self.deadline.should_stop():
+            return False
+        if self.rows:
+            self.save_resume()
+        print(
+            f"Stopping at completed iteration {self.iteration} for the allocation deadline"
+        )
+        return True
 
     def save_checkpoint(self, path=None):
         assert path is None, "Runner checkpoints must stay in this run's directory"
         with self.meter.phase("checkpoint"):
-            saved = super().save_checkpoint()
+            saved = self.save_boundary()
             self.meter.counts["checkpoint_bytes"] = saved.stat().st_size
             self.saved.append(saved)
         assert self.pending is not None
@@ -448,17 +553,83 @@ class MeasuredTrainer(PPOTrainer):
             with self.meter.phase("validation"):
                 torch.cuda.empty_cache()
                 self.pending.update(self.selection.validate(saved, self.iteration))
+        self.archive_candidate(saved)
         with self.meter.phase("checkpoint"):
-            retained = set(self.saved[-self.keep_checkpoints :])
-            if self.selection is not None:
-                retained.add(self.selection.best_path)
-            # Only prune this invocation's files, after validation has succeeded.
-            for old in self.saved:
-                if old not in retained:
-                    old.unlink()
-            self.saved = [path for path in self.saved if path in retained]
+            self.prune_candidates()
         self.finish_iteration()
         return saved
+
+    def save_boundary(self, path=None):
+        if not self.split_critic:
+            return (
+                super().save_checkpoint()
+                if path is None
+                else super().save_checkpoint(path)
+            )
+        self.prune_critic_blobs()
+        saved = super().save_checkpoint(path, split_critic=True)
+        self.prune_critic_blobs()
+        return saved
+
+    def prune_critic_blobs(self):
+        directory = self.config.checkpoint_dir
+        directories = (
+            directory.parent.parent.glob("attempt-*/checkpoints")
+            if self.chain_status is not None
+            else (directory,)
+        )
+        for folder in directories:
+            # The run owns this directory. A killed write may leave staging files.
+            for staging in folder.glob(".critic-*.pt.*.tmp"):
+                staging.unlink()
+            for blob in folder.glob("critic-*.pt"):
+                if blob == self.critic_checkpoint:
+                    continue
+                iteration = int(blob.stem.removeprefix("critic-"))
+                if self.archive and (folder / f"iteration-{iteration}.pt").is_file():
+                    assert blob.with_suffix(".archive.json").is_file(), blob
+                blob.unlink()
+
+    def prune_candidates(self):
+        own = self.saved
+        attempts = [own[-1].parent]
+        if self.archive and self.chain_status is not None:
+            root = self.config.checkpoint_dir.parent.parent
+            attempts = sorted(root.glob("attempt-*/checkpoints"))
+            own = sorted(
+                (
+                    path
+                    for directory in attempts
+                    for path in directory.glob("iteration-*.pt")
+                ),
+                key=lambda path: (*checkpoint_position(path), path.parent.parent.name),
+            )
+        retained = set(own[-self.keep_checkpoints :])
+        if self.selection is not None:
+            retained.add(self.selection.best_path)
+        for old in own:
+            if old not in retained:
+                if self.archive:
+                    assert old.with_suffix(".archive.json").is_file()
+                old.unlink()
+        self.saved = [path for path in self.saved if path in retained]
+        if self.resume_every:
+            for directory in attempts:
+                for slot in directory.glob("resume-*.pt"):
+                    assert checkpoint_position(slot)[0] < self.iteration
+                    slot.unlink()
+
+    def archive_candidate(self, path):
+        if not self.archive:
+            return
+        assert path.name == f"iteration-{self.iteration}.pt"
+        with self.meter.phase("checkpoint"):
+            if self._frozen_checkpoint is not None and not self.archived_frozen:
+                archive_checkpoint(Path(self._frozen_checkpoint[0]["path"]))
+                self.archived_frozen = True
+            if self.critic_checkpoint is not None:
+                archive_checkpoint(self.critic_checkpoint)
+            archive_checkpoint(path)
 
     def finish_iteration(self):
         torch.cuda.synchronize()
@@ -502,6 +673,20 @@ class MeasuredTrainer(PPOTrainer):
         self.stream.write(json.dumps(row, allow_nan=False) + "\n")
         self.stream.flush()
         self.rows.append(row)
+        if self.deadline is not None:
+            self.deadline.observe(elapsed, phases["checkpoint_seconds"])
+            status = json.loads(self.chain_status.read_text())
+            atomic_record(self.chain_status, status | {"iteration": self.iteration})
+            rollover = self.chain_status.with_name("ROLLOVER")
+            if status["position"][0] > 0 and not rollover.exists():
+                atomic_record(
+                    rollover,
+                    {
+                        "job": status["job"],
+                        "resumed_from": status["position"][0],
+                        "completed": self.iteration,
+                    },
+                )
         if self.tracker is not None:
             self.tracker.log_iteration(row)
         self.pending = None
@@ -528,9 +713,10 @@ def trainer_config(args):
         checkpoint_dir=args.output / "checkpoints",
         algorithm_config={
             "vineppo": VinePPOConfig,
-            "ppo": PPOConfig,
+            "ppo": lambda: PPOConfig(lam=1.0, value_clip_eps=0.2),
             "grpo": GRPOConfig,
             "rloo": RLOOConfig,
+            "restem": RestEMConfig,
         }[args.algorithm](),
         checkpoint_every=checkpoint_every,
         **{
@@ -545,6 +731,8 @@ def trainer_config(args):
                 "microbatch_size",
                 "max_sequence_length",
                 "max_new_tokens",
+                "kl_coef",
+                "renyi2_coef",
                 "seed",
             )
         },
@@ -572,6 +760,22 @@ def validate_grading_resources(workers):
 
 def main(argv=None):
     args = parse_args(argv)
+    profile = prompt_protocol(args.model_protocol, args.task)
+    assert (
+        args.evaluation == "disabled"
+        or args.max_sequence_length >= profile.context_size
+    )
+    deadline = None
+    if deadline_file := os.environ.get("PACE_CHAIN_STOP_FILE"):
+        deadline = BoundaryDeadline(
+            int(os.environ["SLURM_JOB_END_TIME"]), Path(deadline_file), clock=time
+        )
+        signal.signal(signal.SIGUSR1, deadline.request_stop)
+        status_path = Path(os.environ["PACE_CHAIN_STATUS_FILE"])
+        status = json.loads(status_path.read_text())
+        atomic_record(
+            status_path, status | {"learner_step": os.environ["SLURM_STEP_ID"]}
+        )
     validate_grading_resources(args.math_grader_workers)
     assert args.mode in ("train", "benchmark"), (
         "Dispatch final testing through the launcher"
@@ -617,6 +821,9 @@ def main(argv=None):
     reference = AutoModelForCausalLM.from_pretrained(
         str(args.model_path), **model_kwargs
     ).to("cuda:0")
+    if args.model_protocol == OLMO3:
+        assert actor.config.model_type == "olmo3"
+        assert actor.generation_config.eos_token_id == profile.eos_ids(tokenizer)
     reference.requires_grad_(False).eval()
     if args.finetuning == "lora":
         actor = apply_lora(actor, rank=args.lora_rank, alpha=args.lora_alpha)
@@ -627,11 +834,19 @@ def main(argv=None):
     )
     critic = critic_optimizer = None
     if args.algorithm == "ppo":
+        critic_dtype = (
+            torch.float32 if args.critic_lora_rank is None else model_kwargs["dtype"]
+        )
         critic = TokenCritic(
-            AutoModel.from_pretrained(str(args.model_path), **model_kwargs).to("cuda:0")
+            AutoModel.from_pretrained(
+                str(args.model_path), **(model_kwargs | {"dtype": critic_dtype})
+            ).to("cuda:0"),
+            lora_rank=args.critic_lora_rank,
         )
         critic_optimizer = torch.optim.AdamW(
-            critic.parameters(), lr=args.critic_learning_rate, weight_decay=0.0
+            [p for p in critic.parameters() if p.requires_grad],
+            lr=args.critic_learning_rate,
+            weight_decay=0.0,
         )
     meter = Meter()
     workers = client = None
@@ -694,33 +909,76 @@ def main(argv=None):
             stream=stream,
             warmup_iterations=warmup,
             keep_checkpoints=args.keep_checkpoints,
+            resume_checkpoint_every=args.resume_checkpoint_every,
+            deadline=deadline,
+            archive=args.archive_checkpoints == "yes",
+            polynomial_schedule=args.lr_schedule == POLYNOMIAL,
+            add_prompt_special_tokens=profile.add_special_tokens,
+            prompt_special_ids=profile.context_special_ids(tokenizer),
         )
         inputs = {
             "examples": examples,
             "tokenizer": tokenizer,
             "task": args.task,
-            "formatter": paper_prompt,
+            "formatter": (
+                paper_prompt
+                if args.model_protocol == RHOMATH
+                else partial(profile.format, tokenizer)
+            ),
             "reference_is_solution": args.task == "math",
         }
-        if args.resume is not None:
-            trainer.load_checkpoint(args.resume, **inputs)
-            assert all(g["lr"] == args.learning_rate for g in optimizer.param_groups), (
-                "--learning-rate must match the resumed optimizer"
+        audit = args.resume_audit == "yes"
+        if audit and args.backend == "vllm":
+            requests = tracking_context.enter_context(
+                (args.output / "sampling-requests.jsonl").open("x", buffering=1)
             )
+
+            def record_requests(iteration, call, bodies):
+                requests.write(
+                    json.dumps(
+                        {
+                            "iteration": iteration,
+                            "call": call,
+                            "requests": bodies,
+                        }
+                    )
+                    + "\n"
+                )
+
+            inference.record_requests = record_requests
+        if args.resume is not None:
+            trainer.load_checkpoint(
+                args.resume, **inputs, **({"audit": True} if audit else {})
+            )
+            if audit:
+                write_json(
+                    args.output / "resume-audit.json",
+                    {
+                        "checkpoint": str(args.resume),
+                        "iteration": trainer.iteration,
+                        "state_bitwise_equal": True,
+                    },
+                )
+            lr_key = "initial_lr" if trainer.schedule is not None else "lr"
+            assert all(
+                g[lr_key] == args.learning_rate for g in optimizer.param_groups
+            ), "--learning-rate must match the resumed optimizer"
             if critic_optimizer is not None:
                 assert all(
-                    g["lr"] == args.critic_learning_rate
+                    g[lr_key] == args.critic_learning_rate
                     for g in critic_optimizer.param_groups
                 ), "--critic-learning-rate must match the resumed optimizer"
         assert args.num_iterations - trainer.iteration > warmup or (
-            args.resume_selection is not None
-            and trainer.iteration == args.num_iterations
+            args.resume is not None and trainer.iteration == args.num_iterations
         ), "Need non-warmup new iterations after resume"
         metadata = {
             "schema_version": 1,
             "created_at": datetime.now(UTC).isoformat(),
             "cli": vars(args),
             "trainer_config": asdict(config),
+            "learning_rate_schedule": (
+                trainer.schedule.identity() if trainer.schedule is not None else None
+            ),
             "model": {
                 "path": str(args.model_path),
                 "config": actor.config.to_dict(),
@@ -741,7 +999,10 @@ def main(argv=None):
             "math_segmentation_policy": MATH_SEGMENTATION_POLICY
             if args.task == "math" and args.algorithm == "vineppo"
             else None,
-            "prompt": PROMPT,
+            "mc_prefix_policy": MC_PREFIX_POLICY
+            if args.algorithm == "vineppo"
+            else None,
+            "prompt": profile.template,
             "tokenizer_sha256": tokenizer_sha256,
             "pad_uses_eos_because_missing": pad_was_missing,
             "software": {
@@ -769,8 +1030,9 @@ def main(argv=None):
             },
             "start_iteration": trainer.iteration,
             "precision": (
-                "FP32 actor adapters/gradients/moments; frozen base/reference use dtype; "
-                "PPO critic uses FP32"
+                "FP32 actor adapters, trainable critic weights, gradients "
+                "and AdamW moments. "
+                "Frozen model weights use dtype."
                 if args.finetuning == "lora"
                 else "FP32 parameters, gradients and AdamW moments"
             ),
@@ -793,10 +1055,12 @@ def main(argv=None):
         trainer.evaluation_provenance = {
             "schema_version": 1,
             "task": args.task,
-            "prompt": PROMPT,
+            "prompt": profile.template,
             "tokenizer_sha256": tokenizer_sha256,
             "dataset": metadata["dataset"],
         }
+        if args.model_protocol != RHOMATH:
+            trainer.evaluation_provenance["model_protocol"] = args.model_protocol
         write_json(args.output / "metadata.json", metadata)
         tracker = tracking_context.enter_context(WandBTracker(args, metadata))
         if args.wandb_mode != "disabled":
@@ -809,8 +1073,14 @@ def main(argv=None):
             if args.resume is None:
                 with meter.phase("validation"):
                     trainer.selection.baseline()
+        if args.resume is not None and args.resume.name.startswith("iteration-"):
+            trainer.archive_candidate(args.resume)
         if trainer.iteration < args.num_iterations:
-            trainer.train(**inputs, record_metrics=trainer.record_metrics)
+            trainer.train(
+                **inputs,
+                record_metrics=trainer.record_metrics,
+                stop_at_boundary=trainer.stop_at_boundary,
+            )
         assert trainer.pending is None
         measured = [row for row in trainer.rows if not row["warmup"]]
         seconds = sum(row["iteration_seconds"] for row in measured)
@@ -859,11 +1129,21 @@ def main(argv=None):
         if trainer.selection is not None and trainer.iteration == args.num_iterations:
             frozen = trainer.selection.freeze()
             tracker.log_selection(frozen)
-            if args.evaluation == "validation-test":
+            if (
+                args.evaluation == "validation-test"
+                and deadline
+                and deadline.should_stop()
+            ):
+                write_json(
+                    args.output / "test-deferred.json",
+                    {"selection": str(trainer.selection.frozen_path)},
+                )
+            elif args.evaluation == "validation-test":
                 # No more updates: release all training GPU owners before final test.
                 inference.close()
                 trainer.policy = trainer.reference_policy = trainer.critic = None
                 trainer.optimizer = trainer.critic_optimizer = None
+                trainer.schedule = None
                 del actor, reference, critic, optimizer, critic_optimizer
                 gc.collect()
                 torch.cuda.empty_cache()

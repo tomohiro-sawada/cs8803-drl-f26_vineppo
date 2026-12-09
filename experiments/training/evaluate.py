@@ -4,7 +4,8 @@
 checkpoint's LoRA adapter, under a name embedding its content hash, to the idle
 training replicas and samples there; the training actor stays loaded and is
 verified untouched afterwards. --baseline evaluates the unadapted base model
-(iteration 0), which is reported separately and is never a selection candidate.
+(iteration 0) on either split; it is reported separately, needs no selection
+and is never a selection candidate.
 """
 
 import argparse
@@ -13,6 +14,7 @@ import json
 import os
 import sys
 from dataclasses import asdict
+from functools import partial
 from importlib.metadata import version
 from pathlib import Path
 from statistics import mean, pstdev
@@ -29,6 +31,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
 
 from core.data import Example
 from core.inference import TextCompletion
+from core.prompt_protocol import PROMPT, RHOMATH, STOP, prompt_protocol
 from core.verifier import VERIFIER_POLICY, VERIFIER_PROVENANCE
 from core.vllm_inference import (
     BASE_MODEL,
@@ -37,13 +40,12 @@ from core.vllm_inference import (
     retire_adapter,
     stream_seed,
 )
+from experiments.training.equal_h100_cutoff import verify_winner
 from experiments.training.tracking import WandBTracker
 from runtime.checkpoint_actor import load_checkpoint_actor
 from runtime.checkpoints import file_identity, file_sha256
 from runtime.evaluate import evaluate, inference_context
 from scripts.paper_artifact_replications.evaluate_sft import (
-    PROMPT,
-    STOP,
     PaperGenerator,
     paper_prompt,
 )
@@ -72,28 +74,41 @@ VLLM_PROTOCOL = PROTOCOL | {
 }
 
 
-def protocol_for(backend):
-    return VLLM_PROTOCOL if backend == "vllm" else PROTOCOL
+def protocol_for(backend, key=RHOMATH, task=None):
+    protocol = VLLM_PROTOCOL if backend == "vllm" else PROTOCOL
+    if key == RHOMATH:
+        return protocol
+    profile = prompt_protocol(key, task)
+    return protocol | {
+        "model_protocol": key,
+        "prompt": profile.template,
+        "context_size": profile.context_size,
+        "stop": profile.stop,
+        "stop_policy": "chat end or model EOS",
+    }
 
 
 class RemotePaperGenerator:
     """Paper decoding on vLLM replicas serving `model`; one seeded request per prompt."""
 
-    def __init__(self, client, tokenizer, model, seed, release):
-        assert tokenizer.bos_token_id is not None and tokenizer.eos_token_id is not None
+    def __init__(self, client, tokenizer, model, seed, release, profile=None):
+        assert tokenizer.eos_token_id is not None
+        self.profile = prompt_protocol() if profile is None else profile
         self.client, self.tokenizer, self.model = client, tokenizer, model
         self.seed, self.release, self.count = seed, release, 0
 
     def generate(self, prompts, *, num_samples, max_new_tokens, temperature):
         assert num_samples == 1 and max_new_tokens == 1024 and temperature == 0.35
-        prefixes = self.tokenizer(prompts, add_special_tokens=True, padding=False)[
-            "input_ids"
+        prefixes = self.profile.encode(self.tokenizer, prompts)
+        budgets = [
+            min(max_new_tokens, self.profile.context_size - len(p)) for p in prefixes
         ]
-        assert all(p[0] == self.tokenizer.bos_token_id for p in prefixes), (
-            "Expected BOS"
-        )
-        budgets = [min(max_new_tokens, 2047 - len(p)) for p in prefixes]
         assert all(b > 0 for b in budgets), "Prompt exceeds paper context size"
+        stop = (
+            {"stop": [self.profile.stop]}
+            if self.profile.stop is not None
+            else {"stop_token_ids": self.profile.eos_ids(self.tokenizer)}
+        )
         results = self.client.complete(
             [
                 {
@@ -109,7 +124,7 @@ class RemotePaperGenerator:
                     "repetition_penalty": 1.0,
                     "presence_penalty": 0.0,
                     "frequency_penalty": 0.0,
-                    "stop": [STOP],
+                    **stop,
                     "add_special_tokens": False,
                     "skip_special_tokens": True,
                     "return_token_ids": True,
@@ -159,6 +174,7 @@ def parse_args(argv=None):
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
     parser.add_argument("--selection", type=Path)
+    parser.add_argument("--cutoff-selection", type=Path)
     parser.add_argument("--checkpoint-source", type=Path)
     parser.add_argument("--checkpoint-source-sha256")
     parser.add_argument("--rounds", type=positive_int, default=16)
@@ -176,14 +192,19 @@ def parse_args(argv=None):
     for name in ("entity", "group", "name"):
         parser.add_argument(f"--wandb-{name}")
     args = parser.parse_args(argv)
+    if args.cutoff_selection is not None and (
+        args.split != "test" or args.selection is not None or args.baseline
+        or (args.backend, args.num_workers, args.expected_gpu) != ("vllm", 1, "H100")
+    ):
+        parser.error("--cutoff-selection requires a single H100 vLLM test and is exclusive")
     if args.split == "validation" and (
         (args.checkpoint is None) != args.baseline or args.selection is not None
     ):
         parser.error(
             "validation requires exactly one of --checkpoint/--baseline, no --selection"
         )
-    if args.baseline and (args.split == "test" or args.checkpoint_source is not None):
-        parser.error("--baseline is a validation of the unadapted base model")
+    if args.baseline and args.checkpoint_source is not None:
+        parser.error("--baseline evaluates the unadapted base model itself")
     if (args.backend == "vllm") != (args.num_workers is not None) or (
         args.backend == "vllm"
     ) != (args.worker_dir is not None):
@@ -191,9 +212,14 @@ def parse_args(argv=None):
             "--backend vllm requires --num-workers and --worker-dir, hf neither"
         )
     if args.split == "test" and (
-        args.selection is None or args.checkpoint is not None or args.rounds != 16
+        (args.selection is None and args.cutoff_selection is None) != args.baseline
+        or args.checkpoint is not None
+        or args.rounds != 16
     ):
-        parser.error("test requires --selection, --rounds 16, and forbids --checkpoint")
+        parser.error(
+            "test requires exactly one of --selection/--baseline, --rounds 16, "
+            "and forbids --checkpoint"
+        )
     if args.checkpoint_sha256 is not None and (
         args.checkpoint is None
         or len(args.checkpoint_sha256) != 64
@@ -256,7 +282,9 @@ def validate_results(result, task, training_output, *, split):
     protocol = result["protocol"]
     assert all(
         protocol[key] == value
-        for key, value in protocol_for(protocol.get("backend")).items()
+        for key, value in protocol_for(
+            protocol.get("backend"), protocol.get("model_protocol", RHOMATH), task
+        ).items()
     )
     n = protocol["rounds"]
     assert type(n) is int and n > 0
@@ -337,7 +365,7 @@ def selected_checkpoint(selection, task, training_output, *, verify_digest=True)
     return checkpoint
 
 
-def run_rounds(args, task, examples, generator, identity):
+def run_rounds(args, task, examples, generator, identity, formatter=paper_prompt):
     rounds = []
     for index in range(args.rounds):
         seed = args.seed + index
@@ -363,7 +391,7 @@ def run_rounds(args, task, examples, generator, identity):
                     num_samples=1,
                     max_new_tokens=1024,
                     temperature=0.35,
-                    formatter=paper_prompt,
+                    formatter=formatter,
                     reference_is_solution=task == "math",
                 )
                 for record in records:
@@ -398,6 +426,26 @@ def run_rounds(args, task, examples, generator, identity):
     }
 
 
+def baseline_identity(path, profile):
+    if profile.key == RHOMATH:
+        checkpoint = path / "model.safetensors"
+        return {
+            "path": str(checkpoint),
+            "sha256": file_sha256(checkpoint),
+            "iteration": 0,
+        }, {}
+    index = path / "model.safetensors.index.json"
+    shards = set(json.loads(index.read_text())["weight_map"].values())
+    assert shards and all(
+        Path(name).name == name and name.endswith(".safetensors") for name in shards
+    )
+    digests = {name: file_sha256(path / name) for name in sorted(shards | {index.name})}
+    combined = hashlib.sha256(json.dumps(digests, sort_keys=True).encode()).hexdigest()
+    return {"path": str(index), "sha256": combined, "iteration": 0}, {
+        "weight_sha256": digests
+    }
+
+
 def main(argv=None):
     """Return the final result dict; write result.json only after successful cleanup."""
     args = parse_args(argv)
@@ -418,32 +466,46 @@ def main(argv=None):
         cli = metadata["cli"]
         task = cli["task"]
         assert task in EXPECTED_ROWS[args.split], "Invalid training task"
-        assert metadata["prompt"] == PROMPT, "Training prompt mismatch"
+        profile = prompt_protocol(cli.get("model_protocol", RHOMATH), task)
+        assert metadata["prompt"] == profile.template, "Training prompt mismatch"
         assert metadata["tokenizer_sha256"], "Missing training tokenizer hash"
         model_path = Path(cli["model_path"]).resolve(strict=True)
         dataset_path = Path(cli["dataset_path"]).resolve(strict=True)
         assert model_path.is_dir() and dataset_path.is_dir(), "Local artifacts required"
-        protocol = protocol_for(args.backend) | {
+        protocol = protocol_for(args.backend, profile.key, task) | {
             "rounds": args.rounds,
             "seed": args.seed,
             "batch_size": args.batch_size,
         }
-        selection = None
-        if args.split == "test":
+        selection = candidate = cutoff = None
+        if args.cutoff_selection is not None:
+            selection, candidate = verify_winner(args.cutoff_selection)
+            assert selection["training_output"] == str(args.training_output)
+            assert task == "gsm8k" and profile.key == RHOMATH
+            validate_validation(candidate, task, args.training_output)
+            checkpoint = Path(candidate["checkpoint"]["path"]).resolve(strict=True)
+            cutoff = {
+                "path": str(args.cutoff_selection.resolve(strict=True)),
+                "sha256": file_sha256(args.cutoff_selection),
+            }
+        elif args.selection is not None:
             selection = json.loads(args.selection.read_text())
             assert selection["test_protocol"] == protocol, (
                 "Test CLI protocol differs from frozen selection"
             )
+            candidate = selection["best"]
             checkpoint = selected_checkpoint(
                 selection, task, args.training_output, verify_digest=False
             )
-        elif args.baseline:
-            checkpoint = model_path / "model.safetensors"
-        else:
+        elif not args.baseline:
             checkpoint = args.checkpoint.expanduser().resolve(strict=True)
+        if cutoff is not None:
+            assert selection["test_protocol"] == protocol, (
+                "Test CLI protocol differs from frozen selection"
+            )
         source = (
-            selection["best"]["checkpoint_source"]
-            if selection is not None
+            candidate["checkpoint_source"]
+            if candidate is not None
             else {
                 "path": str(args.training_output),
                 "metadata_sha256": file_sha256(args.training_output / "metadata.json"),
@@ -459,6 +521,7 @@ def main(argv=None):
         for key in ("dataset", "model", "prompt", "tokenizer_sha256"):
             assert source_metadata[key] == metadata[key], f"Source {key} mismatch"
         assert source_metadata["cli"]["task"] == task
+        assert source_metadata["cli"].get("model_protocol", RHOMATH) == profile.key
         metadata = source_metadata
         cli = metadata["cli"]
         client = workers = None
@@ -470,6 +533,8 @@ def main(argv=None):
                 model_path=model_path,
             )
             gpu = [worker["gpu"] for worker in workers]
+            if cutoff is not None:
+                assert all("H100" in device["name"] for device in gpu), "Expected H100"
         else:
             assert torch.cuda.is_available(), "CUDA required; no CPU fallback"
             assert torch.cuda.device_count() == 1, "Expose exactly one CUDA device"
@@ -490,12 +555,8 @@ def main(argv=None):
                 ).hexdigest()
                 == metadata["tokenizer_sha256"]
             ), "Tokenizer hash mismatch"
-            info = {"baseline": True, "dtype": cli["dtype"]}
-            checkpoint_info = {
-                "path": str(checkpoint),
-                "sha256": file_sha256(checkpoint),
-                "iteration": 0,
-            }
+            checkpoint_info, weights = baseline_identity(model_path, profile)
+            info = {"baseline": True, "dtype": cli["dtype"], **weights}
             model = None
             if args.backend == "hf":
                 model = (
@@ -513,8 +574,8 @@ def main(argv=None):
         else:
             checkpoint_identity = file_identity(checkpoint)
             expected_digest = (
-                selection["best"]["checkpoint"]["sha256"]
-                if selection is not None
+                candidate["checkpoint"]["sha256"]
+                if candidate is not None
                 else args.checkpoint_sha256
             )
             model, tokenizer, info = load_checkpoint_actor(
@@ -534,15 +595,17 @@ def main(argv=None):
                 "tokenizer_sha256": metadata["tokenizer_sha256"],
                 "dataset": metadata["dataset"],
             }
+            if profile.key != RHOMATH:
+                expected_evaluation_provenance["model_protocol"] = profile.key
             assert info["evaluation_provenance"] == expected_evaluation_provenance, (
                 "Checkpoint evaluation provenance mismatch"
             )
             config = dict(info["training_config"])
             algorithm = config.pop("algorithm_type")
-            assert cli["algorithm"] in ("ppo", "vineppo", "grpo", "rloo")
+            assert cli["algorithm"] in ("ppo", "vineppo", "grpo", "rloo", "restem")
             assert (
                 algorithm
-                == f"algorithms.{cli['algorithm']}.{ {'ppo': 'PPOConfig', 'vineppo': 'VinePPOConfig', 'grpo': 'GRPOConfig', 'rloo': 'RLOOConfig'}[cli['algorithm']] }"
+                == f"algorithms.{cli['algorithm']}.{ {'ppo': 'PPOConfig', 'vineppo': 'VinePPOConfig', 'grpo': 'GRPOConfig', 'rloo': 'RLOOConfig', 'restem': 'RestEMConfig'}[cli['algorithm']] }"
             ), "Algorithm identity mismatch"
             assert config == metadata["trainer_config"], "Training config mismatch"
             for key in ("dtype", "finetuning"):
@@ -583,15 +646,15 @@ def main(argv=None):
                     )
 
                 return RemotePaperGenerator(
-                    client, tokenizer, actor, args.seed, restore
+                    client, tokenizer, actor, args.seed, restore, profile
                 )
         else:
 
             def make_generator():
-                return PaperGenerator(model, tokenizer)
+                return PaperGenerator(model, tokenizer, profile)
 
         if selection is not None:
-            assert checkpoint_info == selection["best"]["checkpoint"], (
+            assert checkpoint_info == candidate["checkpoint"], (
                 "Selected checkpoint identity mismatch"
             )
         examples, dataset = load_examples(dataset_path, task, args.split)
@@ -614,15 +677,17 @@ def main(argv=None):
             "training_run": training_run,
             "checkpoint_source": source,
         } | identity
+        if cutoff is not None:
+            base["cutoff_selection"] = cutoff
         deviations = [
             "Sequential seeded rounds of one sample per question",
-            "Long-prompt budget counts BOS",
             "No bitwise parity claim",
         ]
+        if profile.key == RHOMATH:
+            deviations.append("Long-prompt budget counts BOS")
         backend = protocol.get("backend", "hf")
         deviations += (
             [
-                "HF generation trims the stop string after generation",
                 "Extra draws can affect the global RNG within a round",
                 "Checkpoint dtype preserved",
             ]
@@ -633,6 +698,8 @@ def main(argv=None):
                 "Concurrent batching can affect reproducibility",
             ]
         )
+        if profile.stop is not None and backend == "hf":
+            deviations.append("HF generation trims the stop string after generation")
         provenance = {
             "model": metadata["model"],
             "model_path": str(model_path),
@@ -667,8 +734,15 @@ def main(argv=None):
             }
             with inference_context(make_generator) as generator:
                 write_json(args.output / "provenance.json", base | provenance)
-                result = base | run_rounds(args, task, examples, generator, identity)
-            tracker.log_evaluation(result, selection=selection)
+                result = base | run_rounds(
+                    args,
+                    task,
+                    examples,
+                    generator,
+                    identity,
+                    formatter=partial(profile.format, tokenizer),
+                )
+            tracker.log_evaluation(result, selection=selection if cutoff is None else None)
         write_json(args.output / "result.json", result)
         return result
     except BaseException as error:

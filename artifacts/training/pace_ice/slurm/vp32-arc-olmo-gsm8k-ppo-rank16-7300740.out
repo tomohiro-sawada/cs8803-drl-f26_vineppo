@@ -1,0 +1,12 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 10:08:57
+Job ID:    7300740
+User ID:   tsawada7
+Account:   math
+Job name:  vp32-arc-olmo-gsm8k-ppo-rank16
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+linked /storage/ice1/2/9/tsawada7/cs8803-drl-f26_vineppo/training/pace_ice/handoff-olmo3-gsm8k-ppo-rank16-50-s42-30/attempt-0000/checkpoints/frozen-lora.pt
+pushed training/pace_ice/handoff-olmo3-gsm8k-ppo-rank16-50-s42-30: 157 files, 5013821201 bytes
+verified training/pace_ice/handoff-olmo3-gsm8k-ppo-rank16-50-s42-30: 157 files, 5013821201 bytes
