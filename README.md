@@ -222,10 +222,6 @@ uv run pytest tests/core/test_inference.py -q
 
 ## Repo structure.
 
-Writing: 
-- The main report is in `main.ipynb`. 
-- `prose`: writing and dev logs written by Tom or by the agent
-
 Code:
 - Backend is in `src`. Subdirectories are meant to be imported as libraries. 
 - Tests for `src`. Directory and test structures mirror the structures in `src`. 
